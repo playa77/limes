@@ -18,7 +18,7 @@ re-ingested by an implementation update.
 **An evidence-backed world model of Nordrhein-Westfalen's companies, associations,
 public bodies, officeholders and infrastructure.**
 
-LIMES connects official registries, procurement notices, parliamentary rosters,
+LIMES connects official registries, procurement notices, parliamentary and municipal rosters,
 Wikipedia entity context, Yahoo Finance company and shareholder information and
 curated NRW reporting in a shared, queryable model of entities, relationships and
 change. It is a portfolio/demonstration project scoped to one German Land so the
@@ -78,6 +78,10 @@ governance, shareholder and earnings/report observations with source-section
 evidence, unknown-data semantics and reviewed company/security/listing identity.
 BE-59 narrows the product to Nordrhein-Westfalen; other Länder, federal-only and
 EU-wide corpora are outside its scope.
+BE-60 implements NRW public officeholders across all 29 Großstädte, 31 Kreise,
+5 Regierungsbezirke, regional bodies (RVR, LVR, LWL) and the Landesregierung
+(75 catalogued scopes) with multi-format acquisition (OParl, SessionNet/ALLRIS,
+regional portals), additive episode identities and ontology 1.5.0.
 
 ## Architecture and runtime
 

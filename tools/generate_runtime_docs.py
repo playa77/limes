@@ -55,7 +55,7 @@ re-ingested by an implementation update.
 **An evidence-backed world model of Nordrhein-Westfalen's companies, associations,
 public bodies, officeholders and infrastructure.**
 
-LIMES connects official registries, procurement notices, parliamentary rosters,
+LIMES connects official registries, procurement notices, parliamentary and municipal rosters,
 Wikipedia entity context, Yahoo Finance company and shareholder information and
 curated NRW reporting in a shared, queryable model of entities, relationships and
 change. It is a portfolio/demonstration project scoped to one German Land so the
@@ -115,6 +115,10 @@ governance, shareholder and earnings/report observations with source-section
 evidence, unknown-data semantics and reviewed company/security/listing identity.
 BE-59 narrows the product to Nordrhein-Westfalen; other Länder, federal-only and
 EU-wide corpora are outside its scope.
+BE-60 implements NRW public officeholders across all 29 Großstädte, 31 Kreise,
+5 Regierungsbezirke, regional bodies (RVR, LVR, LWL) and the Landesregierung
+(75 catalogued scopes) with multi-format acquisition (OParl, SessionNet/ALLRIS,
+regional portals), additive episode identities and ontology 1.5.0.
 
 ## Architecture and runtime
 
@@ -379,17 +383,21 @@ qualification inferred. Nordrhein-Westfalen is the product scope (BE-59).
 [BE-46](BACKEND_ROADMAP.md) and [verification](VERIFICATION.md) retain acceptance
 and qualification boundaries.
 
-## NRW public-officeholder acquisition (BE-56, narrowed by BE-59)
+## NRW public-officeholder acquisition (BE-56, BE-59, BE-60)
 
-Ontology 1.4 adds scoped PersonIdentifier, ParliamentaryGroup, RosterSnapshot and
-RosterMembership artifacts. Three official roster scopes remain: the complete
-Landtag Nordrhein-Westfalen, Bundestag members selected by the official roster's
-NRW Land facet, and the Bundesrat's NRW Land page (regular and deputy members).
-Each uses bounded structured jobs, original evidence archives and per-source
-resumable cursors. Observed rosters are separate from actual personal service dates.
-Authenticated GET /public-offices reports missing/failed/partial/stale scopes and
-member-set reconciliation; desktop coverage/evidence views consume this HTTP surface.
-[Implementation/handoff](GERMAN_PARLIAMENT_MEMBERS.md), [qualified sources](BE56_SOURCES.md)
+Ontology 1.4/1.5 adds scoped PersonIdentifier, ParliamentaryGroup, RosterSnapshot,
+RosterMembership and Office artifacts. Public officeholder scopes cover the
+Landtag Nordrhein-Westfalen, Bundestag members with NRW Land facet, Bundesrat NRW
+members (BE-56/BE-59), and BE-60's expansion to all 29 Großstädte, 31 Kreise,
+5 Regierungsbezirke, regional bodies (RVR, LVR/LWL) and the Landesregierung (75 catalogued scopes).
+Multi-format acquisition supports OParl 1.0/1.1 traversal and assembly, SessionNet/ALLRIS
+table parsing, and regional parsing with strict HTTPS and host allowlists. Each uses bounded
+structured jobs, original evidence archives and per-source resumable cursors. Observed rosters
+and mandate episodes are separate from actual personal service dates.
+Authenticated GET /public-offices supports namespaced scope queries, body and term filters,
+per-body coverage, acquired choices, and member-set reconciliation; desktop coverage and
+evidence views consume this HTTP surface.
+[Implementation contracts](GERMAN_PARLIAMENT_MEMBERS.md), [BE-60 implementation](BE60_IMPLEMENTATION.md)
 and [verification](VERIFICATION.md) distinguish capability from production population.
 """
     operations = f"""# LIMES configuration, access and releases
@@ -401,10 +409,10 @@ and [verification](VERIFICATION.md) distinguish capability from production popul
 
 ## Public-officeholder jobs
 
-Submit ingest for `public_offices_<scope>` with the scope codes `nw`, `bt` and `br`
-([NRW scope](NRW_SCOPE.md); [BE-56 handoff](GERMAN_PARLIAMENT_MEMBERS.md) for the
-roster model). Preserve a pre-migration backup; run the declared 1.4 ontology data
-repair explicitly. Bundestag DIP is retired (BE-59) and needs no key; an existing
+Submit ingest for `public_offices_<scope>` with legacy scope codes `nw`, `bt` and `br`
+or namespaced BE-60 catalogued scopes ([NRW scope](NRW_SCOPE.md); [BE-56 handoff](GERMAN_PARLIAMENT_MEMBERS.md);
+[BE-60 implementation](BE60_IMPLEMENTATION.md)). Preserve a pre-migration backup; migrations
+0002 and 0003 apply additively. Bundestag DIP is retired (BE-59) and needs no key; an existing
 `LIMES_BUNDESTAG_DIP_API_KEY` entry is ignored. Set nl2cypher_prompt_version=1.1.0
 for roster-aware query generation; old explicit pins remain available.
 Identity reviews require an archived evidence hash, explicit existing canonical

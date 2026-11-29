@@ -201,15 +201,19 @@ qualification inferred. Nordrhein-Westfalen is the product scope (BE-59).
 [BE-46](BACKEND_ROADMAP.md) and [verification](VERIFICATION.md) retain acceptance
 and qualification boundaries.
 
-## NRW public-officeholder acquisition (BE-56, narrowed by BE-59)
+## NRW public-officeholder acquisition (BE-56, BE-59, BE-60)
 
-Ontology 1.4 adds scoped PersonIdentifier, ParliamentaryGroup, RosterSnapshot and
-RosterMembership artifacts. Three official roster scopes remain: the complete
-Landtag Nordrhein-Westfalen, Bundestag members selected by the official roster's
-NRW Land facet, and the Bundesrat's NRW Land page (regular and deputy members).
-Each uses bounded structured jobs, original evidence archives and per-source
-resumable cursors. Observed rosters are separate from actual personal service dates.
-Authenticated GET /public-offices reports missing/failed/partial/stale scopes and
-member-set reconciliation; desktop coverage/evidence views consume this HTTP surface.
-[Implementation/handoff](GERMAN_PARLIAMENT_MEMBERS.md), [qualified sources](BE56_SOURCES.md)
+Ontology 1.4/1.5 adds scoped PersonIdentifier, ParliamentaryGroup, RosterSnapshot,
+RosterMembership and Office artifacts. Public officeholder scopes cover the
+Landtag Nordrhein-Westfalen, Bundestag members with NRW Land facet, Bundesrat NRW
+members (BE-56/BE-59), and BE-60's expansion to all 29 Großstädte, 31 Kreise,
+5 Regierungsbezirke, regional bodies (RVR, LVR/LWL) and the Landesregierung (75 catalogued scopes).
+Multi-format acquisition supports OParl 1.0/1.1 traversal and assembly, SessionNet/ALLRIS
+table parsing, and regional parsing with strict HTTPS and host allowlists. Each uses bounded
+structured jobs, original evidence archives and per-source resumable cursors. Observed rosters
+and mandate episodes are separate from actual personal service dates.
+Authenticated GET /public-offices supports namespaced scope queries, body and term filters,
+per-body coverage, acquired choices, and member-set reconciliation; desktop coverage and
+evidence views consume this HTTP surface.
+[Implementation contracts](GERMAN_PARLIAMENT_MEMBERS.md), [BE-60 implementation](BE60_IMPLEMENTATION.md)
 and [verification](VERIFICATION.md) distinguish capability from production population.

@@ -18,7 +18,7 @@ Company threshold and source approvals precede coding.
 
 ### BE-60 — Officeholders: municipal government and Landesregierung (implemented, 2026-11-29)
 
-[Plan](NRW_EXPANSION.md), decisions D-110–D-114; implementation complete, undergoing candidate qualification. Landesregierung NRW
+[Plan](NRW_EXPANSION.md), decisions D-110–D-114; implementation complete and merged into main in PR #34 (`447cbb8`). Landesregierung NRW
 (Ministerpräsident, ministers, Staatssekretäre, ministries) and, for every NRW
 Großstadt, Oberbürgermeister, honorary Bürgermeister, Verwaltungsvorstand, Rat,
 Bezirksvertretungen, over the 2020 and 2025 council terms; Kreise (Landrat,
@@ -26,15 +26,15 @@ Kreistag), Regionalverband Ruhr and LVR/LWL governing bodies (D-111), plus all
 five Regierungsbezirke (D-112). Official OParl/public-page sources and IT.NRW
 election results are approved; exact endpoints and terms catalogued.
 [Approved design and acceptance](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md),
-branch `codex/be-60-nrw-officeholders`, live base `6db52a9c3d64`.
+branch `codex/be-60-nrw-officeholders`, live base `6db52a9c3d64`, merged in PR #34.
 Multi-format acquisition, 75 catalogued scopes, episode identities, ontology 1.5.0,
-API history/body coverage and client are implemented and verified.
+API history/body coverage and client are implemented and verified; candidate qualification and production data runs open.
 [Current implementation and status](BE60_IMPLEMENTATION.md).
 
 ### BE-59 — Nordrhein-Westfalen rescope (2026-11-17)
 
 [Full package contract](NRW_SCOPE.md), branch `claude/gracious-sagan-hfh9fq`, live
-base `846ef04e6a13`, decisions D-107/D-108. The product narrows from Germany and
+base `846ef04e6a13`, merged in PR #32 (`6aae817`), decisions D-107/D-108. The product narrows from Germany and
 the EU to Nordrhein-Westfalen; time window, entity and relation types unchanged.
 Every retained source selects NRW at the source. EUR-Lex, GDELT, OffeneRegister,
 Gesetze im Internet, Bundestag DIP and 18 non-NRW roster scopes are retired;
@@ -47,7 +47,7 @@ graph reconciliation is part of this package.
 ### BE-58 — Source acquisition from 2020 (2026-11-12)
 
 [Full package contract](SOURCE_DATA_SCOPE.md), branch
-`codex/be-58-data-scope-2020`, live base `7ccdd365fc80`. All sources remain
+`codex/be-58-data-scope-2020`, live base `7ccdd365fc80`, merged in PR #31 (`d610ee8`). All sources remain
 mandatory. The inclusive acquisition floor does not exclude older facts inside
 current snapshots or constrain query/as-of dates. Scoped acquisition identities,
 completeness, replay, source/API/desktop wording and qualification belong to this
@@ -58,22 +58,24 @@ separate from implementation qualification.
 ### BE-57 — Corpus ingestion reliability (2026-11-10)
 
 [Package acceptance and source audit](CORPUS_INGESTION_RELIABILITY.md) govern
-`codex/be-57-corpus-ingestion-reliability`, live base `5f6456b2b40c`.
+`codex/be-57-corpus-ingestion-reliability`, live base `5f6456b2b40c`, merged in PR #30 (`7ccdd36`).
 Bulk acquisition, durable progress, full initial structured scope, partial-source
 failures and visible blocked states belong to this package. Production corpus
 coverage is not accepted by automated release qualification. FSD access, live OSM
 capacity, historical update reconciliation and a completed full ingest remain
 evidence obligations; the stopped data run is not restarted or published here.
 
-Updated 2026-10-29 on `codex/be-47-ingest-repair`, based on live-fetched main `f1e773812baf`. Canonical prefix **BE-**;
+Updated 2026-11-29 on main at `447cbb8`. Canonical prefix **BE-**;
 historical backend `WP-NN` maps to `BE-NN`, including the inserted BE-25a.
 The original roadmap defined WP-01–39 plus WP-25a (40 packages); WP-40 was a
 later coverage exercise. The separate desktop sequence is [DC](DESKTOP_ROADMAP.md).
 [ROADMAP](ROADMAP.md) coordinates the two tracks and the active delivery.
 
-Current implementation candidate (2026-11-07): **BE-56**, German parliamentary members
-and federal officeholders. See the package entry, [implementation contract](GERMAN_PARLIAMENT_MEMBERS.md)
-and [qualification evidence](VERIFICATION.md). Deployed population is a separate operator obligation.
+Current implementation state (2026-11-29): **BE-60**, NRW public officeholders scope
+and multi-format acquisition, is implemented and merged into main in PR #34 (`447cbb8`).
+See [BE-60 implementation](BE60_IMPLEMENTATION.md) and [qualification evidence](VERIFICATION.md).
+Full qualification (A6) and live production corpus ingestion remain open engineering/operator obligations.
+BE-61 (ownership and boards) and BE-62 (civil society) remain planned.
 
 Current-release qualification (2026-11-10): the descendant BE-45 / DC-17 readiness
 candidate passes the complete automated inventory and real-stack browser backup/
@@ -83,12 +85,30 @@ reference-hardware evidence retain their named obligations.
 
 ## Exact position and status vocabulary
 
-Implementation commits exist in main for **BE-01–40 and BE-25a**. This is not a
-claim that all original acceptance conditions are currently met. BE-41 was merged
-in PR #7 and BE-42 in PR #9 (`b1afc86`). **BE-43/DC-15 merged in PR #10** (`84c832d`), under the dynamic tracking
-contract confirmed in D-82. BE-44/DC-16 merged in PR #11 (`44ab4eb`).
-BE-45 merged in PR #12 (`b892875`) under the explicit D-84 evidence waiver;
-BE-46 merged in PR #13; BE-47 repairs the first full-ingest source contracts.
+Implementation commits exist in main for **BE-01–40, BE-25a, and BE-41 through BE-60**.
+This is not a claim that all original acceptance conditions are currently met.
+Merged backend work packages in main:
+- BE-41: PR #7 (`b9d940a`)
+- BE-42: PR #9 (`b1afc86`)
+- BE-43 / DC-15: PR #10 (`84c832d`)
+- BE-44 / DC-16: PR #11 (`44ab4eb`)
+- BE-45: PR #12 (`b892875`)
+- BE-46: PR #13 (`a434adc`)
+- BE-47: PR #15 (`8d4f64c`)
+- BE-48: PR #17 (`d5abd10`)
+- BE-49: PR #18 (`54c6a1a`)
+- BE-50: PR #19 (`6f77a00`)
+- BE-51: PR #20 (`4ef67c8`)
+- BE-52: PR #21 (`06bbfb4`)
+- BE-53: PR #22 (`029f2fc`)
+- BE-54: PR #23 (`66aecff`)
+- BE-55: PR #24 (`7c7be13`)
+- BE-56: PR #26 (`af403c4`)
+- BE-57: PR #30 (`7ccdd36`)
+- BE-58: PR #31 (`d610ee8`)
+- BE-59: PR #32 (`6aae817`)
+- BE-60: PR #34 (`447cbb8`)
+
 News is core scope immediately after the existing implementation, not a phase
 waiting for unrelated historical cleanups to finish.
 
@@ -361,7 +381,7 @@ qualified claims and cross-source analysis are already in core scope above.
 
 ### BE-47 — first full-ingest repair and source-contract qualification
 
-Active on `codex/be-47-ingest-repair`, base `f1e773812baf`.
+Merged in PR #15 (`8d4f64c`) from branch `codex/be-47-ingest-repair`, base `f1e773812baf`.
 [Acceptance and evidence](INGEST_RUN_DIAGNOSIS.md) cover DIP/auth/extraction,
 transport/error lifecycle, current GLEIF/TED/OffeneRegister/Transparency/EUR-Lex
 formats, the laws TOC defect, original bulk archives with bounded chunks and
@@ -376,7 +396,7 @@ no historical claim is silently upgraded to successful operator ingestion.
 
 ### BE-48 — second full-ingest repair
 
-Active implementation on `codex/be-48-ingest-rerun-repair`, live-main
+Merged in PR #17 (`d5abd10`) from branch `codex/be-48-ingest-rerun-repair`, live-main
 `a0ec26f92c7e`. Depends on BE-47 and the supplied five source job records.
 [Acceptance mapping](INGEST_RERUN_REPAIR.md) defines the full parent and evidence
 limits; VERIFICATION records the candidate result. External FSD/OSM availability,
@@ -385,7 +405,7 @@ operator graph coverage and actual OpenCode Go output remain separate evidence.
 
 ### BE-49 — third-ingest repair
 
-Selected on `codex/be-49-third-ingest-repair`, verified live-main `d5abd10fc055`.
+Merged in PR #18 (`54c6a1a`) from branch `codex/be-49-third-ingest-repair`, verified live-main `d5abd10fc055`.
 Depends on merged BE-48 and the supplied operator third-run summary/error record.
 [Completion checklist](INGEST_THIRD_RUN_REPAIR.md): correct Wikidata's read action,
 reject explicit API errors accurately, acquire OSM in bounded sequential partitions,
@@ -402,14 +422,14 @@ open; VERIFICATION retains the exact candidate and reproduced daemon error.
 
 ### BE-50 — adaptive OSM acquisition
 
-Branch `codex/be-50-adaptive-osm-acquisition`, live base `54c6a1a3efa2`.
+Merged in PR #19 (`6f77a00`) from branch `codex/be-50-adaptive-osm-acquisition`, live base `54c6a1a3efa2`.
 [Acceptance and limits](OSM_ADAPTIVE_ACQUISITION.md) cover durable subdivision,
 finite request/depth limits, leaf completeness and graph recovery. Deployment and
 live national capacity remain unverified; qualification is recorded separately.
 
 ### BE-51 — dedicated embedding credential and role pricing
 
-Implementation and affected checks pass on `codex/be-51-dedicated-embedding-credential`.
+Merged in PR #20 (`4ef67c8`) from branch `codex/be-51-dedicated-embedding-credential`.
 [Acceptance and operator handoff](EMBEDDING_CREDENTIALS.md): dedicated masked
 secret, no chat-key fallback, role-specific catalogue authentication/pricing and
 guardrail diagnostics. Model pins, dimensions and production state are unchanged.
@@ -420,7 +440,7 @@ runner. Operator deployment and live embedding/feeds evidence remain separate.
 
 ### BE-52 — ingest source repair
 
-Selected on `codex/be-52-ingest-source-repair`, live base `4ef67c89ae67`.
+Merged in PR #21 (`06bbfb4`) from branch `codex/be-52-ingest-source-repair`, live base `4ef67c89ae67`.
 [Full acceptance and source contract](INGEST_SOURCE_REPAIR.md): resilient partial
 feeds with honest nonempty checkpoints, ontology-derived versioned extraction
 constraints and preserved rejection archives, bounded TED/FSD retries with every
@@ -438,7 +458,7 @@ OSM policy obligations retain their owners; no production ingestion or push occu
 
 ### BE-53 — dead-feed disposition and OSM transport
 
-Selected on `codex/be-53-feed-and-osm-transport` from live main `4ef67c89ae67`.
+Merged in PR #22 (`029f2fc`) from branch `codex/be-53-feed-and-osm-transport` from live main `4ef67c89ae67`.
 [Acceptance and prerequisites](OSM_TRANSPORT_POLICY.md) define the full package.
 BE-52 / PR #21 remains independent. All BE-53 checklist items and the full frozen
 standalone candidate pass (1,339 cases including runtime stack). After PR #21
@@ -448,7 +468,7 @@ unmeasured. See VERIFICATION.
 
 ### BE-54 — feeds extraction evidence-span conformance, iteration two
 
-Selected on `codex/be-54-extraction-span-geometry` from verified live main
+Merged in PR #23 (`66aecff`) from branch `codex/be-54-extraction-span-geometry` from verified live main
 `029f2fceea1d`. [Full checklist](EXTRACTION_SPAN_GEOMETRY.md): trace exact passage
 coordinates, version explicit lengths and per-passage wire bounds, preserve strict
 rejection/archive/checkpoints, regress the observed second-item overflow, qualify
@@ -463,7 +483,7 @@ without push, deployment or paid verification. See VERIFICATION.
 
 ### BE-55 — GDELT backlog addressing and OSM per-leaf failures
 
-Owner-selected 2026-11-04; branch `codex/be-55-gdelt-backlog-and-osm-leaves`,
+Merged in PR #24 (`7c7be13`) from branch `codex/be-55-gdelt-backlog-and-osm-leaves`,
 live base `029f2fceea1d`. Depends on accepted BE-41 and merged BE-47/49/50/52/53,
 not BE-54. [Full acceptance](GDELT_BACKLOG_OSM_LEAVES.md): oldest bounded GDELT
 checkpoint prefix, durable failed OSM leaves with sibling continuation and
@@ -482,7 +502,8 @@ original frozen qualification evidence remains scoped to its recorded source.
 
 ### BE-56 — German parliamentary members and federal officeholders
 
-Status: implementation present under D-98; A7 full qualification is blocked by
+Status: merged in PR #26 (`af403c4`) from branch `codex/be-56-german-parliament-members`,
+based on live-verified main `d967bae244dc`; A7 full qualification is blocked by
 the environment’s 8 GB disk capacity. Five lanes / 1,397 tests and static guards
 pass; exact evidence and the remaining runtime-stack obligation are in VERIFICATION.
 [Full plan and acceptance A1–A8](GERMAN_PARLIAMENT_MEMBERS.md) cover every serving
@@ -500,7 +521,6 @@ qualify exact official roster endpoints and fixtures before coding each format.
 Wikidata remains identity enrichment, not roster enumeration. Initial complete
 historical backfill, municipal/European Parliament coverage and completing
 DAX boards are not prerequisites. Implementation and measured deployed population
-must be reported separately. Implementation branch is `codex/be-56-german-parliament-members`, based on live-verified
-main `d967bae244dc`. All 21 mappings, retained-evidence DIP repair, coverage API and
+must be reported separately. All 21 mappings, retained-evidence DIP repair, coverage API and
 generic desktop compatibility are implemented. No production ingestion or deployment
 is performed. Source qualification and public DIP authentication are in [BE56_SOURCES](BE56_SOURCES.md).

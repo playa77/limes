@@ -1,5 +1,14 @@
 # Desktop work-package roadmap
 
+## BE-60 supporting consumer compatibility — NRW public officeholders (2026-11-29)
+
+[BE-60 implementation](BE60_IMPLEMENTATION.md), merged into main in PR #34 (`447cbb8`).
+The desktop web client is updated to consume the expanded authenticated `/public-offices`
+API: suggestions, body and term filters, per-body coverage badges, and episode row keys
+preserving multiple offices per person across snapshots. Contract schemas (`openapi.json`,
+`schema.ts`) regenerated and verified by `test_openapi_surface.py`; dedicated view test
+`desktop/web/src/views/__tests__/public-offices.test.tsx` (6 tests passing).
+
 ## BE-58 — Source acquisition from 2020 (2026-11-12)
 
 [Full package contract](SOURCE_DATA_SCOPE.md), branch
@@ -22,13 +31,13 @@ this sequence with the [backend](BACKEND_ROADMAP.md).
 
 DC-01–13 implementations are in main, merged at `5ab2d4e` on 2026-09-10.
 Current runtime auth/backup/lifecycle changes subsequently updated them.
-**DC-14 implementation and local qualification are accepted**; DC-15 and DC-16 are
-core news consumer work paired with BE-43 and BE-44 respectively. DC-15 merged
-with BE-43 in PR #10; DC-16 merged with BE-44 in PR #11 (`44ab4eb`);
+**DC-14 implementation and local qualification are accepted** (merged in PR #14, `f1e7738`);
+DC-15 and DC-16 are core news consumer work paired with BE-43 and BE-44 respectively.
+DC-15 merged with BE-43 in PR #10 (`84c832d`); DC-16 merged with BE-44 in PR #11 (`44ab4eb`);
 DC-14's repairs are implemented on `codex/dc-14-desktop-qualification`; the final
 candidate passes all five suites (VERIFICATION). Reference/platform/deployment and original-review evidence
 remain explicitly bounded in [DESKTOP_QUALIFICATION](DESKTOP_QUALIFICATION.md). **DC-17
-(D-99) replaces the retired PySide6/QWebEngine stack with the ReUI web client
+(D-99, merged in PR #28, `1dd2d82`) replaces the retired PySide6/QWebEngine stack with the ReUI web client
 plus launcher; its Qt-era external evidence (REF-DC-1/DEP-DC-1 style platform
 and manual deployment observations) binds the retired stack, and the web
 client's own qualification status is named in the DC-17 row.** There is no
