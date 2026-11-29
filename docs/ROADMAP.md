@@ -2,14 +2,19 @@
 
 ## BE-60–BE-62 — NRW entity expansion (planned, 2026-11-17)
 
-[Plan](NRW_EXPANSION.md), decision D-110. Three parent packages, none started:
+[Plan](NRW_EXPANSION.md), decisions D-110/D-111. Three parent packages:
 **BE-60** officeholders (municipal government of every NRW Großstadt plus the
 Landesregierung, Kreise, RVR and LVR/LWL bodies — D-111); **BE-61** ownership and boards (city and state holdings,
 corporate boards, board-related ontology changes); **BE-62** civil society
 (media incl. WDR, churches and Kammern, foundations and Vereine, party
 Landes- and Kreisverbände, sport, culture,
 `wikidata_nrw` subclass fix). Source approvals and size thresholds are decided
-per package before coding; no source is registered.
+per package before coding; no expansion source is registered. BE-60's official
+source categories and all five Regierungsbezirke were approved on 2026-11-28
+(D-112); its [implementation design](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md)
+is approved on `codex/be-60-nrw-officeholders`. BE-60 is partially implemented,
+not accepted; [progress and remaining work](BE60_IMPLEMENTATION.md).
+BE-61/BE-62 remain unstarted.
 
 ## BE-59 — Nordrhein-Westfalen rescope (2026-11-17)
 

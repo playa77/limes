@@ -376,9 +376,27 @@ export interface ScopeCoverage {
   diagnosis: string[]
 }
 
+export interface BodyCoverage extends ScopeCoverage {
+  membership_kind: string
+  body: string
+  role: string | null
+}
+
+export interface RosterChoice {
+  membership_kind: string
+  scope: string
+  body: string | null
+  institution: string | null
+  term: string | null
+  role: string | null
+}
+
 export interface OfficesResponse {
   coverage_status: string
   scopes: ScopeCoverage[]
+  metadata_truncated: boolean
+  bodies: BodyCoverage[]
+  choices: RosterChoice[]
   members: JsonObject[]
   truncated: boolean
   diagnosis: string[]
@@ -722,26 +740,43 @@ export function enrichmentFromApi(d: JsonObject): EnrichmentResponse {
 export function officesFromApi(d: JsonObject): OfficesResponse {
   return {
     coverage_status: str(d.coverage_status ?? "partial"),
-    scopes: (arr(d.scopes) as JsonObject[]).map((s) => ({
-      scope: str(s.scope),
-      institution: str(s.institution),
-      snapshot_id: optStr(s.snapshot_id),
-      status: str(s.status ?? "missing"),
-      observed_at: optStr(s.observed_at),
-      term: optStr(s.term),
-      expected: optNum(s.expected),
-      acquired: num(s.acquired ?? 0),
-      loaded: num(s.loaded ?? 0),
-      distinct_persons: num(s.distinct_persons ?? 0),
-      unresolved: num(s.unresolved ?? 0),
-      failed_rows: optNum(s.failed_rows),
-      stale: optBool(s.stale),
-      check_basis: optStr(s.check_basis),
-      diagnosis: (arr(s.diagnosis) as unknown[]).map(String),
+    scopes: (arr(d.scopes) as JsonObject[]).map(scopeCoverageFromApi),
+    metadata_truncated: bool(d.metadata_truncated ?? false),
+    bodies: (arr(d.bodies) as JsonObject[]).map((item) => ({
+      ...scopeCoverageFromApi(item), body: str(item.body), role: optStr(item.role),
+      membership_kind: str(item.membership_kind ?? "office"),
+    })),
+    choices: (arr(d.choices) as JsonObject[]).map((choice) => ({
+      scope: str(choice.scope),
+      membership_kind: str(choice.membership_kind ?? "office"),
+      body: optStr(choice.body),
+      institution: optStr(choice.institution),
+      term: optStr(choice.term),
+      role: optStr(choice.role),
     })),
     members: arr(d.members) as JsonObject[],
     truncated: bool(d.truncated ?? false),
     diagnosis: (arr(d.diagnosis) as unknown[]).map(String),
+  }
+}
+
+function scopeCoverageFromApi(s: JsonObject): ScopeCoverage {
+  return {
+    scope: str(s.scope),
+    institution: str(s.institution),
+    snapshot_id: optStr(s.snapshot_id),
+    status: str(s.status ?? "missing"),
+    observed_at: optStr(s.observed_at),
+    term: optStr(s.term),
+    expected: optNum(s.expected),
+    acquired: num(s.acquired ?? 0),
+    loaded: num(s.loaded ?? 0),
+    distinct_persons: num(s.distinct_persons ?? 0),
+    unresolved: num(s.unresolved ?? 0),
+    failed_rows: optNum(s.failed_rows),
+    stale: optBool(s.stale),
+    check_basis: optStr(s.check_basis),
+    diagnosis: (arr(s.diagnosis) as unknown[]).map(String),
   }
 }
 

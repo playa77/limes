@@ -5,6 +5,42 @@ reversibility: **R1** reversible in under an hour, **R2** bounded recoverable
 cost, **R3** one-way door. Written when each decision is made, latest first.
 Nothing here is a status report; unlogged decisions are unmade decisions.
 
+## 2026-11-28 — D-114 (R2) — Retain uncertain official roster identities
+
+[ADR D-114](docs/decisions/D-114-be60-observation-identities.md) records the
+source-evidenced identity fallback for unlinked official rows and office-only
+URLs: observation identities, explicit conflicts/review and no name-only merge.
+Explicit council context owns Fraktion attachment. Status: accepted within the
+approved BE-60 design; no deployed repair or full-package acceptance.
+
+## 2026-11-28 — D-113 (R2) — Preserve body and membership episode identities
+
+Accepted implementation decision within the user-approved BE-60 design:
+[ADR D-113](docs/decisions/D-113-be60-roster-episodes.md). Add optional body and
+membership identities without changing legacy roster IDs; separate person counts
+from mandate episodes and retain source-dated history. Ontology 1.5.0 is additive;
+no deployed migration or complete-parent acceptance is inferred.
+
+## 2026-11-28 — D-112 (R2) — Authorize BE-60 official sources and Regierungsbezirke
+
+**Context.** The user requested implementation of the next complete work
+package. D-110/D-111 and [NRW expansion](docs/NRW_EXPANSION.md) identify BE-60
+as the recommended next parent, with source approval and Regierungsbezirke
+scope still open. **Decision.** The user's 2026-11-28 answers approve official
+OParl endpoints and public official fallback pages for every covered city, all
+31 Kreise, RVR, LVR/LWL and Landesregierung, plus IT.NRW election results;
+include all five Regierungsbezirke and their Regierungspräsidenten.
+**Rationale.** Cover the agreed officeholder scope through its official sources,
+including jurisdictions without OParl. **Alternatives.** Endpoint-by-endpoint
+approval and leaving Regierungsbezirke out were offered; the user chose category
+approval and inclusion. **Consequences.** Qualification of exact endpoints,
+historical terms and coverage remains implementation work. Approval is reusable
+inside these source categories; it is neither endpoint qualification nor approval
+for production ingestion, deployment or publication. The [implementation design
+proposal](docs/superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md)
+preserves complete-parent acceptance; technical design remains proposed.
+Status: accepted (source authorization and scope).
+
 ## 2026-11-17 — D-111 (R1) — Assign four omitted categories to BE-60 and BE-62
 
 **Context.** Review of the D-110 plan found categories named in the gap analysis

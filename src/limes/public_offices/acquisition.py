@@ -13,7 +13,7 @@ from limes.archive.store import ArchiveStore
 from limes.errors import SourceFetchError, SourceParseError
 from limes.geo_scope import NAME as NRW_NAME
 from limes.graph.driver import GraphDriver
-from limes.public_offices.catalogue import BY_CODE, Scope
+from limes.public_offices.catalogue import Scope
 from limes.public_offices.models import Member, Snapshot
 from limes.public_offices.parsing import parse_page
 from limes.sources.base import fetch_bytes
@@ -151,7 +151,9 @@ class Acquisition:
     @staticmethod
     def _allow(scope: Scope, url: str) -> None:
         parts = urlsplit(url)
-        hosts = {urlsplit(scope.url).hostname, "www.abgeordnetenwatch.de"}
+        hosts = {urlsplit(scope.url).hostname, *getattr(scope, "allowed_hosts", ())}
+        if scope.kind in ("parliament", "federal_council"):
+            hosts.add("www.abgeordnetenwatch.de")
         if (
             parts.scheme != "https"
             or parts.hostname not in hosts
@@ -168,6 +170,21 @@ class Acquisition:
         fresh: bool,
         observed: str,
     ) -> Snapshot:
+        if scope.kind == "oparl":
+            return Acquisition._collect_oparl(scope, read, fresh, observed)
+        if scope.kind in ("council", "sessionnet", "allris"):
+            return Acquisition._collect_council(scope, read, fresh, observed)
+        if scope.kind in (
+            "regional",
+            "govt-directory",
+            "rp",
+            "assembly",
+            "lwl-finance",
+            "lvr-directory",
+            "rvr-directory",
+        ):
+            return Acquisition._collect_regional(scope, read, fresh, observed)
+
         todo = [scope.url]
         seen: set[str] = set()
         members: dict[str, Member] = {}
@@ -298,6 +315,226 @@ class Acquisition:
             historical_members=historical_members,
         )
 
+    @staticmethod
+    def _collect_oparl(
+        scope: Scope,
+        read: Callable[[str, bool], tuple[bytes, str, str]],
+        fresh: bool,
+        observed: str,
+    ) -> Snapshot:
+        from typing import Any
+
+        from limes.public_offices.oparl import (
+            assemble_oparl_snapshot,
+            merge_oparl_objects,
+            parse_oparl_page,
+        )
+
+        raw, digest, retrieved_at = read(scope.url, fresh)
+        pages: list[dict[str, str]] = [
+            {"url": scope.url, "sha256": digest, "retrieved_at": retrieved_at}
+        ]
+        evidence: dict[str, dict[str, str]] = {scope.url: {"url": scope.url, "hash": digest}}
+        first_page = parse_oparl_page(raw, scope.url)
+        body_candidates = [
+            o for o in first_page.objects if str(o.get("type", "")).endswith("/Body")
+        ]
+        if not body_candidates:
+            raise SourceParseError("OParl: qualified Body missing")
+        body = body_candidates[0]
+        objects: dict[str, dict[str, Any]] = {body["id"]: body}
+        merge_oparl_objects(objects, first_page.objects)
+
+        todo_collections: list[str] = []
+        for key in (
+            "organization",
+            "person",
+            "membership",
+            "legislativeTermList",
+            "legislativeTerm",
+        ):
+            val = body.get(key)
+            if isinstance(val, str):
+                todo_collections.append(val)
+            elif isinstance(val, list):
+                todo_collections.extend(u for u in val if isinstance(u, str))
+
+        seen_oparl: set[str] = {scope.url}
+        while todo_collections:
+            c_url = todo_collections.pop(0)
+            if c_url in seen_oparl:
+                continue
+            if len(seen_oparl) >= MAX_PAGES:
+                raise SourceFetchError("public offices: pagination bound exceeded")
+            seen_oparl.add(c_url)
+            c_raw, c_digest, c_retrieved = read(c_url, fresh)
+            pages.append({"url": c_url, "sha256": c_digest, "retrieved_at": c_retrieved})
+            evidence[c_url] = {"url": c_url, "hash": c_digest}
+            c_page = parse_oparl_page(c_raw, c_url)
+            merge_oparl_objects(objects, c_page.objects)
+            for next_url in c_page.next_urls:
+                if next_url not in seen_oparl:
+                    todo_collections.append(next_url)
+
+        org_kinds = dict(getattr(scope, "organization_kinds", ()))
+        if not org_kinds:
+            councils = [
+                o["id"]
+                for o in objects.values()
+                if str(o.get("type", "")).endswith("/Organization")
+                and any(w in str(o.get("name", "")).lower() for w in ("rat", "kreistag"))
+            ]
+            default_council = councils[0] if councils else None
+            for o in objects.values():
+                if str(o.get("type", "")).endswith("/Organization"):
+                    name = str(o.get("name", "")).lower()
+                    if "fraktion" in name or "gruppe" in name:
+                        org_kinds[o["id"]] = "group"
+                    elif o["id"] == default_council:
+                        org_kinds[o["id"]] = "council"
+                    elif "ausschuss" in name or "kommission" in name:
+                        org_kinds[o["id"]] = "committee"
+                    elif "bezirk" in name:
+                        org_kinds[o["id"]] = "district"
+                    else:
+                        org_kinds[o["id"]] = "council"
+
+        term_ids = dict(getattr(scope, "term_ids", ()))
+        group_parents = dict(getattr(scope, "group_parents", ()))
+        snapshot = assemble_oparl_snapshot(
+            scope.code,
+            body,
+            objects,
+            datetime.fromisoformat(observed),
+            evidence,
+            organization_kinds=org_kinds,
+            term_ids=term_ids if term_ids else None,
+            group_parents=group_parents if group_parents else None,
+        )
+        snapshot.pages = pages
+        return snapshot
+
+    @staticmethod
+    def _collect_council(
+        scope: Scope,
+        read: Callable[[str, bool], tuple[bytes, str, str]],
+        fresh: bool,
+        observed: str,
+    ) -> Snapshot:
+        from limes.public_offices.council_parsing import parse_council_page
+
+        c_format = getattr(scope, "format", None) or (
+            "allris" if "allris" in scope.url.lower() or "gr020" in scope.url else "sessionnet"
+        )
+        raw, digest, retrieved_at = read(scope.url, fresh)
+        pages: list[dict[str, str]] = [
+            {"url": scope.url, "sha256": digest, "retrieved_at": retrieved_at}
+        ]
+        obs_dt = datetime.fromisoformat(observed)
+        body_id = getattr(scope, "body_id", None) or f"{scope.code}:council"
+        body_name = getattr(scope, "body_name", None) or scope.name
+        term = getattr(scope, "term", None)
+        main_page = parse_council_page(
+            c_format, raw, scope.url, obs_dt, body_id=body_id, body_name=body_name, term=term
+        )
+        members = list(main_page.members)
+        historical = list(main_page.historical_members)
+        for m in [*members, *historical]:
+            m.evidence_hash = digest
+            m.evidence_url = scope.url
+
+        term_urls = list(getattr(scope, "term_urls", ()))
+        for term_name, t_url in term_urls:
+            if t_url == scope.url:
+                continue
+            t_raw, t_digest, t_retrieved = read(t_url, fresh)
+            pages.append({"url": t_url, "sha256": t_digest, "retrieved_at": t_retrieved})
+            t_page = parse_council_page(
+                c_format,
+                t_raw,
+                t_url,
+                obs_dt,
+                body_id=body_id,
+                body_name=body_name,
+                term=term_name,
+            )
+            for tm in [*t_page.members, *t_page.historical_members]:
+                tm.evidence_hash = t_digest
+                tm.evidence_url = t_url
+                historical.append(tm)
+
+        expected_ids = sorted(
+            m.membership_id or m.external_id for m in members if m.membership_id or m.external_id
+        )
+        return Snapshot(
+            scope=scope.code,
+            observed_at=obs_dt,
+            members=members,
+            historical_members=historical,
+            expected_ids=expected_ids,
+            expected_count=main_page.expected_count
+            if main_page.expected_count is not None
+            else len(members),
+            pages=pages,
+            term=term or main_page.term,
+            check_basis="official_council_roster",
+        )
+
+    @staticmethod
+    def _collect_regional(
+        scope: Scope,
+        read: Callable[[str, bool], tuple[bytes, str, str]],
+        fresh: bool,
+        observed: str,
+    ) -> Snapshot:
+        from limes.public_offices.regional_parsing import parse_regional_page
+
+        p_type = getattr(scope, "parser_type", None) or scope.kind
+        raw, digest, retrieved_at = read(scope.url, fresh)
+        pages: list[dict[str, str]] = [
+            {"url": scope.url, "sha256": digest, "retrieved_at": retrieved_at}
+        ]
+        obs_dt = datetime.fromisoformat(observed)
+        main_page = parse_regional_page(p_type, raw, scope.url, obs_dt)
+        members = list(main_page.members)
+        historical = list(main_page.historical_members)
+        for m in [*members, *historical]:
+            m.evidence_hash = digest
+            m.evidence_url = scope.url
+
+        item_parser = getattr(scope, "item_parser_type", None) or "govt-profile"
+        seen_regional: set[str] = {scope.url}
+        for next_url in main_page.next_urls:
+            if next_url in seen_regional or len(seen_regional) >= MAX_PAGES:
+                continue
+            seen_regional.add(next_url)
+            sub_raw, sub_digest, sub_retrieved = read(next_url, fresh)
+            pages.append({"url": next_url, "sha256": sub_digest, "retrieved_at": sub_retrieved})
+            sub_page = parse_regional_page(item_parser, sub_raw, next_url, obs_dt)
+            for sm in sub_page.members:
+                sm.evidence_hash = sub_digest
+                sm.evidence_url = next_url
+                members.append(sm)
+            for sh in sub_page.historical_members:
+                sh.evidence_hash = sub_digest
+                sh.evidence_url = next_url
+                historical.append(sh)
+
+        expected_ids = sorted(
+            m.membership_id or m.external_id for m in members if m.membership_id or m.external_id
+        )
+        return Snapshot(
+            scope=scope.code,
+            observed_at=obs_dt,
+            members=members,
+            historical_members=historical,
+            expected_ids=expected_ids,
+            expected_count=main_page.expected_count,
+            pages=pages,
+            term=main_page.term,
+            check_basis="official_regional_roster",
+        )
+
 
 def _signature(snapshot: Snapshot) -> str:
     data = snapshot.model_dump(mode="json", exclude={"pages", "consistent"})
@@ -309,7 +546,9 @@ def _signature(snapshot: Snapshot) -> str:
 
 
 def selected_scope(code: str) -> Scope:
+    from limes.public_offices.catalogue import CATALOGUE_BY_CODE
+
     try:
-        return BY_CODE[code]
+        return CATALOGUE_BY_CODE[code]
     except KeyError as exc:
         raise SourceFetchError("unknown public office coverage scope") from exc

@@ -1,5 +1,31 @@
 # Verification and acceptance evidence
 
+## 2026-11-29 — BE-60 supporting implementation, parent incomplete
+
+No complete BE-60 acceptance. [Implementation state and remaining A1–A6
+obligations](BE60_IMPLEMENTATION.md), approved design and decisions D-112–D-114
+govern branch `codex/be-60-nrw-officeholders`, live base `6db52a9c3d64`.
+
+Current continuation: full development unit lane **1003 passed**, three existing
+warnings, 152.97 seconds (`work/be60/unit-continuation.log`). Later historical
+conflict/API serialization edits have final affected evidence: **101 unit tests**
+passed and **15 roster/API/migration graph tests** passed, one existing Starlette
+warning, 33.69 seconds (`work/be60/graph-final.log`). Earlier failed/red reports
+remain preserved. Web **55 passed**; canonical schema generation, TypeScript,
+production build, scoped ESLint and OpenAPI contract **3 passed**. Existing build
+chunk/ReUI warnings remain. Ruff, mypy (159 source files), documentation,
+generated-runtime and whitespace guards pass. No visual browser check.
+
+The continuation adds actual SessionNet and regional source fixtures, body/type/
+role/term coverage and acquired API choices, existing client compatibility, and
+reviewed corrections for dates, missing terms and identity uncertainty. Independent
+component review is not a complete-parent review. No unchanged full qualification
+candidate, complete acceptance/runtime-stack run or source acquisition integration
+is claimed. New sources remain unregistered. Missing city/Kreis channels/history,
+denied/challenged required portals and LVR/LWL count discrepancies still gate A1;
+A2, complete expansion A4/A5 and A6 remain open. See the exact source matrices and
+remaining-work record. No commit, push, deployment, production ingest or paid call.
+
 ## 2026-11-17 — Nordrhein-Westfalen rescope (BE-59)
 
 **N1–N7 accepted.** Graph-backed lanes passed in PR CI on `6b491bea8bff`

@@ -644,6 +644,68 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** BodyCoverage */
+        BodyCoverage: {
+            /** Scope */
+            scope: string;
+            /** Institution */
+            institution: string;
+            /** Snapshot Id */
+            snapshot_id?: string | null;
+            /**
+             * Status
+             * @default missing
+             * @enum {string}
+             */
+            status: "missing" | "failed" | "partial" | "reconciled" | "unverified";
+            /** Observed At */
+            observed_at?: string | null;
+            /** Term */
+            term?: string | null;
+            /** Expected */
+            expected?: number | null;
+            /**
+             * Acquired
+             * @default 0
+             */
+            acquired: number;
+            /**
+             * Loaded
+             * @default 0
+             */
+            loaded: number;
+            /**
+             * Distinct Persons
+             * @default 0
+             */
+            distinct_persons: number;
+            /**
+             * Unresolved
+             * @default 0
+             */
+            unresolved: number;
+            /** Failed Rows */
+            failed_rows?: number | null;
+            /** Stale */
+            stale?: boolean | null;
+            /** Check Basis */
+            check_basis?: string | null;
+            /**
+             * Diagnosis
+             * @default []
+             */
+            diagnosis: string[];
+            /**
+             * Membership Kind
+             * @default office
+             * @enum {string}
+             */
+            membership_kind: "office" | "group";
+            /** Body */
+            body: string;
+            /** Role */
+            role?: string | null;
+        };
         /**
          * BuilderHop
          * @description One ordered hop of a `BuilderSpec`. The direction is relative to the
@@ -1299,6 +1361,21 @@ export interface components {
              */
             scopes: components["schemas"]["ScopeCoverage"][];
             /**
+             * Choices
+             * @default []
+             */
+            choices: components["schemas"]["RosterChoice"][];
+            /**
+             * Bodies
+             * @default []
+             */
+            bodies: components["schemas"]["BodyCoverage"][];
+            /**
+             * Metadata Truncated
+             * @default false
+             */
+            metadata_truncated: boolean;
+            /**
              * Members
              * @default []
              */
@@ -1377,6 +1454,25 @@ export interface components {
              * Format: date-time
              */
             recorded_at: string;
+        };
+        /** RosterChoice */
+        RosterChoice: {
+            /**
+             * Membership Kind
+             * @default office
+             * @enum {string}
+             */
+            membership_kind: "office" | "group";
+            /** Scope */
+            scope: string;
+            /** Body */
+            body?: string | null;
+            /** Institution */
+            institution?: string | null;
+            /** Term */
+            term?: string | null;
+            /** Role */
+            role?: string | null;
         };
         /**
          * RunStatus
@@ -1656,6 +1752,7 @@ export interface operations {
             query?: {
                 scope?: string | null;
                 term?: string | null;
+                body?: string | null;
                 as_of?: string | null;
                 believed?: string | null;
                 limit?: number;

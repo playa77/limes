@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import csv
 import unicodedata
+from dataclasses import dataclass
+from datetime import date
 from functools import cache
 from importlib.resources import files
 
@@ -63,3 +65,79 @@ def address_in_nrw(country: str | None, postcode: str | None, city: str | None =
     if code:
         return code in postcode_table()
     return bool(city) and _fold(str(city)) in municipality_names()
+
+
+@dataclass(frozen=True)
+class AdministrativeArea:
+    """A qualified jurisdiction; identifier precision distinguishes its level."""
+
+    identifier: str
+    name: str
+    level: str
+    population: int | None = None
+    reference_date: date | None = None
+
+
+def parse_officeholder_geography(text: str) -> tuple[AdministrativeArea, ...]:
+    """Read the pinned NRW reference, failing closed on ambiguous scope rows."""
+    reader = csv.DictReader(text.splitlines(), delimiter=";")
+    if reader.fieldnames != ["identifier", "name", "level", "population", "reference_date"]:
+        raise ValueError("Invalid officeholder geography header")
+    areas: list[AdministrativeArea] = []
+    seen: set[str] = set()
+    widths = {"city": 8, "county": 5, "region": 3}
+    for row in reader:
+        identifier, name, level = row["identifier"], row["name"], row["level"]
+        if (
+            None in row or any(value is None for value in row.values())
+            or level not in widths or not name.strip() or name != name.strip()
+            or not identifier.isascii() or not identifier.isdigit()
+            or not identifier.startswith("05") or len(identifier) != widths.get(level)
+            or identifier[:3] not in ("051", "053", "055", "057", "059")
+            or identifier in seen
+        ):
+            raise ValueError("Invalid or duplicate NRW administrative identifier")
+        population = None
+        reference_date = None
+        if level == "city":
+            if not row["population"].isascii() or not row["population"].isdigit():
+                raise ValueError("Invalid city population")
+            population = int(row["population"])
+            reference_date = date.fromisoformat(row["reference_date"])
+            if population < 100_000 or reference_date.isoformat() != row["reference_date"]:
+                raise ValueError("City is outside the dated population threshold")
+        elif row["population"] or row["reference_date"]:
+            raise ValueError("Population threshold belongs only to city rows")
+        areas.append(AdministrativeArea(identifier, name, level, population, reference_date))
+        seen.add(identifier)
+    if not areas:
+        raise ValueError("Empty officeholder geography")
+    return tuple(areas)
+
+
+@cache
+def _officeholder_geography() -> tuple[AdministrativeArea, ...]:
+    text = files("limes.reference").joinpath("nrw_officeholders_2026-06-30.csv").read_text(
+        encoding="utf-8"
+    )
+    return parse_officeholder_geography(text)
+
+
+def nrw_grossstaedte() -> tuple[AdministrativeArea, ...]:
+    """Cities with at least 100,000 residents at the pinned IT.NRW date."""
+    return tuple(area for area in _officeholder_geography() if area.level == "city")
+
+
+def nrw_kreise() -> tuple[AdministrativeArea, ...]:
+    """All 31 Kreise, including Städteregion Aachen as its own jurisdiction."""
+    return tuple(area for area in _officeholder_geography() if area.level == "county")
+
+
+def nrw_regierungsbezirke() -> tuple[AdministrativeArea, ...]:
+    """The five Regierungsbezirke with their three-digit administrative codes."""
+    return tuple(area for area in _officeholder_geography() if area.level == "region")
+
+
+def is_nrw_grossstadt(ags: str | None) -> bool:
+    """Exact municipal AGS membership; county and legacy election IDs do not match."""
+    return any(area.identifier == ags for area in nrw_grossstaedte())

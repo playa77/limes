@@ -293,8 +293,18 @@ source-scoped `external_id`; `RosterSnapshot` and `RosterMembership` have immuta
 Roster assertions expose `validity_basis=roster_observation` and `roster_snapshot_id`;
 unknown personal service dates stay unknown. Loader-owned `PersonIdentityReview`
 and `RosterLoadCheck` are system audit/qualification nodes, not ontology entities.
-Authenticated `GET /public-offices` accepts scope, term, as_of, believed, limit
-and include_members; reports all selected missing/failed/partial/stale scopes.
+Authenticated `GET /public-offices` accepts scope, body, term, as_of, believed,
+limit and include_members; reports all selected missing/failed/partial/stale scopes.
+The BE-60 supporting implementation adds optional body/episode identities and
+acquired `roster_index`/`term_index` metadata (ontology 1.5.0, additive migration
+0003). Historical term selection remains possible when its loaded episodes are
+missing. `choices` reflect the latest acquired snapshot independently of member
+filters/limit; `bodies` reconcile acquired and loaded body/role/term episode sets.
+Whole-source counts never certify independent sub-body counts. Both metadata
+lists are bounded to 5000 rows, with `metadata_truncated` and diagnosis; member
+truncation remains separate. Council service dates do not date Fraktion entry.
+These additive reads do not qualify or register BE-60 expansion sources; complete
+source/acquisition acceptance remains open in [BE-60 progress](BE60_IMPLEMENTATION.md).
 The bounded `public-offices-identify --identity-reviews JSON` operator job requires
 archived evidence and explicit canonical identity, retaining earlier assertions.
 Migration 0002 repairs only legacy DIP-owned assertions and office keys, preserving

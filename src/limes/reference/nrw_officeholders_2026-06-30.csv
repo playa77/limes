@@ -1,0 +1,66 @@
+identifier;name;level;population;reference_date
+05111000;Düsseldorf;city;619123;2026-06-30
+05112000;Duisburg;city;499373;2026-06-30
+05113000;Essen;city;567076;2026-06-30
+05114000;Krefeld;city;230142;2026-06-30
+05116000;Mönchengladbach;city;266215;2026-06-30
+05117000;Mülheim an der Ruhr;city;171605;2026-06-30
+05119000;Oberhausen;city;212802;2026-06-30
+05120000;Remscheid;city;113192;2026-06-30
+05122000;Solingen;city;164147;2026-06-30
+05124000;Wuppertal;city;355719;2026-06-30
+05162024;Neuss;city;153466;2026-06-30
+05170024;Moers;city;101355;2026-06-30
+05314000;Bonn;city;321216;2026-06-30
+05315000;Köln;city;1023472;2026-06-30
+05316000;Leverkusen;city;168320;2026-06-30
+05334002;Aachen;city;263228;2026-06-30
+05378004;Bergisch Gladbach;city;111013;2026-06-30
+05512000;Bottrop;city;118232;2026-06-30
+05513000;Gelsenkirchen;city;265615;2026-06-30
+05515000;Münster;city;305192;2026-06-30
+05562032;Recklinghausen;city;114658;2026-06-30
+05711000;Bielefeld;city;330585;2026-06-30
+05774032;Paderborn;city;155588;2026-06-30
+05911000;Bochum;city;357887;2026-06-30
+05913000;Dortmund;city;598267;2026-06-30
+05914000;Hagen;city;188952;2026-06-30
+05915000;Hamm;city;178918;2026-06-30
+05916000;Herne;city;156442;2026-06-30
+05970040;Siegen;city;102333;2026-06-30
+05154;Kreis Kleve;county;;
+05158;Kreis Mettmann;county;;
+05162;Rhein-Kreis Neuss;county;;
+05166;Kreis Viersen;county;;
+05170;Kreis Wesel;county;;
+05334;Städteregion Aachen;county;;
+05358;Kreis Düren;county;;
+05362;Rhein-Erft-Kreis;county;;
+05366;Kreis Euskirchen;county;;
+05370;Kreis Heinsberg;county;;
+05374;Oberbergischer Kreis;county;;
+05378;Rheinisch-Bergischer Kreis;county;;
+05382;Rhein-Sieg-Kreis;county;;
+05554;Kreis Borken;county;;
+05558;Kreis Coesfeld;county;;
+05562;Kreis Recklinghausen;county;;
+05566;Kreis Steinfurt;county;;
+05570;Kreis Warendorf;county;;
+05754;Kreis Gütersloh;county;;
+05758;Kreis Herford;county;;
+05762;Kreis Höxter;county;;
+05766;Kreis Lippe;county;;
+05770;Kreis Minden-Lübbecke;county;;
+05774;Kreis Paderborn;county;;
+05954;Ennepe-Ruhr-Kreis;county;;
+05958;Hochsauerlandkreis;county;;
+05962;Märkischer Kreis;county;;
+05966;Kreis Olpe;county;;
+05970;Kreis Siegen-Wittgenstein;county;;
+05974;Kreis Soest;county;;
+05978;Kreis Unna;county;;
+051;Düsseldorf;region;;
+053;Köln;region;;
+055;Münster;region;;
+057;Detmold;region;;
+059;Arnsberg;region;;

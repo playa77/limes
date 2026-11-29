@@ -1,0 +1,1493 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script type="text/javascript" src="./wicket/resource/org.apache.wicket.resource.JQueryResourceReference/jquery/jquery-3.7.1-ver-962A4A135B116C30221466C5E4F0E7A1.js"></script>
+<script type="text/javascript" src="./wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery-ver-C887AA843619090BF01E0673D9DBA2B9.js"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { Wicket.trapFocus('cookieDialog', 'current-focus-trap');;});
+/*]]>*/
+</script>
+<meta name="description" content="ALLRIS net Version 4.1.7 (4170039) - 04.06.2026" /><script type="text/javascript" id="wicket-ajax-base-url">
+/*<![CDATA[*/
+Wicket.Ajax.baseUrl="gr020?0-1.-mgPanel-form&amp;GRLFDNR=26";
+/*]]>*/
+</script>
+<link rel="stylesheet" type="text/css" href="./wicket/resource/org.apache.wicket.extensions.markup.html.repeater.tree.theme.WindowsTheme/human/theme-ver-BF534FBE4B4DAA99AF58E6E019C7CA95.css" />
+<script type="text/javascript" src="./wicket/resource/org.apache.wicket.extensions.markup.html.repeater.data.table.filter.FilterForm/wicket-filterform-ver-72A9FBFE1C61266BA3E522CE2DD8E432.js"></script>
+<link rel="stylesheet" type="text/css" href="./wicket/resource/de.allris.net.page.BasePage/css/theme-ver-5D1C2FDCE4D04FBFD711B1DD86E43067.css" />
+<script type="text/javascript" src="./wicket/resource/de.allris.net.page.BasePage/javascript/jquery-accessibleMegaMenu-ver-A431D6589E9AEE162F34491F9F03368E.js"></script>
+<script type="text/javascript" src="./wicket/resource/de.allris.net.page.BasePage/javascript/trap-focus-ver-852C01829C22027761D847A339DAFDDD.js"></script>
+<link rel="stylesheet" type="text/css" href="./wicket/resource/de.allris.net.page.BasePage/css/styles-ver-E54D4A30BC9EAE848E5162425E977086.css" />
+<script type="text/javascript" src="./wicket/resource/de.allris.net.page.BasePage/javascript/allrisnet-ver-8B2D7F0A38980CA88F0A2BC996A39F50.js"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { 
+Wicket.Ajax.ajax({"u":"./gr020?1-2.0-mgPanel-form-panelHeading-showMitglied&GRLFDNR=26","m":"POST","c":"showMitglied","f":"id1","sc":"panelHeading:showMitglied","i":"showMitglied--ajax-indicator","e":"click","pd":true});;
+Wicket.Ajax.ajax({"u":"./gr020?1-2.0-mgPanel-form-panelHeading-showMitgliedAll&GRLFDNR=26","m":"POST","c":"showMitgliedAll","f":"id1","sc":"panelHeading:showMitgliedAll","i":"showMitgliedAll--ajax-indicator","e":"click","pd":true});;
+Wicket.Ajax.ajax({"u":"./gr020?1-2.0-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-6-header-orderByLink&GRLFDNR=26","c":"orderByLinkkommunalpolitiker.adresse.name","e":"click","ch":"blocking|a","pd":true});;
+Wicket.Ajax.ajax({"u":"./gr020?1-2.0-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-7-header-orderByLink&GRLFDNR=26","c":"orderByLinkartMitarbeit.allgemeineBezeichnung","e":"click","ch":"blocking|a","pd":true});;
+Wicket.Ajax.ajax({"u":"./gr020?1-2.0-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-9-header-orderByLink&GRLFDNR=26","c":"orderByLinkbeginn","e":"click","ch":"blocking|a","pd":true});;
+Wicket.Ajax.ajax({"u":"./gr020?1-2.0-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-10-header-orderByLink&GRLFDNR=26","c":"orderByLinkende","e":"click","ch":"blocking|a","pd":true});;
+Wicket.Event.add('searchform', 'keypress', function(event) { if (event.target.tagName.toLowerCase() !== 'input' || event.which != 13) return;var b = document.getElementById('submitSearchButton');if (window.getComputedStyle(b).visibility === 'hidden') return;event.stopPropagation();event.preventDefault();if (b != null && b.onclick != null && typeof (b.onclick) != 'undefined') {var r = Wicket.bind(b.onclick, b)();if (r != false) b.click();} else {b.click();}return false;;});;
+$('#searchform').find('input').on('keydown', function(e) { 
+if (e.key === 'Enter' || e.keyCode === 13) { 
+		e.preventDefault(); 
+		e.stopPropagation(); 
+} 
+}); 
+;
+	$(document).ready(function() { 
+		var elem = $('#id2').find('.searchfield'); 
+		$(elem).on('focusin', function() { 
+			$('<div id="searchMask"><\/div>').insertAfter($('#search')); 
+			$('#search').addClass('active'); 
+ 		}) 
+ 		.on('focusout', function(event) { 
+				$('#searchMask').remove(); 
+				$('#search').removeClass('active'); 
+ 		}) 
+ 		.on('keydown', function(event) { 
+			if (event.keyCode === 13){
+				$('#submitSearchButton').click(); 
+			} 
+		});
+		$('#submitSearchButton').on('focusout', function(event) {				$('#searchMask').remove(); 
+ 				$('#search').removeClass('active'); 
+		}) 
+		.on('focusin', function(event) { 
+				$('<div id="searchMask"><\/div>').insertAfter($('#search')); 
+				$('#search').addClass('active'); 
+ 		}) 
+ 		.on('click', function() { 
+			$('#searchMask').remove(); 
+			$('#search').removeClass('active'); 
+		}); 
+		$('body').on('keydown', function(event) { 
+			if (event.keyCode === 27){
+				$('#searchMask').remove(); 
+				$('#search').removeClass('active'); 
+			} 
+		}); 
+	});
+;
+Wicket.Ajax.ajax({"u":"./gr020?1-2.1-menu-linkGroup-1-linkGroupLink&GRLFDNR=26","c":"id3","e":"click","pd":true});;
+$('.menubar, .iconbar').accessibleMegaMenu({
+        /* prefix for generated unique id attributes, which are required 
+           to indicate aria-owns, aria-controls and aria-labelledby */
+        uuidPrefix: 'accessible-megamenu',
+
+        /* css class used to define the megamenu styling */
+        menuClass: 'nav-menu',
+
+        /* css class for a top-level navigation item in the megamenu */
+        topNavItemClass: 'nav-item',
+
+        /* css class for a megamenu panel */
+        panelClass: 'sub-nav',
+
+        /* css class for a group of items within a megamenu panel */
+        panelGroupClass: 'sub-nav-group',
+
+        /* css class for the hover state */
+        hoverClass: 'hover',
+
+        /* css class for the focus state */
+        focusClass: 'focus',
+
+        /* css class for the open state */
+        openClass: 'open'
+    }); ;
+	$(document).ready(function() { 
+		var elem = $('#cookieDialog'); 
+		var showCookieMsg = getCookie('allris-cookie-msg'); 
+		$(elem).hide();
+		if (showCookieMsg === false) { 
+			$('<div id="pasteMask"><\/div>').insertAfter($(elem)); 
+			$(elem).show();
+        	if (typeof  Wicket.trapFocus === 'function') {
+            	Wicket.trapFocus('cookieDialog', 'current-focus-trap');
+        	} 		} else $(elem).trigger('trapfocusremove'); 
+ 		$('#cookieMessageBtn').click(function() {
+			setCookie('allris-cookie-msg', 1, 365);
+			$(elem).trigger('trapfocusremove'); 
+			$(elem).remove(); 
+			$('#pasteMask').remove(); 
+		});
+	});
+;
+document.getElementById('allris').setAttribute('class', 'gr020 normal');
+ if(/MSIE \d|Trident.*rv:/.test(navigator.userAgent)) {
+    window.location = 'microsoft-edge:' + window.location;
+    setTimeout(function() {
+      window.location = 'https://go.microsoft.com/fwlink/?linkid=2135547';
+    }, 1);
+  };
+Wicket.Event.publish(Wicket.Event.Topic.AJAX_HANDLERS_BOUND);
+;});
+/*]]>*/
+</script>
+<script type="text/javascript">
+/*<![CDATA[*/
+Wicket.Event.add(window, "load", function(event) { 
+Wicket.FilterForm.restore('id1focus');;
+;});
+/*]]>*/
+</script>
+<meta name="wicket.header.items"/>
+<title>ALLRIS - Organisation Städteregionstag Städteregionstag</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon"/>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+<!--[if IE]>
+<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+</head>
+<body>
+<div id="allris">
+<div id="cookieDialog" class="cookie-message" role="dialog">
+<h2 id="cookieConsent">Diese Seite verwendet nur Cookies, die für den technischen Betrieb notwendig sind.</h2>
+<div id="datenschutzURL"><a target="_blank" title="zur Datenschutzerklärung" href="./privacy">Mehr dazu in unserer Datenschutzerkl&auml;rung.</a></div>
+<button type="button" id="cookieMessageBtn" title="Cookie Hinweis ausblenden">OK</button>
+</div>
+<ul id="skipLinks"></ul>
+
+
+<div id="id4" class="dialog-theme-default">
+
+</div>
+<div id="id5" class="dialog-theme-default">
+
+</div>
+<div id="id2">
+<div id="top">
+<a id="logo" target="_blank" title="zur Homepage" class="js-simple-tooltip" tabindex="-1" href="https://www.staedteregion-aachen.de/de/navigation/staedteregion"></a>
+
+<button type="button" id="menuZeigen" aria-label="Menü zeigen"></button>
+<button type="button" id="menuVerbergen" aria-label="Menü verbergen"></button>
+<div id="search">
+<form id="searchform" method="post" action="./gr020?1-2.-head-searchform&amp;GRLFDNR=26" aria-label="Suchen"><input type="hidden" name="sectoken" value="9e034de56a6974969ce0d7595cf1b977" /><div id="searchform_hf_0" hidden="" class="hidden-fields"></div>
+<input type="search" class="searchtext searchfield" value="" name="searchfield" id="searchfield" placeholder="Suchen" aria-labelledby="submitSearchButton"/>
+<button type="submit" class="searchsubmit" name="p::submit" id="submitSearchButton">Suchen</button>
+</form>
+</div>
+</div>
+</div>
+<div>
+<div id="navigation">
+<nav id="navMenu" class="menubar" tabindex="-1" aria-label="Menüleiste" data-jumplink="Zum Menü">
+<ul class="nav-menu" role="menubar">
+<li class="nav-item" role="none">
+<a class="parent" href="#" role="menuitem">Ratsinfo</a>
+<div class="sub-nav">
+<ul class="sub-nav-group" role="menu">
+<li role="none"><a href="./na010" role="menuitem">Nachrichten</a></li><li role="none"><a href="./app" role="menuitem">App</a></li>
+</ul>
+</div>
+</li><li class="nav-item" role="none">
+<a class="parent" href="#" role="menuitem">Organisation</a>
+<div class="sub-nav">
+<ul class="sub-nav-group" role="menu">
+<li role="none"><a href="./gr010?menu=St%25C3%25A4dteregionstag" role="menuitem">Städteregionstag</a></li><li role="none"><a href="./gr010?menu=Aussch%25C3%25BCsse" role="menuitem">Ausschüsse</a></li><li role="none"><a href="./gr010?menu=Sonstige%2BGremien" role="menuitem">Sonstige Gremien</a></li><li role="none"><a href="./gr010?menu=Zweckverb%25C3%25A4nde" role="menuitem">Zweckverbände</a></li><li role="none"><a href="./gr010?menu=Beteiligungen" role="menuitem">Beteiligungen</a></li><li role="none"><a href="./gr010?menu=Fraktionen%252FGruppen" role="menuitem">Fraktionen/Gruppen</a></li>
+</ul>
+</div>
+</li><li class="nav-item" role="none">
+<a class="parent" href="#" role="menuitem">Sitzungen</a>
+<div class="sub-nav">
+<ul class="sub-nav-group" role="menu">
+<li role="none"><a href="./si010" role="menuitem">Kalender</a></li><li role="none"><a href="./si018" role="menuitem">Übersicht</a></li>
+</ul>
+</div>
+</li><li class="nav-item" role="none">
+<a class="parent" href="#" role="menuitem">Vorlagen</a>
+<div class="sub-nav">
+<ul class="sub-nav-group" role="menu">
+<li role="none"><a href="./vo040" role="menuitem">Übersicht</a></li><li role="none"><a href="./vo034" role="menuitem">Zur Beratung</a></li>
+</ul>
+</div>
+</li><li class="nav-item" role="none">
+<a class="parent" href="#" role="menuitem">Recherche</a>
+<div class="sub-nav">
+<ul class="sub-nav-group" role="menu">
+<li role="none"><a href="./kp040" role="menuitem">Person</a></li><li role="none"><a href="./tr010" role="menuitem">Volltext</a></li>
+</ul>
+</div>
+</li>
+</ul>
+</nav>
+<nav id="navIcon" class="iconbar" tabindex="-1" aria-label="Symbolleiste" data-jumplink="Zum Symbolmenü">
+<ul class="nav-menu" role="menubar">
+<li role="none"><a href="./gr020?1-2.-menu-linkGroup-0-linkGroupLink&amp;GRLFDNR=26" role="menuitem" aria-label="Neu laden"><img src="images/available_updatesWhite.svg" alt="Neu laden" role="presentation"/><span class="iconSubtitle">Neu laden</span></a></li><li role="none"><a href="#" role="menuitem" id="id3" class="termin" aria-label="Wiedervorlage"><img src="images/calendar_outlineWhite.svg" alt="Wiedervorlage" role="presentation"/><span class="iconSubtitle">Wiedervorlage</span></a></li><li role="none"><a href="mailto:?subject=St%C3%A4dteregionstag&amp;body=Online-Version%20der%20Seite%3A%20http%3A%2F%2Fgremieninfo.staedteregion-aachen.de%2Fpublic%2Fgr020%3FGRLFDNR%3D26" role="menuitem" id="id6" aria-label="Seite versenden"><img src="images/message_outlineWhite.svg" alt="Seite versenden" role="presentation"/><span class="iconSubtitle">Seite versenden</span></a></li>
+
+<li id="more" class="nav-item" role="none">
+<a id="mehr" class="parent" href="#" role="menuitem">mehr</a>
+<div class="sub-nav">
+<ul class="sub-nav-group" role="menu">
+<li role="none"><a href="./gr020?GRLFDNR=26&amp;GRLFDNR=26&amp;selfaction=print" role="menuitem" target="_blank"><img src="images/printerWhite.svg" alt=""/><span>Drucken</span></a></li>
+</ul>
+</div>
+</li>
+
+
+</ul>
+</nav>
+</div>
+</div>
+<div>
+<div id="subnavi">
+<nav id="path" tabindex="-1" aria-label="Sie sind hier" data-jumplink="Zur Brotkrumennavigation">
+<ul>
+<li>Sie sind hier:<strong><span><span class="wicketExtensionsBreadCrumbBar"><span class="wicketExtensionsBreadCrumbBarCrumb"><span><span></span><a>Organisation</a></span></span><span class="wicketExtensionsBreadCrumbBarCrumb"><span><span aria-hidden="true"> &gt; </span><a href="./gr010?menu=St%25C3%25A4dteregionstag">Städteregionstag</a></span></span><span class="wicketExtensionsBreadCrumbBarCrumb"><span><span aria-hidden="true"> &gt; </span><a class="disable" aria-current="page">Städteregionstag</a></span></span></span></span></strong> </li>
+</ul>
+</nav>
+
+</div>
+</div>
+<main id="pageContent" tabindex="-1" aria-label="Seiteninhalt" data-jumplink="Zum Inhalt">
+<div id="readOut">
+<div id="id7">
+<div class="header">
+<h1 class="title">Städteregionstag</h1>
+
+</div>
+</div>
+
+
+<div id="head">
+<div id="id8" hidden="" data-wicket-placeholder=""></div>
+
+<div class="showAddressIconText titleedPanel">
+<div class="panelHeading" id="id9">
+<h2>Anschrift</h2>
+</div>
+<div class="row">
+<div id="ida" hidden="" data-wicket-placeholder=""></div>
+<div class="qrcode" id="idb">
+<img alt="QR-Code" src="./wicket/resource/org.apache.wicket.Application/qr_ad_282"/>
+</div>
+</div>
+<div id="adinfos" class="row">
+
+<div class="text4">Schriftführung Christoph Gromes</div>
+<div class="text4">StädteRegion Aachen</div>
+
+
+<div class="text4">Zollernstraße 10</div>
+<div class="text4">52070 Aachen</div>
+
+<dl class="text4 personDetails">
+<dt id="idc" hidden="" data-wicket-placeholder=""></dt><dd id="idd" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="ide" hidden="" data-wicket-placeholder=""></dt><dd id="idf" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id10"><img src="images/telefon.svg" alt="Tel. 3" class="icon"/><span>Tel. 3</span></dt><dd id="id11"><span>0241/5198-3639</span></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id12" hidden="" data-wicket-placeholder=""></dt><dd id="id13" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id14" hidden="" data-wicket-placeholder=""></dt><dd id="id15" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id16" hidden="" data-wicket-placeholder=""></dt><dd id="id17" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id18"><img src="images/telefax.svg" alt="Fax 1" class="icon"/><span>Fax 1</span></dt><dd id="id19"><span>0241 5198-83640</span></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id1a" hidden="" data-wicket-placeholder=""></dt><dd id="id1b" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id1c"><img src="images/email.svg" alt="E-Mail 1" class="icon"/><span>E-Mail 1</span></dt><dd id="id1d"><span><a href="mailto:&#99;&#104;&#114;&#105;&#115;&#116;&#111;&#112;&#104;&#46;&#103;&#114;&#111;&#109;&#101;&#115;&#64;&#115;&#116;&#97;&#101;&#100;&#116;&#101;&#114;&#101;&#103;&#105;&#111;&#110;&#45;&#97;&#97;&#99;&#104;&#101;&#110;&#46;&#100;&#101;">&#99;&#104;&#114;&#105;&#115;&#116;&#111;&#112;&#104;&#46;&#103;&#114;&#111;&#109;&#101;&#115;&#64;&#115;&#116;&#97;&#101;&#100;&#116;&#101;&#114;&#101;&#103;&#105;&#111;&#110;&#45;&#97;&#97;&#99;&#104;&#101;&#110;&#46;&#100;&#101;</a></span></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id1e" hidden="" data-wicket-placeholder=""></dt><dd id="id1f" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id20"><img src="images/www.svg" alt="Webseite 1" class="icon"/><span>Webseite 1</span></dt><dd id="id21"><span><a target="_blank" href="https://www.staedteregion-aachen.de/de/navigation/staedteregion/">https://www.staedteregion-aachen.de/de/navigation/staedteregion/</a></span></dd>
+</dl>
+<dl class="text4 personDetails">
+<dt id="id22" hidden="" data-wicket-placeholder=""></dt><dd id="id23" hidden="" data-wicket-placeholder=""></dd>
+</dl>
+</div>
+</div>
+<div id="id24" hidden="" data-wicket-placeholder=""></div>
+</div>
+<div class="clear"></div>
+<div id="mainContent">
+<div class="titleedPanel" id="id25">
+<div class="panelHeading">
+<h2 class="inlineHeading">Aktionen</h2>
+</div>
+<ul class="actions">
+<li>
+<a href="./si018?GRLFDNR=26"><img src="images/calender.svg" class="icon" alt="Sitzungsübersicht" style="margin-right: 0.5em;"/>
+<span>Übersicht der Sitzungen des Städteregionstages</span>
+</a>
+</li>
+<li style="margin-top: 0.5em;">
+
+</li>
+</ul>
+</div>
+<div>
+<span id="id26" role="alert" aria-relevant="additions removals" aria-atomic="true">
+
+</span>
+<form id="id1" method="post" action="./gr020?1-2.-mgPanel-form&amp;GRLFDNR=26"><input type="hidden" name="sectoken" value="a894ffb8434d6c9ef97f4aca13e82ccf" /><div id="id1_hf_0" hidden="" class="hidden-fields"></div>
+<div class="titleedPanel">
+<div id="id27" class="panelHeading inputHeading">
+<h2 class="inlineHeading">
+
+<label class="dateLabel">73 Mitglieder am</label>
+</h2>
+<input type="date" aria-label="Datum auswählen" value="2020-12-01" name="panelHeading:dateTextField" id="showMitgliedDate" class="customDateTextField"/>
+<button type="submit" name="panelHeading:showMitglied" id="showMitglied">Anzeigen</button><span hidden="" class="wicket-ajax-indicator" id="showMitglied--ajax-indicator"><img src="./wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/indicator-ver-03CE3DCC84AF110E9DA8699A841E5200.gif" alt=""/></span>
+<button type="submit" name="panelHeading:showMitgliedAll" id="showMitgliedAll">Heute und früher</button><span hidden="" class="wicket-ajax-indicator" id="showMitgliedAll--ajax-indicator"><img src="./wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/indicator-ver-03CE3DCC84AF110E9DA8699A841E5200.gif" alt=""/></span>
+</div>
+<div class="list">
+<table id="id28" class="tree-theme-human mgTable">
+<table id="id29" class="dataTable captionVisible sortable stickyHeader">
+<caption>Mitgliedschaften sortiert nach: Sortiernummern</caption>
+<thead>
+
+<tr class="headers">
+
+<th class="wicket_orderNone" scope="col"><a href="./gr020?1-2.-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-6-header-orderByLink&amp;GRLFDNR=26" id="orderByLinkkommunalpolitiker.adresse.name" data-simpletooltip-text=" aufsteigend sortieren" class="js-simple-tooltip"><span>Name</span></a></th>
+
+<th class="wicket_orderNone" scope="col"><a href="./gr020?1-2.-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-7-header-orderByLink&amp;GRLFDNR=26" id="orderByLinkartMitarbeit.allgemeineBezeichnung" data-simpletooltip-text=" aufsteigend sortieren" class="js-simple-tooltip"><span>Art der Mitarbeit</span></a></th>
+
+<th scope="col"><span>Herkunft</span></th>
+
+<th class="wicket_orderNone" scope="col"><a href="./gr020?1-2.-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-9-header-orderByLink&amp;GRLFDNR=26" id="orderByLinkbeginn" data-simpletooltip-text=" aufsteigend sortieren" class="js-simple-tooltip"><span>seit</span></a></th>
+
+<th class="wicket_orderNone" scope="col"><a href="./gr020?1-2.-mgPanel-form-mgTable-table-topToolbars-toolbars-2-headers-10-header-orderByLink&amp;GRLFDNR=26" id="orderByLinkende" data-simpletooltip-text=" aufsteigend sortieren" class="js-simple-tooltip"><span>bis</span></a></th>
+
+</tr>
+
+</thead>
+<tbody>
+<tr id="id79" class="even">
+<td class="gruppe">
+<div>Vorsitz</div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe empty">
+<div></div>
+</td>
+</tr><tr id="id7a" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=888">Dr. Tim Grüttemeier</a>
+</div>
+</td><td>
+<div>Städteregionsrat</div>
+</td><td>
+<div>CDU/StädteRegion Aachen</div>
+</td><td>
+<div>01.01.2019</div>
+</td><td>
+<div></div>
+</td>
+</tr><tr id="id7b" class="even">
+<td class="gruppe">
+<div>Stimmberechtigte Mitglieder</div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe empty">
+<div></div>
+</td>
+</tr><tr id="id7c" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=969">Thomas Andraczek</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id7d" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=228">Manfred Bausch</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id7e" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=966">Lukas Benner</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id7f" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=1">Heiner Berlipp</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id80" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=278">Björn Bock</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>FDP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id81" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=345">Oliver Bode</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id82" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=4">Ronald Borning</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id83" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=970">Angelika Botz</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id84" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=8">Willi Bündgens</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id85" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=954">Markus Conrads</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id86" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=349">Claudia Cormann</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>FDP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id87" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=951">Catarina dos Santos-Wintz</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id88" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=958">Darius Karl Dunker</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>DIE LINKE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id89" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=351">Jochen Emonds</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id8a" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=964">Eva Katharina Erdmann</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>UPP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>21.11.2023</div>
+</td>
+</tr><tr id="id8b" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=852">Katrin Feldmann</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.07.2024</div>
+</td>
+</tr><tr id="id8c" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=240">Hans-Jürgen Fink</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>UPP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id8d" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=675">Andreas Gebhardt</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>30.11.2023</div>
+</td>
+</tr><tr id="id8e" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=649">Wolfgang Goebbels</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id8f" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=233">Dr. Thomas Griese</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id90" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=959">Katharina Grudin</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>DIE LINKE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id91" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=952">Pascal Heck</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id92" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=235">Georg Karl Helg</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>FDP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id93" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=902">Karl-Heinz Hermanns</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id94" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=201">Heiner Höfken</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id95" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=18">Christiane Karl</a>
+</div>
+</td><td>
+<div>2. stellv. Städteregionsrätin</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id96" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=468">Franz-Josef Kogel</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id97" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=222">Wolfgang Königs</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id98" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=21">Franz Körlings</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id99" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=632">Janine Köster</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id9a" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=224">Friedhelm Krämer</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>05.11.2025</div>
+</td>
+</tr><tr id="id9b" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=88">Micha Kreitz</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id9c" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=791">Halice Kreß-Vannahme</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id9d" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=22">Werner Krickel</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id9e" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=647">Birgitt Lahaye-Reiß</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="id9f" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=95">Josefine Lohmann</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida0" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=234">Lars Lübben</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida1" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=924">Wolfram Markus</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida2" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=792">Ralf Marleaux</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida3" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=361">Kunibert Matheis</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida4" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=961">Markus Matzerath</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>AfD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida5" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=962">Sascha Mohr</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>AfD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida6" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=716">Maximilian Möhring</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>UPP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida7" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=968">Florian Moschel</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida8" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=965">Gisela Nacken</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="ida9" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=648">Edith Nolden</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idaa" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=209">Elisabeth Paul</a>
+</div>
+</td><td>
+<div>3. stellv. Städteregionsrätin</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idab" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=91">Marc Peters</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idac" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=151">Martin Peters</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>30.04.2023</div>
+</td>
+</tr><tr id="idae" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=39">Dr. Werner Pfeil</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>FDP</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>29.02.2024</div>
+</td>
+</tr><tr id="idaf" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=367">Leo Pontzen</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>17.06.2023</div>
+</td>
+</tr><tr id="idb0" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=967">Laura Postma</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb1" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=956">Alexandra Prast</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.12.2023</div>
+</td>
+</tr><tr id="idb2" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=369">Gudrun Ritzen</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>16.09.2024</div>
+</td>
+</tr><tr id="idb3" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=599">Margret Roitzsch</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb4" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=328">Karin Schmitt-Promny</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb5" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=957">Andor Schmitz</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb6" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=887">Bernd Schwuchow</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb7" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=692">Melanie Seufert</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb8" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=960">Sonia Siller</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>DIE LINKE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idb9" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=99">Marie-Theres Sobczyk</a>
+</div>
+</td><td>
+<div>1. stellv. Städteregionsrätin</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idba" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=329">Mahnaz Syrus</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idbb" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=971">Volker Thelenz</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idbc" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=247">Ulla Thönnissen</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idbd" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=813">Alexander Martin Tietz-Latza</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>07.03.2025</div>
+</td>
+</tr><tr id="idbe" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=49">Peter Timmermanns</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idbf" class="odd">
+<td>
+<div>
+<a>Ingrid von Morandell</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>GRÜNE</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idc0" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=652">Andreas Vroels</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idc1" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=54">Axel Wirtz</a>
+</div>
+</td><td>
+<div>1. stellv. Städteregionsrat</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>13.12.2024</div>
+</td>
+</tr><tr id="idc2" class="even">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=953">Manfred Wirtz</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>CDU</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idc3" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=963">Hans Wolf</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>AfD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>31.10.2025</div>
+</td>
+</tr><tr id="idc4" class="even">
+<td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe">
+<div></div>
+</td><td class="gruppe empty">
+<div></div>
+</td>
+</tr><tr id="idc5" class="odd">
+<td>
+<div>
+<a href="./kp020?KPLFDNR=955">Stephanie Küppers</a>
+</div>
+</td><td>
+<div>Städteregionstagsmitglied</div>
+</td><td>
+<div>SPD</div>
+</td><td>
+<div>01.11.2020</div>
+</td><td>
+<div>30.09.2022</div>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+</table>
+</div>
+</div>
+<div hidden='' class='hidden-fields'><input type='hidden' name='id1focus' id='id1focus' value=''/><input type='submit'/></div></form>
+</div>
+
+
+</div>
+<div class="clear"></div>
+
+</div>
+<aside tabindex="-1" aria-label="Legende" id="legende" data-jumplink="Zur Legende">
+<span id="legendeTitle" tabindex="0">Legende</span>
+<div id="legendeList">
+<dl id="id78">
+
+<dt><img src="images/telefon.svg" alt="Telefon" class="icon"/></dt>
+<dd>Telefon</dd>
+
+<dt><img src="images/telefax.svg" alt="Telefax" class="icon"/></dt>
+<dd>Telefax</dd>
+
+<dt><img src="images/email.svg" alt="E-Mail" class="icon"/></dt>
+<dd>E-Mail</dd>
+
+<dt><img src="images/www.svg" alt="Homepage" class="icon"/></dt>
+<dd>Homepage</dd>
+
+</dl>
+</div>
+</aside>
+</main>
+<div>
+<div id="footer">
+
+<span><a target="_blank" title="zur Datenschutzerklärung" class="js-simple-tooltip" href="./privacy">Datenschutz</a></span>
+
+<span class="paging_separator">|</span>
+
+<span><a target="_blank" title="zur Erklärung der Barrierefreiheit" class="js-simple-tooltip" href="https://www.staedteregion-aachen.de/de/erklaerung-zur-barrierefreiheit">Barrierefreiheit</a></span>
+
+<span class="paging_separator">|</span>
+
+<span><a target="_blank" title="zum Impressum" class="js-simple-tooltip" href="https://www.staedteregion-aachen.de/de/impressum">Impressum</a></span>
+
+<span class="paging_separator">|</span>
+
+<span><a target="_blank" title="zu Kontakt" class="js-simple-tooltip" href="https://www.staedteregion-aachen.de/de/default-f3d21d1b87">Kontakt</a></span>
+
+</div>
+</div>
+<span class="simpletooltip_container nachoben">
+<button type="button" id="backToTop" class="js-simple-tooltip" title="nach oben"></button>
+</span>
+</div>
+</body>
+</html>

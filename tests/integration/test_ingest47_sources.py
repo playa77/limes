@@ -59,7 +59,7 @@ def test_current_structured_sources_preserve_archive_graph_api(
         )
         assert [row["id"] for row in rows] == ["lei:213800128CEQCC37AF74",
                                               "lei:2138001EMROZHYY91387"]
-        assert rows[0]["p"]["ontology_version"] == "1.4.0"
+        assert rows[0]["p"]["ontology_version"] == "1.5.0"
         assert ctx.archive.get(rows[0]["p"]["evidence_document_id"]) == gleif_page
         awarded = ctx.driver.read(
             "MATCH (:Contract)-[r:AWARDED_TO]->(c:Corporation) RETURN c.label AS label", {}, 30
