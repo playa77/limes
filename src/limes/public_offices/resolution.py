@@ -28,7 +28,9 @@ def resolve_identities(driver: GraphDriver, normalized: NormalizedRecord) -> Non
             "WHERE i.canonical_person_id=p.entity_id OR "
             "(i.canonical_person_id IS NULL AND EXISTS { "
             "MATCH (i)-[binding:IDENTIFIES]->(p) WHERE binding.retracted_at IS NULL }) } "
-            "RETURN DISTINCT p.entity_id AS id, p.label AS label ORDER BY id LIMIT 3",
+            "RETURN DISTINCT p.entity_id AS id, p.label AS label, EXISTS { "
+            "MATCH (i:PersonIdentifier {external_id:$external}) "
+            "WHERE i.canonical_person_id=p.entity_id } AS reviewed ORDER BY id LIMIT 3",
             {"dip": dip_id, "external": external_id},
             30,
         )
@@ -43,7 +45,14 @@ def resolve_identities(driver: GraphDriver, normalized: NormalizedRecord) -> Non
             )
             replacements[person_id] = canonical
             membership.properties["person_id"] = canonical.entity_id
-            membership.properties["identity_status"] = "verified_identifier_reuse"
+            # A previous observation's IDENTIFIES edge is not evidence that
+            # an office-only/name-only source identifier became persistent.
+            membership.properties["identity_status"] = (
+                "candidate_review_required"
+                if membership.properties.get("identity_basis") == "source_observation"
+                and not matches[0].get("reviewed")
+                else "verified_identifier_reuse"
+            )
         else:
             candidates = observation_identity_candidates(
                 driver, person.label, "Person", matching_aliases(person.label)

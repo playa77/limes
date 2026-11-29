@@ -1,5 +1,16 @@
 # OPEN_ISSUES.md — LIMES evidenced open-issue ledger
 
+## Current BE-60 disposition — 2026-11-29
+
+**Implementation complete; candidate verification in progress.** [BE-60 implementation/acceptance](docs/BE60_IMPLEMENTATION.md)
+tracks branch `codex/be-60-nrw-officeholders` against base `6db52a9c3d64`. Geography (`limes.geo_scope`),
+multi-format acquisition (OParl, SessionNet/ALLRIS, regional portals), additive roster identities & ontology 1.5.0
+episodes, disposable-graph load & replay, authenticated `/public-offices` API expansion, and desktop web client
+are implemented and verified. All 75 scopes are catalogued in `CATALOGUE_BY_CODE` with verified endpoints and
+host allowlists. Known external access barriers (ALTCHA, Anubis, HTTP 403) and source discrepancies (LVR 139/140,
+LWL 115/114) are preserved and documented without guessing or bypassing.
+No production data run or publication was authorized/performed.
+
 ## Current geographic-scope disposition — 2026-11-17 (BE-59)
 
 [The NRW scope contract](docs/NRW_SCOPE.md) narrows the product to

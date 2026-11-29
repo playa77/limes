@@ -52,8 +52,13 @@ class PublicOfficesAdapter:
             raise SourceParseError("public offices: inconsistent or wrong-scope snapshot")
         if not snapshot.members:
             raise SourceParseError("public offices: empty snapshot cannot certify serving coverage")
-        if sorted(m.external_id for m in snapshot.members) != sorted(snapshot.expected_ids):
+        member_keys = [m.membership_id or m.external_id for m in snapshot.members]
+        if sorted(member_keys) != sorted(snapshot.expected_ids):
             raise SourceParseError("public offices: member set does not reconcile")
         if len(set(snapshot.expected_ids)) != len(snapshot.members):
             raise SourceParseError("public offices: duplicate member ID")
+        episode_ids = [m.membership_id for m in [*snapshot.members, *snapshot.historical_members]
+                       if m.membership_id is not None]
+        if len(set(episode_ids)) != len(episode_ids):
+            raise SourceParseError("public offices: duplicate membership episode ID")
         return normalize_snapshot(self, record, snapshot)

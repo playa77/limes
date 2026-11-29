@@ -49,7 +49,7 @@ def _assertion(
 def test_ontology_loads_current_version_types_and_relations(ontology):
     assert len(ontology.entity_types) == 27
     assert len(ontology.relation_types) == 45
-    assert ontology.version == "1.4.0"
+    assert ontology.version == "1.5.0"
 
 
 def test_self_validation_rejects_undeclared_supertype(tmp_path):

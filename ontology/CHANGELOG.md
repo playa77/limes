@@ -8,6 +8,13 @@ changes are major bumps with a numbered migration (Doc 1 §9.6).
 
 ---
 
+## 1.5.0 — 2026-11-29 (BE-60 in progress)
+
+Add optional Office institution identity, roster membership/body/identity-basis
+and membership-kind properties, plus snapshot membership/term indexes (D-113/D-114). Preserve existing
+entity IDs and assertions. Migration 0003 is additive and rewrites no data.
+This schema support does not establish complete BE-60 source or runtime acceptance.
+
 ## 1.3.0 — 2026-10-29
 
 BE-47 adds DIRECTLY_CONSOLIDATED_BY and ULTIMATELY_CONSOLIDATED_BY from

@@ -1,0 +1,43 @@
+{
+  "revision": "2026-11-28-r1",
+  "population_reference_date": "2026-06-30",
+  "license": "dl-de/by-2-0",
+  "attribution": "IT.NRW, Düsseldorf, 2026; AGS reference: IT.NRW, Düsseldorf, 2025",
+  "threshold": 100000,
+  "transformation": "Join all396 names in IT.NRW12411-e01c first overall column to AGS in A123202521 municipal alphabetical index; normalize qualifiers; retain population>=100000. County and region IDs derive from AGS prefixes. See docs/BE60_GEOGRAPHY.md.",
+  "normalized_sha256": "1129068e28d49557d11901221486668f10d5441815bb75f7d62b4540f46a166c",
+  "sources": [
+    {
+      "file": "12411-e01c_1795901073345_de.csv",
+      "url": null,
+      "bytes": 25014,
+      "sha256": "2566720d0b96e6759f0a3a8c1e56b7c61061174d63295eb86e1da548c7b4afc0",
+      "completed_at_utc": "2026-11-28T21:24:56.107445+00:00",
+      "kind": "derived"
+    },
+    {
+      "file": "population-2025-06-30.pdf",
+      "url": "https://www.statistischebibliothek.de/mir/servlets/MCRFileNodeServlet/NWHeft_derivate_00022899/a123202521.pdf",
+      "bytes": 1682108,
+      "sha256": "e151bb27aedd5aad9c443d0d66efc8f70e6727056539138f18387e618f77cb9b",
+      "completed_at_utc": "2026-11-28T21:24:51.141833+00:00",
+      "kind": "raw_public_response"
+    },
+    {
+      "file": "population-discovery.html",
+      "url": "https://statistik.nrw/gesellschaft-und-staat/gebiet-und-bevoelkerung/bevoelkerung/bevoelkerung-nach-gemeinden",
+      "bytes": 739510,
+      "sha256": "87116f60fce52dff57ee2a95ca3c73e246ec7cb7ca0250e6db420d1a0e196b22",
+      "completed_at_utc": "2026-11-28T21:24:10.306636+00:00",
+      "kind": "raw_public_response"
+    },
+    {
+      "file": "population-official.zip",
+      "url": "https://statistik.nrw/download/table/csv/20200a7e-3bd7-4db9-8b57-0ae6344ed97f",
+      "bytes": 11711,
+      "sha256": "ce915ca3c7c574c2c5e1dc4929aba51fa2939d02e71de35fbbfcc334bd4e966f",
+      "completed_at_utc": "2026-11-28T21:24:33.361101+00:00",
+      "kind": "raw_public_response"
+    }
+  ]
+}

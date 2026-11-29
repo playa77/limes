@@ -26,7 +26,7 @@
               "anyOf": [
                 {
                   "type": "string",
-                  "maxLength": 16
+                  "maxLength": 64
                 },
                 {
                   "type": "null"
@@ -50,6 +50,24 @@
                 }
               ],
               "title": "Term"
+            }
+          },
+          {
+            "name": "body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Body"
             }
           },
           {
@@ -1934,6 +1952,167 @@
   },
   "components": {
     "schemas": {
+      "BodyCoverage": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "institution": {
+            "type": "string",
+            "title": "Institution"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "missing",
+              "failed",
+              "partial",
+              "reconciled",
+              "unverified"
+            ],
+            "title": "Status",
+            "default": "missing"
+          },
+          "observed_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed At"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected"
+          },
+          "acquired": {
+            "type": "integer",
+            "title": "Acquired",
+            "default": 0
+          },
+          "loaded": {
+            "type": "integer",
+            "title": "Loaded",
+            "default": 0
+          },
+          "distinct_persons": {
+            "type": "integer",
+            "title": "Distinct Persons",
+            "default": 0
+          },
+          "unresolved": {
+            "type": "integer",
+            "title": "Unresolved",
+            "default": 0
+          },
+          "failed_rows": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Failed Rows"
+          },
+          "stale": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale"
+          },
+          "check_basis": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Check Basis"
+          },
+          "diagnosis": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diagnosis",
+            "default": []
+          },
+          "membership_kind": {
+            "type": "string",
+            "enum": [
+              "office",
+              "group"
+            ],
+            "title": "Membership Kind",
+            "default": "office"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "institution",
+          "body"
+        ],
+        "title": "BodyCoverage"
+      },
       "BuilderHop": {
         "properties": {
           "relation": {
@@ -3785,6 +3964,27 @@
             "title": "Scopes",
             "default": []
           },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/RosterChoice"
+            },
+            "type": "array",
+            "title": "Choices",
+            "default": []
+          },
+          "bodies": {
+            "items": {
+              "$ref": "#/components/schemas/BodyCoverage"
+            },
+            "type": "array",
+            "title": "Bodies",
+            "default": []
+          },
+          "metadata_truncated": {
+            "type": "boolean",
+            "title": "Metadata Truncated",
+            "default": false
+          },
           "members": {
             "items": {
               "additionalProperties": true,
@@ -3932,6 +4132,72 @@
           "recorded_at"
         ],
         "title": "ReviewView"
+      },
+      "RosterChoice": {
+        "properties": {
+          "membership_kind": {
+            "type": "string",
+            "enum": [
+              "office",
+              "group"
+            ],
+            "title": "Membership Kind",
+            "default": "office"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "institution": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Institution"
+          },
+          "term": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Term"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope"
+        ],
+        "title": "RosterChoice"
       },
       "RunStatus": {
         "properties": {

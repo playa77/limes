@@ -9,7 +9,7 @@ import { useQuery } from "@tanstack/react-query"
 import { Link } from "react-router"
 import { apiClient } from "@/api/index"
 import { ApiError, ApiUnreachable } from "@/api/errors"
-import type { ScopeCoverage } from "@/api/types"
+import type { BodyCoverage, ScopeCoverage } from "@/api/types"
 import { DataTable } from "@/components/data-table"
 import { DataGridColumnHeader } from "@/components/reui/data-grid/data-grid-column-header"
 import type { DataGridFeatures } from "@/components/reui/data-grid/data-grid"
@@ -23,6 +23,7 @@ type OfficesResponse = Awaited<ReturnType<typeof apiClient.publicOffices>>
 
 export function PublicOfficesView() {
   const [scope, setScope] = useState("")
+  const [body, setBody] = useState("")
   const [term, setTerm] = useState("")
   const [limit, setLimit] = useState(200)
   const [applied, setApplied] = useState<Record<string, string>>({})
@@ -32,6 +33,10 @@ export function PublicOfficesView() {
     queryFn: () => apiClient.publicOffices(applied),
     staleTime: 15_000,
   })
+
+  const choices = (query.data?.choices ?? []).filter((choice) => !scope || choice.scope === scope)
+  const bodies = new Map(choices.filter((choice) => choice.body).map((choice) => [choice.body!, choice.institution]))
+  const terms = [...new Set(choices.filter((choice) => !body || choice.body === body).map((choice) => choice.term).filter(Boolean))]
 
   const errorReason =
     query.error instanceof ApiUnreachable
@@ -44,7 +49,7 @@ export function PublicOfficesView() {
     <ViewPage>
       <PageHeader
         title="Public offices"
-        description="Roster coverage, snapshots and officeholder members read from the API (BE-56 supporting surface)"
+        description="Officeholders, historical terms, evidence and acquired roster coverage"
       />
 
       <Region spacing="sm">
@@ -55,12 +60,14 @@ export function PublicOfficesView() {
             event.preventDefault()
             const next: Record<string, string> = {}
             if (scope.trim()) next.scope = scope.trim()
+            if (body.trim()) next.body = body.trim()
             if (term.trim()) next.term = term.trim()
             if (limit !== 200) next.limit = String(limit)
             setApplied(next)
           }}
           onReset={() => {
             setScope("")
+            setBody("")
             setTerm("")
             setLimit(200)
             setApplied({})
@@ -70,22 +77,38 @@ export function PublicOfficesView() {
             <label htmlFor="offices-scope" className="text-xs font-medium">Scope code</label>
             <Input
               id="offices-scope"
+              list="offices-scopes"
               value={scope}
               onChange={(event) => setScope(event.target.value)}
               placeholder="all scopes"
               className="h-8 w-40"
             />
           </div>
+          <datalist id="offices-scopes">
+            {(query.data?.scopes ?? []).map((item) => <option key={item.scope} value={item.scope}>{item.institution}</option>)}
+          </datalist>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="offices-body" className="text-xs font-medium">Body</label>
+            <Input id="offices-body" list="offices-bodies" value={body}
+              onChange={(event) => setBody(event.target.value)} placeholder="any body" className="h-8 w-48" />
+            <datalist id="offices-bodies">
+              {[...bodies].map(([id, name]) => <option key={id} value={id}>{name ?? id}</option>)}
+            </datalist>
+          </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="offices-term" className="text-xs font-medium">Term</label>
             <Input
               id="offices-term"
+              list="offices-terms"
               value={term}
               onChange={(event) => setTerm(event.target.value)}
               placeholder="any term"
               className="h-8 w-40"
             />
           </div>
+          <datalist id="offices-terms">
+            {terms.map((value) => <option key={value} value={value!} />)}
+          </datalist>
           <div className="flex flex-col gap-1">
             <label htmlFor="offices-limit" className="text-xs font-medium">Member limit</label>
             <select
@@ -102,6 +125,7 @@ export function PublicOfficesView() {
           <Button type="submit" size="sm">Apply filters</Button>
           <Button type="reset" size="sm" variant="ghost">Clear</Button>
         </form>
+        <p className="text-muted-foreground mt-2 text-xs">Suggestions reflect acquired snapshots; missing choices do not prove complete coverage. Enter an older term or body identifier to query it.</p>
       </Region>
 
       <Region spacing="sm">
@@ -137,6 +161,12 @@ function OfficesResponsePanels({ data }: { data: OfficesResponse }) {
         ) : (
           <ScopesTable scopes={data.scopes} />
         )}
+      </section>
+
+      {data.metadata_truncated ? <p role="status" className="text-xs">Body coverage and suggestions are truncated; additional acquired bodies or terms may be missing.</p> : null}
+      <section aria-label="Body coverage">
+        <p className="mb-1 text-xs font-semibold">Coverage by body, role and term</p>
+        {data.bodies.length === 0 ? <EmptyNote>No acquired body coverage reported.</EmptyNote> : <ScopesTable scopes={data.bodies} bodies />}
       </section>
 
       <section aria-label="Roster members">
@@ -194,9 +224,14 @@ function StatusBadge({ status }: { status: string }) {
   return <Badge variant={variant}>{status}</Badge>
 }
 
-function ScopesTable({ scopes }: { scopes: ScopeCoverage[] }) {
+function ScopesTable({ scopes, bodies = false }: { scopes: (ScopeCoverage | BodyCoverage)[]; bodies?: boolean }) {
   const columns = useMemo<ColumnDef<DataGridFeatures, ScopeCoverage>[]>(
     () => [
+      ...(bodies ? [
+        { accessorKey: "body", id: "body", header: "Body", size: 180 },
+        { accessorKey: "role", id: "role", header: "Role", size: 130 },
+        { accessorKey: "membership_kind", id: "membership_kind", header: "Membership type", size: 140 },
+      ] : []),
       {
         accessorKey: "scope",
         id: "scope",
@@ -312,14 +347,14 @@ function ScopesTable({ scopes }: { scopes: ScopeCoverage[] }) {
         size: 300,
       },
     ],
-    [],
+    [bodies],
   )
   return (
     <DataTable
       data={scopes}
       columns={columns}
       pageSize={12}
-      getRowId={(row) => row.scope}
+      getRowId={(row) => "body" in row ? JSON.stringify([row.scope, row.body, "role" in row ? row.role : null, row.term, "membership_kind" in row ? row.membership_kind : "office"]) : row.scope}
       initialSorting={[{ id: "scope", desc: false }]}
     />
   )
@@ -378,6 +413,12 @@ function MembersTable({ data }: { data: Record<string, unknown>[] }) {
       },
       size: 200,
     })
+    text.push({
+      id: "membership_kind", header: "Membership type", size: 140,
+      accessorFn: (row) => String(row.membership_kind ?? "office"),
+      cell: ({ row }) => <MemberText value={row.original.membership_kind ?? "office"} />,
+    })
+    add("body_name", "Institution / body", 200)
     add("external_id", "External ID", 190)
     add("role", "Role", 100)
     add("party_label", "Party", 130)
@@ -390,6 +431,15 @@ function MembersTable({ data }: { data: Record<string, unknown>[] }) {
     add("service_start", "Service start", 170)
     add("service_end", "Service end", 170)
     add("service_precision", "Date precision", 110)
+    text.push({
+      id: "evidence", header: "Evidence", size: 150,
+      cell: ({ row }) => {
+        const url = row.original.evidence_url
+        return typeof url === "string" && /^https?:\/\//.test(url)
+          ? <a href={url} target="_blank" rel="noreferrer" className="text-xs underline">Official source</a>
+          : <MemberText value={row.original.evidence_hash} />
+      },
+    })
     text.push({
       accessorFn: (row) => memberSortValue(row, "conflicts"),
       id: "conflicts",
@@ -413,7 +463,7 @@ function MembersTable({ data }: { data: Record<string, unknown>[] }) {
       data={data}
       columns={columns}
       pageSize={12}
-      getRowId={(row) => String(row.external_id ?? row.person_id ?? "")}
+      getRowId={(row) => String(row.entity_id ?? row.membership_key ?? row.external_id ?? row.person_id ?? "")}
       initialSorting={[{ id: "person", desc: false }]}
     />
   )

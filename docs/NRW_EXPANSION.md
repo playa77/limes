@@ -5,14 +5,19 @@ Recorded 2026-11-17 (D-110, scope completed by D-111) on branch `claude/trusting
 source set; it excluded municipal councils and left several categories of NRW
 power-holders unmodelled. The user split the follow-up into three parent work
 packages. Each is delivered as one complete package on its own branch and PR.
-**Status of all three: planned, not started.** Nothing below is implemented,
-and no source listed here is registered.
+**Status:** BE-60 source categories and inclusion of all five Regierungsbezirke
+approved on 2026-11-28 (D-112); implementation design approved and work in progress on
+`codex/be-60-nrw-officeholders`. BE-61 and BE-62 remain planned, not started.
+Supporting geography/parsers/episode/API work is present; no expansion adapter
+is registered and the complete parent is not accepted. See the
+[BE-60 design and acceptance checklist](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md).
 
 All three inherit BE-59's rules unchanged: NRW selected at the source, the
 2020-01-01 inclusive acquisition floor with original dates preserved, bitemporal
 assertions, ontology as the single type source, and no live calls in tests.
 Every new source requires the user's explicit approval before it is registered
-(AGENTS.md source scope); naming a candidate here is not that approval.
+(AGENTS.md source scope); D-112 supplies category approval for BE-60's official
+sources below. Candidates in BE-61/BE-62 remain unapproved.
 
 ## BE-60 — Officeholders: municipal government and Landesregierung
 
@@ -34,15 +39,19 @@ Every new source requires the user's explicit approval before it is registered
   and the Landschaftsverbände Rheinland (LVR) and Westfalen-Lippe (LWL) with
   their Direktor/in, Landesräte and Landschaftsversammlung. Their cultural
   institutions stay in BE-62.
+- All five Regierungsbezirke and their Regierungspräsidenten (D-112).
 
-**Candidate sources (approval pending).** OParl endpoints of the cities'
+**Approved source categories (D-112; exact endpoints require qualification).** OParl endpoints of the cities'
 Ratsinformationssysteme where offered; official city, Kreis, RVR, LVR and LWL
 pages where not; IT.NRW municipal election results; the Landesregierung's
-official cabinet pages.
+official cabinet pages; official Bezirksregierung pages for all five
+Regierungsbezirke.
 
-**Decisions required before coding.** Source approval per city, Kreis and
-channel; how a body without OParl is covered; whether the Regierungsbezirke
-(Regierungspräsidenten) join this package or remain out of scope.
+**Decisions resolved (D-112).** The user approved the official sources across
+covered cities, Kreise and channels, public official fallback pages where OParl
+is unavailable, and inclusion of all five Regierungsbezirke. Endpoint and
+2020/2025 term qualification remain implementation prerequisites; category
+approval is not evidence of availability or completeness.
 
 ## BE-61 — Ownership and boards: city and state holdings, corporate boards
 

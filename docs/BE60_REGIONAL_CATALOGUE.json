@@ -1,0 +1,1154 @@
+{
+  "revision": "2026-11-29-r1",
+  "status": "qualification catalogue; not registered adapters or completed regional coverage",
+  "source_policy": "Exact recorded HTTPS origin/path/query only; redirects must validate before following. Linked roster profile paths require qualification; no unrestricted prefix traversal. No ALLRIS requests permitted after observed challenge.",
+  "transport": {
+    "max_in_flight_per_provider": 1,
+    "minimum_seconds_between_starts": 1,
+    "maximum_transport_attempts_per_logical_request": 3,
+    "runtime_bounds": "Page/byte/elapsed bounds must be explicit in acquisition; exhaustion means partial/failure, never truncation success."
+  },
+  "channels": [
+    {
+      "scope": "nw:05:landesregierung",
+      "required_roles": [
+        "Ministerpräsident",
+        "Minister/in",
+        "Staatssekretär/in",
+        "ministries"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "land_kabinett",
+          "url": "https://www.land.nrw/landeskabinett",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett",
+          "allowed_query": "",
+          "parser": "govt-directory",
+          "purpose": "cabinet profile discovery",
+          "retrieved_at": "2026-11-28T21:24:02.426712+00:00",
+          "sha256": "e2282184d84d7e5cf37e04c87b047cc34c2c104fac26b60f4ebc4f47aa59afc5",
+          "bytes": 299757,
+          "status": 200
+        },
+        {
+          "capture_key": "land_staatssekretaere",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere",
+          "allowed_query": "",
+          "parser": "govt-directory",
+          "purpose": "civil secretary profile discovery",
+          "retrieved_at": "2026-11-28T21:24:21.124922+00:00",
+          "sha256": "2de6ab1bf5722125bd669e5820e27bfcfeb30b91c5f8af6f417f4c451522c6c6",
+          "bytes": 305598,
+          "status": 200
+        },
+        {
+          "capture_key": "land_ministerien",
+          "url": "https://www.land.nrw/ministerien-und-vertretungen",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/ministerien-und-vertretungen",
+          "allowed_query": "",
+          "parser": "institution-map",
+          "purpose": "eleven ministries and Staatskanzlei institution mapping",
+          "retrieved_at": "2026-11-28T21:24:46.373372+00:00",
+          "sha256": "a676598c20312cea4569fbd615c9692ba9e5e3bfd818d012cc4c2977d3b3a522",
+          "bytes": 101733,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_1",
+          "url": "https://www.land.nrw/ministerpraesident/hendrik-wuest",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/ministerpraesident/hendrik-wuest",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:51.088253+00:00",
+          "sha256": "af1ac66127d2d107c6b9451b84447d5294cf858d563a9e42a9463d4d2c3f7659",
+          "bytes": 180098,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_2",
+          "url": "https://www.land.nrw/landeskabinett/mona-neubaur",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/mona-neubaur",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:52.346442+00:00",
+          "sha256": "d090b9002fa7c055db825c68cb61e91de0b5843b2b78c0fc1a5f7e0fa1faf681",
+          "bytes": 142110,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_3",
+          "url": "https://www.land.nrw/landeskabinett/dr-marcus-optendrenk",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/dr-marcus-optendrenk",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:53.772372+00:00",
+          "sha256": "7063b52de41369b2ef0faf7c7d96a7a607d73964ca77915e86613b995c098884",
+          "bytes": 127322,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_4",
+          "url": "https://www.land.nrw/landeskabinett/herbert-reul",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/herbert-reul",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:55.268670+00:00",
+          "sha256": "8f251e76b3b2b68882f1b1fad5f36e557ca3eac72860f1ee6c0d1bed6457a2e7",
+          "bytes": 127855,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_5",
+          "url": "https://www.land.nrw/landeskabinett/verena-sch%C3%A4ffer",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/verena-sch%C3%A4ffer",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:56.728030+00:00",
+          "sha256": "509996540562d46b4cda0d5725ef2837dd944be21995120ae870f9ab351b2738",
+          "bytes": 205908,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_6",
+          "url": "https://www.land.nrw/landeskabinett/karl-josef-laumann",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/karl-josef-laumann",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:58.293627+00:00",
+          "sha256": "3584498c0c98c0b33019b2f6dd999f5dd2c13e14195959982af979a03f98cb5f",
+          "bytes": 138713,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_7",
+          "url": "https://www.land.nrw/landeskabinett/dorothee-feller",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/dorothee-feller",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:27:59.575932+00:00",
+          "sha256": "7bf8276ce068f1a992d393f19680f29f81cac86a0d6c4dc02639dd32742fdc5e",
+          "bytes": 134966,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_8",
+          "url": "https://www.land.nrw/landeskabinett/ina-scharrenbach",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/ina-scharrenbach",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:00.842185+00:00",
+          "sha256": "9633dc8b3facddf17e949da15feee85cfa76397e8e322e8d28a25b1ff23ed97b",
+          "bytes": 141660,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_9",
+          "url": "https://www.land.nrw/landeskabinett/dr-benjamin-limbach",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/dr-benjamin-limbach",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:02.360149+00:00",
+          "sha256": "60f473e955739385df472ccadcb4c4b418bbfa6cfcc010f28318992fd36b7832",
+          "bytes": 127049,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_10",
+          "url": "https://www.land.nrw/landeskabinett/oliver-krischer",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/oliver-krischer",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:03.623272+00:00",
+          "sha256": "7d98b81f09474f37daa1c190db81f9a3b9970949f2600abf1f42bc484a17959a",
+          "bytes": 138461,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_11",
+          "url": "https://www.land.nrw/landeskabinett/silke-gorissen",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/silke-gorissen",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:04.880568+00:00",
+          "sha256": "8c484752f74fe4a0a07c62c5eb29742b21575725dd6f04cdf19f0506bfc4ef36",
+          "bytes": 134005,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_12",
+          "url": "https://www.land.nrw/landeskabinett/ina-brandes",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/ina-brandes",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:06.189739+00:00",
+          "sha256": "875e7927a629a7d14091a6ede2f9941c1183a36ede34b69b89669142a8fbdd49",
+          "bytes": 136252,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_13",
+          "url": "https://www.land.nrw/landeskabinett/nathanael-liminski",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/nathanael-liminski",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:07.503384+00:00",
+          "sha256": "a4e255128afa0c7b19c79d233d5157fb3e04b8418f4880d89bfdc397a5fc7bbb",
+          "bytes": 141211,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_14",
+          "url": "https://www.land.nrw/landeskabinett/josef-hovenjuergen",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/landeskabinett/josef-hovenjuergen",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:08.751018+00:00",
+          "sha256": "867bafad01c1af49eb720863636a5ec126cc923f2f32cbe5aeb8dc9eba3abdb1",
+          "bytes": 100232,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_15",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/andrea-milz",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/andrea-milz",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:10.308617+00:00",
+          "sha256": "42e2e8ba7ac0973a4b23a1763926045b7dbb2a51b7abcd3a46a9e50bac637812",
+          "bytes": 127904,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_16",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/paul-hoeller",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/paul-hoeller",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:11.552816+00:00",
+          "sha256": "0e61206f0146d827fd723be1724be8cd1d7159a2b6877c2e7a9686724cd27a28",
+          "bytes": 137860,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_17",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/silke-krebs",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/silke-krebs",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:13.113220+00:00",
+          "sha256": "c2ad5b8a315f684995654ce2d1214374f718040bf17b4467b271e84b1f8e8389",
+          "bytes": 136943,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_18",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-dirk-guennewig",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/dr-dirk-guennewig",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:14.385596+00:00",
+          "sha256": "bf9c09300ed4817a8deb4cdfb85ef64d3c5a1bfb18a8e67794a76fb948b3f0ea",
+          "bytes": 121409,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_19",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-daniela-lesmeister",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/dr-daniela-lesmeister",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:15.637071+00:00",
+          "sha256": "e05485c6133a63710f5eba46d97c3681937d8237bf5b72a647800a3980d9c856",
+          "bytes": 122286,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_20",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/lorenz-bahr",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/lorenz-bahr",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:16.891745+00:00",
+          "sha256": "fc425efc922b75c9b20794414fb7cdabdd659f483368ae79c324db524bef5759",
+          "bytes": 142733,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_21",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/matthias-heidmeier",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/matthias-heidmeier",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:18.346350+00:00",
+          "sha256": "90062445073d632799d23887d2724fbf8c3924a455d40a2b2ac11af3550ebf4a",
+          "bytes": 131363,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_22",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-urban-mauer",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/dr-urban-mauer",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:19.594376+00:00",
+          "sha256": "43a0c6376fb401706386e4f3873ed0bb2778e7223f5245cd0e933dd0f8165420",
+          "bytes": 128023,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_23",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/daniel-sieveke",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/daniel-sieveke",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:21.010308+00:00",
+          "sha256": "173ac970907afab79f7bc8c49a447a3a65abea12b64114f49c36067a71662927",
+          "bytes": 133717,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_24",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-daniela-brueckner",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/dr-daniela-brueckner",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:22.398592+00:00",
+          "sha256": "e7cd2403acdb409323dd1db6018edd8f2ad04db384e52c75d2d06a19fb32cbb0",
+          "bytes": 123517,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_25",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/viktor-haase",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/viktor-haase",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:23.845012+00:00",
+          "sha256": "e4f9302501721e55aef0f888d63a173b37e4e9804a496b2e57225fafaee7d2f3",
+          "bytes": 131312,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_26",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-martin-berges",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/dr-martin-berges",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:25.073054+00:00",
+          "sha256": "14aa19de3bf3028b171b77dafe3a7c0fb4103c58b361e0842b95d1ec3ba341c0",
+          "bytes": 127375,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_27",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/gonca-tuerkeli-dehnert",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/gonca-tuerkeli-dehnert",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:26.484989+00:00",
+          "sha256": "be92b77975e10ae708fe271b80965a9f73b50e35aaa6c7a76e7034357b812af8",
+          "bytes": 128713,
+          "status": 200
+        },
+        {
+          "capture_key": "land_profile_28",
+          "url": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-bernd-schulte",
+          "allowed_origin": "https://www.land.nrw",
+          "allowed_path": "/staatssekretaerinnen-und-staatssekretaere/dr-bernd-schulte",
+          "allowed_query": "",
+          "parser": "govt-profile",
+          "purpose": "person office and service-date evidence",
+          "retrieved_at": "2026-11-28T21:28:27.886267+00:00",
+          "sha256": "bdba03a395648bc4131dc572611980d3086072205f908daf4f478865ce9da64f",
+          "bytes": 118894,
+          "status": 200
+        }
+      ],
+      "observed_profiles": 28,
+      "observed_office_rows": 32,
+      "caveats": [
+        "Government spokesman card does not prove secretary office.",
+        "Parliamentary secretary remains distinct from fourteen civil secretary profiles.",
+        "Liminski federal/european and chief offices map to Staatskanzlei, not an invented twelfth ministry.",
+        "Wüst first appointment and re-election are separate events, not a service gap."
+      ],
+      "profile_body_mapping": [
+        {
+          "fixture": "land_profile_1",
+          "source_person_id": "https://www.land.nrw/ministerpraesident/hendrik-wuest",
+          "body_id_proposed": "nw:05:landesregierung:staatskanzlei",
+          "service_start": "2021-10-27",
+          "service_start_precision": "day",
+          "additional_episodes": [
+            {
+              "role": "Ministerpräsident",
+              "event": "re-elected and sworn in",
+              "date": "2022-06-28",
+              "precision": "day",
+              "not_inference": "Do not invent gap or treat re-election as original first appointment."
+            }
+          ]
+        },
+        {
+          "fixture": "land_profile_2",
+          "source_person_id": "https://www.land.nrw/landeskabinett/mona-neubaur",
+          "body_id_proposed": "nw:05:landesregierung:mwike",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day",
+          "additional_roles": [
+            {
+              "role": "stellvertretende Ministerpräsidentin",
+              "service_start": "2022-06-29",
+              "precision": "day"
+            }
+          ]
+        },
+        {
+          "fixture": "land_profile_3",
+          "source_person_id": "https://www.land.nrw/landeskabinett/dr-marcus-optendrenk",
+          "body_id_proposed": "nw:05:landesregierung:fm",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_4",
+          "source_person_id": "https://www.land.nrw/landeskabinett/herbert-reul",
+          "body_id_proposed": "nw:05:landesregierung:im",
+          "service_start": "2017-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_5",
+          "source_person_id": "https://www.land.nrw/landeskabinett/verena-sch%C3%A4ffer",
+          "body_id_proposed": "nw:05:landesregierung:mkjfgfi",
+          "service_start": "2026-01-27",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_6",
+          "source_person_id": "https://www.land.nrw/landeskabinett/karl-josef-laumann",
+          "body_id_proposed": "nw:05:landesregierung:mags",
+          "service_start": "2017-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_7",
+          "source_person_id": "https://www.land.nrw/landeskabinett/dorothee-feller",
+          "body_id_proposed": "nw:05:landesregierung:msb",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_8",
+          "source_person_id": "https://www.land.nrw/landeskabinett/ina-scharrenbach",
+          "body_id_proposed": "nw:05:landesregierung:mhkbd",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_9",
+          "source_person_id": "https://www.land.nrw/landeskabinett/dr-benjamin-limbach",
+          "body_id_proposed": "nw:05:landesregierung:jm",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_10",
+          "source_person_id": "https://www.land.nrw/landeskabinett/oliver-krischer",
+          "body_id_proposed": "nw:05:landesregierung:munv",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_11",
+          "source_person_id": "https://www.land.nrw/landeskabinett/silke-gorissen",
+          "body_id_proposed": "nw:05:landesregierung:mlv",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_12",
+          "source_person_id": "https://www.land.nrw/landeskabinett/ina-brandes",
+          "body_id_proposed": "nw:05:landesregierung:mkw",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_13",
+          "source_person_id": "https://www.land.nrw/landeskabinett/nathanael-liminski",
+          "body_id_proposed": "nw:05:landesregierung:staatskanzlei",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day",
+          "additional_roles": [
+            {
+              "role": "Chef der Staatskanzlei",
+              "service_start": null,
+              "precision": "unknown"
+            }
+          ]
+        },
+        {
+          "fixture": "land_profile_14",
+          "source_person_id": "https://www.land.nrw/landeskabinett/josef-hovenjuergen",
+          "body_id_proposed": "nw:05:landesregierung:mhkbd",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_15",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/andrea-milz",
+          "body_id_proposed": "nw:05:landesregierung:staatskanzlei",
+          "service_start": "2017-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_16",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/paul-hoeller",
+          "body_id_proposed": "nw:05:landesregierung:mwike",
+          "service_start": "2022-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_17",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/silke-krebs",
+          "body_id_proposed": "nw:05:landesregierung:mwike",
+          "service_start": "2022-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_18",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-dirk-guennewig",
+          "body_id_proposed": "nw:05:landesregierung:fm",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_19",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-daniela-lesmeister",
+          "body_id_proposed": "nw:05:landesregierung:im",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_20",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/lorenz-bahr",
+          "body_id_proposed": "nw:05:landesregierung:mkjfgfi",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_21",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/matthias-heidmeier",
+          "body_id_proposed": "nw:05:landesregierung:mags",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_22",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-urban-mauer",
+          "body_id_proposed": "nw:05:landesregierung:msb",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_23",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/daniel-sieveke",
+          "body_id_proposed": "nw:05:landesregierung:mhkbd",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_24",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-daniela-brueckner",
+          "body_id_proposed": "nw:05:landesregierung:jm",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_25",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/viktor-haase",
+          "body_id_proposed": "nw:05:landesregierung:munv",
+          "service_start": "2022-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_26",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-martin-berges",
+          "body_id_proposed": "nw:05:landesregierung:mlv",
+          "service_start": "2022-06",
+          "service_start_precision": "month"
+        },
+        {
+          "fixture": "land_profile_27",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/gonca-tuerkeli-dehnert",
+          "body_id_proposed": "nw:05:landesregierung:mkw",
+          "service_start": "2022-06-30",
+          "service_start_precision": "day"
+        },
+        {
+          "fixture": "land_profile_28",
+          "source_person_id": "https://www.land.nrw/staatssekretaerinnen-und-staatssekretaere/dr-bernd-schulte",
+          "body_id_proposed": "nw:05:landesregierung:staatskanzlei",
+          "service_start": "2022-06-29",
+          "service_start_precision": "day",
+          "additional_roles": [
+            {
+              "role": "Staatssekretär für Bundesangelegenheiten und Medien",
+              "service_start": "2025-06",
+              "precision": "month"
+            },
+            {
+              "role": "Amtschef der Staatskanzlei",
+              "service_start": "2022-06-29",
+              "precision": "day"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scope": "nw:059:bezirksregierung",
+      "required_roles": [
+        "Regierungspräsident/in",
+        "Bezirksregierung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "br_arnsberg_leader",
+          "url": "https://www.bra.nrw.de/bezirksregierung/behoerdenleitung/der-regierungspraesident",
+          "allowed_origin": "https://www.bra.nrw.de",
+          "allowed_path": "/bezirksregierung/behoerdenleitung/der-regierungspraesident",
+          "allowed_query": "",
+          "parser": "rp",
+          "purpose": "named incumbent heading and office-specific service sentence",
+          "retrieved_at": "2026-11-28T21:25:32.752895+00:00",
+          "sha256": "5ba4107ac4232e8025953d03436907eee8c8335a66adce63aa4bdcafbdbae736",
+          "bytes": 97160,
+          "status": 200
+        }
+      ],
+      "institution": "Arnsberg",
+      "observed_office_rows": 1,
+      "caveats": [
+        "Office URL identifies institution/office, not permanent person; source-observation identity remains unresolved.",
+        "Exclude assistants and vice-president roles; unknown or coarse appointment dates remain unknown/coarse."
+      ]
+    },
+    {
+      "scope": "nw:057:bezirksregierung",
+      "required_roles": [
+        "Regierungspräsident/in",
+        "Bezirksregierung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "br_detmold_leader",
+          "url": "https://www.bezreg-detmold.nrw.de/wir-ueber-uns/regierungspraesidentin-anna-katharina-boelling",
+          "allowed_origin": "https://www.bezreg-detmold.nrw.de",
+          "allowed_path": "/wir-ueber-uns/regierungspraesidentin-anna-katharina-boelling",
+          "allowed_query": "",
+          "parser": "rp",
+          "purpose": "named incumbent heading and office-specific service sentence",
+          "retrieved_at": "2026-11-28T21:24:57.602890+00:00",
+          "sha256": "b80c4a6ba52b212db687a1aac7b83ab8a56bfb610785b5808b6f585766588fff",
+          "bytes": 152622,
+          "status": 200
+        }
+      ],
+      "institution": "Detmold",
+      "observed_office_rows": 1,
+      "caveats": [
+        "Office URL identifies institution/office, not permanent person; source-observation identity remains unresolved.",
+        "Exclude assistants and vice-president roles; unknown or coarse appointment dates remain unknown/coarse."
+      ]
+    },
+    {
+      "scope": "nw:051:bezirksregierung",
+      "required_roles": [
+        "Regierungspräsident/in",
+        "Bezirksregierung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "br_duesseldorf_leadership",
+          "url": "https://www.brd.nrw.de/Ueber-uns/Behoerdenleitung",
+          "allowed_origin": "https://www.brd.nrw.de",
+          "allowed_path": "/Ueber-uns/Behoerdenleitung",
+          "allowed_query": "",
+          "parser": "rp",
+          "purpose": "named incumbent heading and office-specific service sentence",
+          "retrieved_at": "2026-11-28T21:25:06.267814+00:00",
+          "sha256": "db153030fdb7365b2bbfc0320660a0f14903bcdb2b1bc86ade952c7d4e706e43",
+          "bytes": 361041,
+          "status": 200
+        }
+      ],
+      "institution": "Düsseldorf",
+      "observed_office_rows": 1,
+      "caveats": [
+        "Office URL identifies institution/office, not permanent person; source-observation identity remains unresolved.",
+        "Exclude assistants and vice-president roles; unknown or coarse appointment dates remain unknown/coarse."
+      ]
+    },
+    {
+      "scope": "nw:053:bezirksregierung",
+      "required_roles": [
+        "Regierungspräsident/in",
+        "Bezirksregierung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "br_koeln_leader",
+          "url": "https://www.bezreg-koeln.nrw.de/behoerde-und-gremien/behoerdenleitung/regierungspraesident",
+          "allowed_origin": "https://www.bezreg-koeln.nrw.de",
+          "allowed_path": "/behoerde-und-gremien/behoerdenleitung/regierungspraesident",
+          "allowed_query": "",
+          "parser": "rp",
+          "purpose": "named incumbent heading and office-specific service sentence",
+          "retrieved_at": "2026-11-28T21:25:06.268176+00:00",
+          "sha256": "7842a04792a01b5bbcb6271ce1b5b7aa2711947475ad36e7336097f5204f1a4f",
+          "bytes": 300965,
+          "status": 200
+        }
+      ],
+      "institution": "Köln",
+      "observed_office_rows": 1,
+      "caveats": [
+        "Office URL identifies institution/office, not permanent person; source-observation identity remains unresolved.",
+        "Exclude assistants and vice-president roles; unknown or coarse appointment dates remain unknown/coarse."
+      ]
+    },
+    {
+      "scope": "nw:055:bezirksregierung",
+      "required_roles": [
+        "Regierungspräsident/in",
+        "Bezirksregierung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "br_muenster_leader",
+          "url": "https://www.brms.nrw.de/bezirksregierung/behoerdenleitung/regierungspraesident",
+          "allowed_origin": "https://www.brms.nrw.de",
+          "allowed_path": "/bezirksregierung/behoerdenleitung/regierungspraesident",
+          "allowed_query": "",
+          "parser": "rp",
+          "purpose": "named incumbent heading and office-specific service sentence",
+          "retrieved_at": "2026-11-28T21:25:22.132067+00:00",
+          "sha256": "62e4ac333a543ed195b260514d671d2af749248e003a99ef6cba7c371d27537b",
+          "bytes": 180333,
+          "status": 200
+        }
+      ],
+      "institution": "Münster",
+      "observed_office_rows": 1,
+      "caveats": [
+        "Office URL identifies institution/office, not permanent person; source-observation identity remains unresolved.",
+        "Exclude assistants and vice-president roles; unknown or coarse appointment dates remain unknown/coarse."
+      ]
+    },
+    {
+      "scope": "nw:05:rvr:executive",
+      "required_roles": [
+        "Regionaldirektor"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "rvr_organisation",
+          "url": "https://www.rvr.ruhr/politik-regionalverband/ueber-uns/start-organisation/",
+          "allowed_origin": "https://www.rvr.ruhr",
+          "allowed_path": "/politik-regionalverband/ueber-uns/start-organisation/",
+          "allowed_query": "",
+          "parser": "rvr-directory",
+          "purpose": "leadership caption",
+          "retrieved_at": "2026-11-28T21:24:02.427294+00:00",
+          "sha256": "a9fd0ece894c7ec9ec43e7a0d76a8225616bd7b53eb52fca102f92667d04d1fe",
+          "bytes": 54709,
+          "status": 200
+        }
+      ],
+      "observed_office_rows": 1,
+      "caveats": [
+        "Image filename/date is not service evidence; individual dates unknown."
+      ]
+    },
+    {
+      "scope": "nw:05:rvr:versammlung",
+      "required_roles": [
+        "Verbandsversammlung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "Public provider person id; derived body/role/person episode; no provider episode dates supplied",
+      "independent_count": 91,
+      "endpoints": [
+        {
+          "capture_key": "rvr_parlament",
+          "url": "https://www.rvr.ruhr/politik-regionalverband/ruhrparlament/",
+          "allowed_origin": "https://www.rvr.ruhr",
+          "allowed_path": "/politik-regionalverband/ruhrparlament/",
+          "allowed_query": "",
+          "parser": "independent-overview",
+          "purpose": "official hosted-provider discovery and voting count",
+          "retrieved_at": "2026-11-28T21:24:21.125527+00:00",
+          "sha256": "e5d81a5c07da80bc530046c4de7b34fd3ba692cc1fe265daa21cf95e8b125783",
+          "bytes": 59148,
+          "status": 200
+        },
+        {
+          "capture_key": "rvr_members_json",
+          "url": "https://ruhrparlament.de/api.php?json=true&id=committees&action=get&committee_id=VV",
+          "allowed_origin": "https://ruhrparlament.de",
+          "allowed_path": "/api.php",
+          "allowed_query": "json=true&id=committees&action=get&committee_id=VV",
+          "parser": "rvr-json",
+          "purpose": "factions[].members[]; retain id and pivot voting/countability",
+          "retrieved_at": "2026-11-28T21:26:40.389510+00:00",
+          "sha256": "6798f91785b11bd07dcbc271c5d619ad1b6edd6829d2af08143b6a011a867120",
+          "bytes": 54508,
+          "status": 200
+        }
+      ],
+      "observed_office_rows": 102,
+      "voting_members": 91,
+      "nonvoting_participants": 11,
+      "count_basis": "official overview voting seats, agrees with voting membership count; does not prove all individual current service",
+      "caveats": [
+        "No term identity or individual service dates in JSON.",
+        "Nested risUrl foreign hosts remain unqualified and must not be traversed."
+      ]
+    },
+    {
+      "scope": "nw:05:lvr:executive",
+      "required_roles": [
+        "Direktor/in",
+        "Landesräte"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "lvr_organisation",
+          "url": "https://www.lvr.de/lvr/ueber-uns/organisation/so-sind-wir-organisiert/",
+          "allowed_origin": "https://www.lvr.de",
+          "allowed_path": "/lvr/ueber-uns/organisation/so-sind-wir-organisiert/",
+          "allowed_query": "",
+          "parser": "lvr-directory",
+          "purpose": "organisation heading and named department cards",
+          "retrieved_at": "2026-11-28T21:24:02.427643+00:00",
+          "sha256": "cb4776cba03807711a1836975aa9f4158c6565c84cffd85c8c2847919adf881c",
+          "bytes": 439183,
+          "status": 200
+        }
+      ],
+      "observed_office_rows": 10,
+      "observed_people": 9,
+      "caveats": [
+        "Marc Janich has separate personnel and acting digital role observations; do not infer election to vacant digital Landesrat office."
+      ]
+    },
+    {
+      "scope": "nw:05:lvr:versammlung",
+      "required_roles": [
+        "Landschaftsversammlung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": 140,
+      "endpoints": [
+        {
+          "capture_key": "lvr_parlament",
+          "url": "https://www.lvr.de/lvr/ueber-uns/politik/landschaftsversammung-rheinland/index-1.html",
+          "allowed_origin": "https://www.lvr.de",
+          "allowed_path": "/lvr/ueber-uns/politik/landschaftsversammung-rheinland/index-1.html",
+          "allowed_query": "",
+          "parser": "independent-overview",
+          "purpose": "16th term2025–2030 and advertised140",
+          "retrieved_at": "2026-11-28T21:24:57.603420+00:00",
+          "sha256": "5f41ddec60ca18a06fa8742e1289e052b5cbeedcc18ee96ef528da83fb0d1f37",
+          "bytes": 414075,
+          "status": 200
+        },
+        {
+          "capture_key": "lvr_assembly_recheck",
+          "url": "https://lavema.lvr.de/gremien/?__=UGhVM0hpd2NXNFdFcExjZe1YGq3aUBQ8j3CCqj3LlFA",
+          "allowed_origin": "https://lavema.lvr.de",
+          "allowed_path": "/gremien/",
+          "allowed_query": "__=UGhVM0hpd2NXNFdFcExjZe1YGq3aUBQ8j3CCqj3LlFA",
+          "parser": "lvr-assembly",
+          "purpose": "all #table_mitglieder descendant rows with td.column-gesamteBezeichnung, not tbody only",
+          "retrieved_at": "2026-11-29T09:06:52.262918+00:00",
+          "sha256": "b5666e48fe504a3ac86e55870599277c8d1ed7d58f07cf5fca6cc0e96e143b4d",
+          "bytes": 80590,
+          "status": 200
+        },
+        {
+          "capture_key": "lvr_factions",
+          "url": "https://lavema.lvr.de/fraktionen",
+          "allowed_origin": "https://lavema.lvr.de",
+          "allowed_path": "/fraktionen",
+          "allowed_query": "",
+          "parser": "faction-discovery",
+          "purpose": "officially linked VWG/BSW faction and reported5",
+          "retrieved_at": "2026-11-29T09:05:49.819221+00:00",
+          "sha256": "a9ac32f5ca294720ee78763486aa7fed97c8c1eae741b1535d2f15dc0a17fd4d",
+          "bytes": 26280,
+          "status": 200
+        },
+        {
+          "capture_key": "lvr_vwg_bsw",
+          "url": "https://lavema.lvr.de/fraktionen/?__=UGhVM0hpd2NXNFdFcExjZTXv5xvHeRbjaiFkI74fd2Y",
+          "allowed_origin": "https://lavema.lvr.de",
+          "allowed_path": "/fraktionen/",
+          "allowed_query": "__=UGhVM0hpd2NXNFdFcExjZTXv5xvHeRbjaiFkI74fd2Y",
+          "parser": "lvr-faction-assembly",
+          "purpose": "first five #table0 rows; preserve source person links and explicit assembly roles, exclude sachkundige Bürger",
+          "retrieved_at": "2026-11-29T09:06:15.220058+00:00",
+          "sha256": "e7842c4d4c443b17798a4cdb100e23c084625368f642100f12580d5615efce5c",
+          "bytes": 27777,
+          "status": 200
+        },
+        {
+          "capture_key": "lvr_hemsteeg",
+          "url": "https://lavema.lvr.de/personen/?__=UGhVM0hpd2NXNFdFcExjZQQbVJ8Ek4nUVIbcz4cUCFg",
+          "allowed_origin": "https://lavema.lvr.de",
+          "allowed_path": "/personen/",
+          "allowed_query": "__=UGhVM0hpd2NXNFdFcExjZQQbVJ8Ek4nUVIbcz4cUCFg",
+          "parser": "role-heading-only",
+          "purpose": "h1 person plus h2 explicit assembly office; no contacts/disclosures",
+          "retrieved_at": "2026-11-29T09:06:32.665141+00:00",
+          "sha256": "8947e9afbe76a9a3e76769f512c98c13f51071d340ff6db2271a34aaba609ecb",
+          "bytes": 31013,
+          "status": 200
+        }
+      ],
+      "observed_office_rows": 139,
+      "composite_observed_members": 140,
+      "count_basis": "published assembly total and faction distribution; original assembly list disagrees",
+      "term": "16th term2025–2030; do not manufacture individual service dates",
+      "missing_main_roster_person_url": "https://lavema.lvr.de/personen/?__=UGhVM0hpd2NXNFdFcExjZQQbVJ8Ek4nUVIbcz4cUCFg",
+      "caveats": [
+        "Main list remains139; current official faction and person page explicitly identify Kai Hemsteeg as serving assembly member, yielding a named140 composite. Preserve original source disagreement.",
+        "17.11.2026 on person profile belongs to Stadt Essen membership-corporation relationship, not proven assembly appointment.",
+        "Faction-role parser support and coherent multi-page recheck still need implementation; this catalogue does not silently modify parser behavior."
+      ]
+    },
+    {
+      "scope": "nw:05:lwl:executive",
+      "required_roles": [
+        "Direktor/in",
+        "Landesräte"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": null,
+      "endpoints": [
+        {
+          "capture_key": "lwl_organisation",
+          "url": "https://www2.lwl.org/de/LWL/portal/der-lwl-im-ueberblick/organisationsstruktur/",
+          "allowed_origin": "https://www2.lwl.org",
+          "allowed_path": "/de/LWL/portal/der-lwl-im-ueberblick/organisationsstruktur/",
+          "allowed_query": "",
+          "parser": "lwl-directory",
+          "purpose": "director and eight department universe",
+          "retrieved_at": "2026-11-28T21:24:21.125920+00:00",
+          "sha256": "f55a12aca81f913e27abd273625c04a55cccbddc7b02eca5c1f1b59430c5126c",
+          "bytes": 496645,
+          "status": 200
+        },
+        {
+          "capture_key": "lwl_finance",
+          "url": "https://www2.lwl.org/de/LWL/portal/der-lwl-im-ueberblick/organisationsstruktur/finanzen-und-personal/",
+          "allowed_origin": "https://www2.lwl.org",
+          "allowed_path": "/de/LWL/portal/der-lwl-im-ueberblick/organisationsstruktur/finanzen-und-personal/",
+          "allowed_query": "",
+          "parser": "lwl-finance",
+          "purpose": "explicit finance/Erster Landesrat/Kämmerer roles since2026-09-01",
+          "retrieved_at": "2026-11-28T21:26:40.390437+00:00",
+          "sha256": "6cefb8119729e4f88e9af14829ddd90c87a6dd854c21bd21b62ad7022f130806",
+          "bytes": 461496,
+          "status": 200
+        }
+      ],
+      "observed_office_rows": 9,
+      "caveats": [
+        "Finance profile adds separate roles; do not merge same-name source observations automatically.",
+        "Department identity is institution identity, not permanent person identity."
+      ]
+    },
+    {
+      "scope": "nw:05:lwl:versammlung",
+      "required_roles": [
+        "Landschaftsversammlung"
+      ],
+      "qualification": "supported_partial",
+      "history": "current roster; retain encountered source-dated history; no exhaustive regional backfill required",
+      "pagination": "selected responses show no paginated roster; missing expected named rows remain partial",
+      "identity": "provider person IDs where present; source observations otherwise, unresolved until explicit review; no name merges",
+      "independent_count": 114,
+      "endpoints": [
+        {
+          "capture_key": "lwl_assembly",
+          "url": "https://www.politik.lwl.org/de/landschaftsversammlung/",
+          "allowed_origin": "https://www.politik.lwl.org",
+          "allowed_path": "/de/landschaftsversammlung/",
+          "allowed_query": "",
+          "parser": "independent-overview",
+          "purpose": "16th term2026–2030 and published114",
+          "retrieved_at": "2026-11-28T21:26:18.256693+00:00",
+          "sha256": "d7516a414d23cfa51e6aff4cf110de25e7d36a084443596d28ea9c4e94ce90d2",
+          "bytes": 394867,
+          "status": 200
+        },
+        {
+          "capture_key": "lwl_members_disclosure",
+          "url": "https://www.politik.lwl.org/de/landschaftsversammlung/korruptionsbekampfung/mitglieder-der-lwl-landschaftsversammlung/",
+          "allowed_origin": "https://www.politik.lwl.org",
+          "allowed_path": "/de/landschaftsversammlung/korruptionsbekampfung/mitglieder-der-lwl-landschaftsversammlung/",
+          "allowed_query": "",
+          "parser": "lwl-disclosure",
+          "purpose": "main h2.text member headings only; no PDF, contact or financial disclosure traversal",
+          "retrieved_at": "2026-11-28T21:25:58.731608+00:00",
+          "sha256": "ae1640934591f4b47b12f22132f27d5c10cbd3944f9fe138bac1c83262835cfc",
+          "bytes": 521761,
+          "status": 200
+        },
+        {
+          "capture_key": "lwl_seats",
+          "url": "https://www.politik.lwl.org/de/landschaftsversammlung/sitzverteilung-2026-2030/",
+          "allowed_origin": "https://www.politik.lwl.org",
+          "allowed_path": "/de/landschaftsversammlung/sitzverteilung-2026-2030/",
+          "allowed_query": "",
+          "parser": "independent-overview",
+          "purpose": "independent114 distribution,39+28+18+14+8+6+1",
+          "retrieved_at": "2026-11-29T09:05:54.553285+00:00",
+          "sha256": "83975399a83f57c64ab98094371033ddbd61be1f4e202a1dc07ef99ebc073715",
+          "bytes": 381977,
+          "status": 200
+        },
+        {
+          "capture_key": "lwl_factions",
+          "url": "https://www.politik.lwl.org/de/fraktionengruppen/",
+          "allowed_origin": "https://www.politik.lwl.org",
+          "allowed_path": "/de/fraktionengruppen/",
+          "allowed_query": "",
+          "parser": "independent-overview",
+          "purpose": "same114 distribution with explicit Stand22.01.2026",
+          "retrieved_at": "2026-11-29T09:05:52.733670+00:00",
+          "sha256": "f224230af62dd884ecd1b94ca6b50dd5f9a41506f5608112874fde901d8b8132",
+          "bytes": 376272,
+          "status": 200
+        }
+      ],
+      "observed_office_rows": 115,
+      "count_basis": "published assembly overview and seat distribution; contradicts115 disclosure member headings",
+      "term": "16th term2026–2030 as explicitly published",
+      "caveats": [
+        "115 source observations retained; cannot remove specific person without evidence. Names do not prove global person identity.",
+        "Current serving roster remains conflicted/unverified; supported public alternative qualifies partial acquisition.",
+        "allris.lwl.org/public/gr020?GRLFDNR=1 returned Anubis challenge; access stopped and is not a runtime source route.",
+        "Officially linked /de/landschaftsversammlung/wahlen-und-statistiken/ returned404 on2026-11-29; no retry or guessed replacement."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "lvr-executive.html",
+    "capture_key": "lvr_organisation",
+    "original_sha256": "cb4776cba03807711a1836975aa9f4158c6565c84cffd85c8c2847919adf881c",
+    "fixture_sha256": "ae05444415a9b36757713af1b3740105197a34424e2bca46154a1065d6a70fbe",
+    "transformation": "Bounded roster heading/paragraph/caption excerpts; wrappers reconstructed, assets/contact sections excluded.",
+    "source_url": "https://www.lvr.de/lvr/ueber-uns/organisation/so-sind-wir-organisiert/",
+    "retrieved_at": "2026-11-28T21:24:02.427643+00:00",
+    "fixture_note": "Minimal text excerpts for parser regression; not full original assets or licensed redistribution of site HTML."
+  },
+  {
+    "file": "rvr-executive.html",
+    "capture_key": "rvr_organisation",
+    "original_sha256": "a9fd0ece894c7ec9ec43e7a0d76a8225616bd7b53eb52fca102f92667d04d1fe",
+    "fixture_sha256": "9233333a0cf763f44ea806542491beac5b475f7d51eda1e0819460a227738c14",
+    "transformation": "Bounded roster heading/paragraph/caption excerpts; wrappers reconstructed, assets/contact sections excluded.",
+    "source_url": "https://www.rvr.ruhr/politik-regionalverband/ueber-uns/start-organisation/",
+    "retrieved_at": "2026-11-28T21:24:02.427294+00:00",
+    "fixture_note": "Minimal text excerpts for parser regression; not full original assets or licensed redistribution of site HTML."
+  },
+  {
+    "file": "lwl-finance.html",
+    "capture_key": "lwl_finance",
+    "original_sha256": "6cefb8119729e4f88e9af14829ddd90c87a6dd854c21bd21b62ad7022f130806",
+    "fixture_sha256": "c3eb2e5544baa3a7de1d7eed83c97f6605933c9ca9031e502d05b530c91cebe2",
+    "transformation": "Bounded roster heading/paragraph/caption excerpts; wrappers reconstructed, assets/contact sections excluded.",
+    "source_url": "https://www2.lwl.org/de/LWL/portal/der-lwl-im-ueberblick/organisationsstruktur/finanzen-und-personal/",
+    "retrieved_at": "2026-11-28T21:26:40.390437+00:00",
+    "fixture_note": "Minimal text excerpts for parser regression; not full original assets or licensed redistribution of site HTML."
+  },
+  {
+    "file": "lvr-vwg-assembly-excerpt.html",
+    "capture_key": "lvr_vwg_bsw",
+    "original_sha256": "e7842c4d4c443b17798a4cdb100e23c084625368f642100f12580d5615efce5c",
+    "fixture_sha256": "405e9c63db0afdf0b77034d5a5fee9b058150c7147b831dfd26b9c1ddac9f6ff",
+    "transformation": "First five explicit serving-roster rows from #table0; party columns, non-assembly expert rows and all contacts/assets excluded; wrapper reconstructed.",
+    "source_url": "https://lavema.lvr.de/fraktionen/?__=UGhVM0hpd2NXNFdFcExjZTXv5xvHeRbjaiFkI74fd2Y",
+    "retrieved_at": "2026-11-29T09:06:15.220058+00:00",
+    "fixture_note": "Bounded public role/person-ID excerpt; preserves explicitly named missing assembly member, not proof that the main assembly page agrees."
+  },
+  {
+    "file": "lvr-hemsteeg-role-excerpt.html",
+    "capture_key": "lvr_hemsteeg",
+    "original_sha256": "8947e9afbe76a9a3e76769f512c98c13f51071d340ff6db2271a34aaba609ecb",
+    "fixture_sha256": "2a75bd20eb3ca2ad999e6dcc967c9660f5c93fcf731f246467ebde208dece220",
+    "transformation": "Name/role headings and separate membership-corporation relationship only; personal/contact/biography/disclosure fields omitted; wrapper reconstructed. Full raw response discarded after hashing.",
+    "source_url": "https://lavema.lvr.de/personen/?__=UGhVM0hpd2NXNFdFcExjZQQbVJ8Ek4nUVIbcz4cUCFg",
+    "retrieved_at": "2026-11-29T09:06:32.665141+00:00",
+    "fixture_note": "17.11.2026 belongs to Stadt Essen membership-corporation relationship, not a proven individual assembly start."
+  }
+]

@@ -1,0 +1,2260 @@
+{
+  "revision": "2026-11-29-r1",
+  "status": "partial source qualification; not a runtime catalogue or acceptance",
+  "authority": "BE60_KREIS_SOURCES.md and approved BE-60 design",
+  "traffic_policy": {
+    "same_provider_concurrency": 1,
+    "minimum_start_interval_seconds": 1.1,
+    "redirect_policy": "Existing research captures record final URLs; runtime must validate each redirect before following.",
+    "retries": "None in follow4/follow5; never retry denied paths."
+  },
+  "coverage_semantics": "Unknown independent counts and identity uncertainty stay partial coverage; they do not by themselves prohibit integrating an otherwise qualified channel. Missing required source/term mappings remain implementation blockers.",
+  "jurisdictions": [
+    {
+      "jurisdiction_code": "05154",
+      "jurisdiction_name": "Kreis Kleve",
+      "proposed_scope_key": "nw:05154:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-14",
+          "requested_url": "https://www.kreis-kleve.de/kreis-kleve/der-landrat",
+          "final_url": "https://www.kreis-kleve.de/kreis-kleve/der-landrat",
+          "retrieved_at": "2026-11-29T09:06:08.718397+00:00",
+          "status": 200,
+          "sha256": "719b06ac9c2b61f6c4e048a192612a78c32e52c0410b806dba9008edb0a3a9ee",
+          "observed_origin": "https://www.kreis-kleve.de",
+          "observed_path": "/kreis-kleve/der-landrat",
+          "observed_query": ""
+        },
+        "observed_name": "Christoph Gerwers",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "kleve-roster",
+          "requested_url": "https://www.kreis-kleve.de/kreis-kleve/politik-und-kreistag/kreistagsinformationssystem",
+          "final_url": "https://www.kreis-kleve.de/kreis-kleve/politik-und-kreistag/kreistagsinformationssystem",
+          "retrieved_at": "2026-11-28T21:24:57Z",
+          "status": 200,
+          "sha256": "92fe8168c27b8be65b643eb5bd83b984567019d460620192c154edf7554226fc",
+          "observed_origin": "https://www.kreis-kleve.de",
+          "observed_path": "/kreis-kleve/politik-und-kreistag/kreistagsinformationssystem",
+          "observed_query": ""
+        },
+        "format": "html-portal",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Current member content captured; term navigation remains unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05158",
+      "jurisdiction_name": "Kreis Mettmann",
+      "proposed_scope_key": "nw:05158:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-2",
+          "requested_url": "https://www.kreis-mettmann.de/Kreis-Politik/Landr%C3%A4tin/",
+          "final_url": "https://www.kreis-mettmann.de/Kreis-Politik/Landr%C3%A4tin/",
+          "retrieved_at": "2026-11-29T09:06:03.345952+00:00",
+          "status": 200,
+          "sha256": "710b2476a88c120a91f179fa106e0fb07d47dbc794818f8114109c1c068b27f8",
+          "observed_origin": "https://www.kreis-mettmann.de",
+          "observed_path": "/Kreis-Politik/Landr%C3%A4tin/",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Bettina Warnecke",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "follow4-follow3-mettmann-kreistagsmitglieder-1",
+          "requested_url": "https://kis.kreis-mettmann.de/",
+          "final_url": "https://kis.kreis-mettmann.de/",
+          "retrieved_at": "2026-11-29T09:06:35.274239+00:00",
+          "status": 200,
+          "sha256": "b56283f1fabdb865dfc4364bb3962433714eeb831121243296f9d38aecad2146",
+          "observed_origin": "https://kis.kreis-mettmann.de",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "html-portal",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official current SD.NET portal and former-member collection captured; exact council body/term links not qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05162",
+      "jurisdiction_name": "Rhein-Kreis Neuss",
+      "proposed_scope_key": "nw:05162:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-10",
+          "requested_url": "https://www.rhein-kreis-neuss.de/de/verwaltung-politik/behoerdenleitung/landraetin/",
+          "final_url": "https://www.rhein-kreis-neuss.de/de/verwaltung-politik/behoerdenleitung/landraetin/",
+          "retrieved_at": "2026-11-29T09:06:06.877901+00:00",
+          "status": 200,
+          "sha256": "9974b60b7b1eb7ef55dbb063229548b210325ad6f35b24c2a42219c32ea58bf5",
+          "observed_origin": "https://www.rhein-kreis-neuss.de",
+          "observed_path": "/de/verwaltung-politik/behoerdenleitung/landraetin/",
+          "observed_query": ""
+        },
+        "observed_name": "Katharina Reinhold",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "follow3-neuss-members",
+          "requested_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__kgrnr=1",
+          "final_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__kgrnr=1",
+          "retrieved_at": "2026-11-29T08:34:57.839344+00:00",
+          "status": 200,
+          "sha256": "80925dbcaae2f33a08298fbf1c60fdc1f7dee772b8d0eb5b3b356c67fe8558f0",
+          "observed_origin": "https://session.rhein-kreis-neuss.de",
+          "observed_path": "/bi/kp0040.asp",
+          "observed_query": "__kgrnr=1"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": null,
+            "view_date": null,
+            "evidence": {
+              "capture_key": "follow3-neuss-members-term1",
+              "requested_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=18&__cselect=0&__kgrnr=1",
+              "final_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=18&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-29T08:35:40.174150+00:00",
+              "status": 200,
+              "sha256": "dae2dbed93262cdc36ab6499b6755fd41118a6b1dbae1fe11e7b27453d7b7f70",
+              "observed_origin": "https://session.rhein-kreis-neuss.de",
+              "observed_path": "/bi/kp0040.asp",
+              "observed_query": "__cwpnr=18&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 79
+          },
+          {
+            "term_label_mapping": null,
+            "view_date": null,
+            "evidence": {
+              "capture_key": "follow3-neuss-members-term2",
+              "requested_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=17&__cselect=0&__kgrnr=1",
+              "final_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=17&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-29T08:35:41.771621+00:00",
+              "status": 200,
+              "sha256": "14452672a7ff1bacf7efa04336e21c398910a429688ac9253244a7cee0193148",
+              "observed_origin": "https://session.rhein-kreis-neuss.de",
+              "observed_path": "/bi/kp0040.asp",
+              "observed_query": "__cwpnr=17&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 44
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "XVIII/XVII source labels are known, calendar-year mapping not established."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05166",
+      "jurisdiction_name": "Kreis Viersen",
+      "proposed_scope_key": "nw:05166:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-viersen-executive",
+          "requested_url": "https://www.kreis-viersen.de/landkreis/verwaltungsfuehrung",
+          "final_url": "https://www.kreis-viersen.de/landkreis/verwaltungsfuehrung",
+          "retrieved_at": "2026-11-29T09:07:49.287905+00:00",
+          "status": 200,
+          "sha256": "1d82c3862a5ec283a415ca6c5048f1ab6fb21041f09d78912a413fa8c2979061",
+          "observed_origin": "https://www.kreis-viersen.de",
+          "observed_path": "/landkreis/verwaltungsfuehrung",
+          "observed_query": ""
+        },
+        "observed_name": "Bennet Gielen",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "viersen-body",
+          "requested_url": "https://kis.kreis-viersen.de/webservice/oparl/v1.0/body",
+          "final_url": "https://kis.kreis-viersen.de/webservice/oparl/v1.0/body",
+          "retrieved_at": "2026-11-28T21:26:10Z",
+          "status": 200,
+          "sha256": "0cb31b5230b6a6e85aff81dc5fa3464078487182fe1b3d828eca74042757a718",
+          "observed_origin": "https://kis.kreis-viersen.de",
+          "observed_path": "/webservice/oparl/v1.0/body",
+          "observed_query": ""
+        },
+        "format": "oparl-1.0",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Body embeds 2020-2025 term; current 2025 term absent in captured body; organization collection only first of five pages captured."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05170",
+      "jurisdiction_name": "Kreis Wesel",
+      "proposed_scope_key": "nw:05170:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-wesel-executive",
+          "requested_url": "https://www.kreis-wesel.de/politik-verwaltung/ingo-brohl-landrat-kreis-wesel",
+          "final_url": "https://www.kreis-wesel.de/politik-verwaltung/ingo-brohl-landrat-kreis-wesel",
+          "retrieved_at": "2026-11-29T09:07:12.156780+00:00",
+          "status": 200,
+          "sha256": "a2952ca009a9d658ff75a32e312e899099f77fd266449ea52947629077ac44c5",
+          "observed_origin": "https://www.kreis-wesel.de",
+          "observed_path": "/politik-verwaltung/ingo-brohl-landrat-kreis-wesel",
+          "observed_query": ""
+        },
+        "observed_name": "Ingo Brohl",
+        "service_start": "2020-11",
+        "service_start_precision": "month",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "wesel-gremien-target0",
+          "requested_url": "https://kis.kreis-wesel.de/gremien/?__=UGhVM0hpd2NXNFdFcExjZTu737NolVIM98pOvUrUEXA",
+          "final_url": "https://kis.kreis-wesel.de/gremien/?__=UGhVM0hpd2NXNFdFcExjZTu737NolVIM98pOvUrUEXA",
+          "retrieved_at": "2026-11-28T21:32:51Z",
+          "status": 200,
+          "sha256": "cb0e5496d2be5f6e0f55963d91176243599e0feaf932bfb8776ac2786592032f",
+          "observed_origin": "https://kis.kreis-wesel.de",
+          "observed_path": "/gremien/",
+          "observed_query": "__=UGhVM0hpd2NXNFdFcExjZTu737NolVIM98pOvUrUEXA"
+        },
+        "format": "sdnet-html",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Current full grouped member table captured; historical term mapping not qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05334",
+      "jurisdiction_name": "Städteregion Aachen",
+      "proposed_scope_key": "nw:05334:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Städteregionsrat",
+        "evidence": {
+          "capture_key": "aachen-landrat",
+          "requested_url": "https://www.staedteregion-aachen.de/de/navigation/staedteregion/verwaltung/verwaltungsleitung/staedteregionsrat-dr-tim-gruettemeier",
+          "final_url": "https://www.staedteregion-aachen.de/de/navigation/staedteregion/verwaltung/verwaltungsleitung/staedteregionsrat-dr-tim-gruettemeier",
+          "retrieved_at": "2026-11-28T21:26:10Z",
+          "status": 200,
+          "sha256": "34bff45710d358a0049ae6226291f2d5ad7bb4a16e583391665772b17bd14696",
+          "observed_origin": "https://www.staedteregion-aachen.de",
+          "observed_path": "/de/navigation/staedteregion/verwaltung/verwaltungsleitung/staedteregionsrat-dr-tim-gruettemeier",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Tim Grüttemeier",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Städteregionstag",
+        "evidence": {
+          "capture_key": "aachen-roster",
+          "requested_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?GRLFDNR=26",
+          "final_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?GRLFDNR=26",
+          "retrieved_at": "2026-11-28T21:24:56Z",
+          "status": 200,
+          "sha256": "5e6b88f6d4f1b7ce8262307f369750aa9e56f6b2d7cd6e22ebdca57265172c1e",
+          "observed_origin": "https://gremieninfo.staedteregion-aachen.de",
+          "observed_path": "/public/gr020",
+          "observed_query": "GRLFDNR=26"
+        },
+        "format": "allris",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": "2020-12-01",
+            "evidence": {
+              "capture_key": "aachen-history-2020-12-01",
+              "requested_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?0-1.-mgPanel-form&GRLFDNR=26",
+              "final_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?0-1.-mgPanel-form&GRLFDNR=26",
+              "retrieved_at": "2026-11-28T21:30:55Z",
+              "status": 200,
+              "sha256": "450bda3edc19c27bef1402bc16ec0c67ab8d26eab1f8db30356ee88ebc95113d",
+              "observed_origin": "https://gremieninfo.staedteregion-aachen.de",
+              "observed_path": "/public/gr020",
+              "observed_query": "0-1.-mgPanel-form&GRLFDNR=26"
+            },
+            "source_rows": null
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": "2025-12-01",
+            "evidence": {
+              "capture_key": "aachen-history-2025-12-01",
+              "requested_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?1-2.-mgPanel-form&GRLFDNR=26",
+              "final_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?1-2.-mgPanel-form&GRLFDNR=26",
+              "retrieved_at": "2026-11-28T21:30:57Z",
+              "status": 200,
+              "sha256": "0a2be31196d8ab42787916a1c323195e3953ca47a8e5d3e4b2a48ef783338f2b",
+              "observed_origin": "https://gremieninfo.staedteregion-aachen.de",
+              "observed_path": "/public/gr020",
+              "observed_query": "1-2.-mgPanel-form&GRLFDNR=26"
+            },
+            "source_rows": null
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Selected-day roster is not every episode across a term; historical form tokens are transient."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05358",
+      "jurisdiction_name": "Kreis Düren",
+      "proposed_scope_key": "nw:05358:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "dueren-landrat",
+          "requested_url": "https://www.kreis-dueren.de/kacheln/behoerdenleitung",
+          "final_url": "https://www.kreis-dueren.de/kacheln/behoerdenleitung",
+          "retrieved_at": "2026-11-28T21:25:32Z",
+          "status": 200,
+          "sha256": "c9aa03107af6fea73912702a26975adeef73d2cc8d1eed66e77a094c65ae834f",
+          "observed_origin": "https://www.kreis-dueren.de",
+          "observed_path": "/kacheln/behoerdenleitung",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Ralf Nolten",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "dueren",
+          "requested_url": "https://www.kreis-dueren.de/",
+          "final_url": "https://www.kreis-dueren.de/",
+          "retrieved_at": "2026-11-28T21:24:19Z",
+          "status": 200,
+          "sha256": "6192128228e77a69a1eb492c6ccaef87e9cbcf9fa041c9711d984a05afeadd3e",
+          "observed_origin": "https://www.kreis-dueren.de",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "official-discovery",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Council roster channel not yet qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05362",
+      "jurisdiction_name": "Rhein-Erft-Kreis",
+      "proposed_scope_key": "nw:05362:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-rhein-erft-executive",
+          "requested_url": "https://www.rhein-erft-kreis.de/verwaltung/Landrat.php",
+          "final_url": "https://www.rhein-erft-kreis.de/verwaltung/Landrat.php",
+          "retrieved_at": "2026-11-29T09:07:48.962242+00:00",
+          "status": 200,
+          "sha256": "26f6427f6940ece7d596c2cf5164a6bd81f4597fa6a2284d2c97ac65d2b1fe89",
+          "observed_origin": "https://www.rhein-erft-kreis.de",
+          "observed_path": "/verwaltung/Landrat.php",
+          "observed_query": ""
+        },
+        "observed_name": "Frank Rock",
+        "service_start": "2020-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "rhein-erft-kreistag",
+          "requested_url": "https://www.rhein-erft-kreis.de/verwaltung/kreistag.php",
+          "final_url": "https://www.rhein-erft-kreis.de/verwaltung/kreistag.php",
+          "retrieved_at": "2026-11-28T21:26:10Z",
+          "status": 200,
+          "sha256": "4d60660d7dbbd417b4d493ce1a8edd6de4febf5c49e57a83b137d93f1c657bad",
+          "observed_origin": "https://www.rhein-erft-kreis.de",
+          "observed_path": "/verwaltung/kreistag.php",
+          "observed_query": ""
+        },
+        "format": "official-discovery",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Actual information-system navigation known; roster and history unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05366",
+      "jurisdiction_name": "Kreis Euskirchen",
+      "proposed_scope_key": "nw:05366:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-1",
+          "requested_url": "https://www.kreis-euskirchen.de/themen/politik-verwaltung/landrat/",
+          "final_url": "https://www.kreis-euskirchen.de/themen/politik-verwaltung/landrat/",
+          "retrieved_at": "2026-11-29T09:06:03.114726+00:00",
+          "status": 200,
+          "sha256": "185532a6946c48f063e6484f8c39c7e52dba94e0f8b335727a9773eedab9ee3a",
+          "observed_origin": "https://www.kreis-euskirchen.de",
+          "observed_path": "/themen/politik-verwaltung/landrat/",
+          "observed_query": ""
+        },
+        "observed_name": "Markus Ramers",
+        "service_start": "2020-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "euskirchen-kreistag-target0-qualified0",
+          "requested_url": "https://www.kreis-euskirchen.de/themen/politik-verwaltung/kreistag/",
+          "final_url": "https://www.kreis-euskirchen.de/themen/politik-verwaltung/kreistag/",
+          "retrieved_at": "2026-11-28T21:33:39Z",
+          "status": 200,
+          "sha256": "f72779e8fca3e406468c6ac5271829aab7409c00b3eb9cd5b61f6c7de1e276a9",
+          "observed_origin": "https://www.kreis-euskirchen.de",
+          "observed_path": "/themen/politik-verwaltung/kreistag/",
+          "observed_query": ""
+        },
+        "format": "official-discovery",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official frontend sdnet.kreis-euskirchen.de known; rim4520 association not established and term list empty."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05370",
+      "jurisdiction_name": "Kreis Heinsberg",
+      "proposed_scope_key": "nw:05370:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow3-heinsberg-landrat",
+          "requested_url": "https://www.kreis-heinsberg.de/verwaltung/landrat.html",
+          "final_url": "https://www.kreis-heinsberg.de/verwaltung/landrat.html",
+          "retrieved_at": "2026-11-29T08:35:10.327509+00:00",
+          "status": 200,
+          "sha256": "644ab58c5997855b328f0dd40385a3da891096e3b778799e3c6e7a493e5dbe6f",
+          "observed_origin": "https://www.kreis-heinsberg.de",
+          "observed_path": "/verwaltung/landrat.html",
+          "observed_query": ""
+        },
+        "observed_name": "Stephan Pusch",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "follow4-heinsberg-roster-1",
+          "requested_url": "https://www.kreis-heinsberg.de/politik/kreistag.html",
+          "final_url": "https://www.kreis-heinsberg.de/politik/kreistag.html",
+          "retrieved_at": "2026-11-29T09:06:33.830562+00:00",
+          "status": 200,
+          "sha256": "8a891929ddfe731b3ac8768e0068f0785f6cd7fa9d2eb2ac1aa6befc51b616f9",
+          "observed_origin": "https://www.kreis-heinsberg.de",
+          "observed_path": "/politik/kreistag.html",
+          "observed_query": ""
+        },
+        "format": "official-discovery",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official exact owl-it session listing link is known; body/member/term mapping unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05374",
+      "jurisdiction_name": "Oberbergischer Kreis",
+      "proposed_scope_key": "nw:05374:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-12",
+          "requested_url": "https://www.obk.de/obk/kreis/verwaltung/landrat/index.shtml.de",
+          "final_url": "https://www.obk.de/obk/kreis/verwaltung/landrat/index.shtml.de",
+          "retrieved_at": "2026-11-29T09:06:08.358167+00:00",
+          "status": 200,
+          "sha256": "cab394885c690def513a98e72ee2826209273a2b05058e18e55b93078fd72592",
+          "observed_origin": "https://www.obk.de",
+          "observed_path": "/obk/kreis/verwaltung/landrat/index.shtml.de",
+          "observed_query": ""
+        },
+        "observed_name": "Klaus Grootens",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "oberbergischer-portal-follow0-follow0",
+          "requested_url": "https://sessionnet.owl-it.de/obk/BI/kp0040.asp?__kgrnr=63&",
+          "final_url": "https://sessionnet.owl-it.de/obk/BI/kp0040.asp?__kgrnr=63&",
+          "retrieved_at": "2026-11-28T21:32:06Z",
+          "status": 200,
+          "sha256": "41f7843d6b93d70f48fd019483431fd64718f58f4d89183ac4b0fe2ecab9e4d9",
+          "observed_origin": "https://sessionnet.owl-it.de",
+          "observed_path": "/obk/BI/kp0040.asp",
+          "observed_query": "__kgrnr=63&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "oberbergischer-portal-follow0-follow0-target1",
+              "requested_url": "https://sessionnet.owl-it.de/obk/BI/kp0040.asp?__cwpnr=10&__cselect=0&__kgrnr=63",
+              "final_url": "https://sessionnet.owl-it.de/obk/BI/kp0040.asp?__cwpnr=10&__cselect=0&__kgrnr=63",
+              "retrieved_at": "2026-11-28T21:32:54Z",
+              "status": 200,
+              "sha256": "6280c90717faa5ec802e0459888e0f3e5c7c5781be3c914ebeb155450776b016",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/obk/BI/kp0040.asp",
+              "observed_query": "__cwpnr=10&__cselect=0&__kgrnr=63"
+            },
+            "source_rows": 77
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "oberbergischer-portal-follow0-follow0-target1-qualified0",
+              "requested_url": "https://sessionnet.owl-it.de/obk/BI/kp0040.asp?__cwpnr=11&__cselect=0&__kgrnr=63&",
+              "final_url": "https://sessionnet.owl-it.de/obk/BI/kp0040.asp?__cwpnr=11&__cselect=0&__kgrnr=63&",
+              "retrieved_at": "2026-11-28T21:33:39Z",
+              "status": 200,
+              "sha256": "f98977c8d943d7983efe84a1e1ee8e05999f9770d6296f09a220043f515cc484",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/obk/BI/kp0040.asp",
+              "observed_query": "__cwpnr=11&__cselect=0&__kgrnr=63&"
+            },
+            "source_rows": 78
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Term lists contain role and membership episodes, not only elected councillors."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05378",
+      "jurisdiction_name": "Rheinisch-Bergischer Kreis",
+      "proposed_scope_key": "nw:05378:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-7",
+          "requested_url": "http://www.rbk-direkt.de/landrat.aspx",
+          "final_url": "https://www.rbk-direkt.de/verwaltungsfuehrung",
+          "retrieved_at": "2026-11-29T09:06:05.537581+00:00",
+          "status": 200,
+          "sha256": "6935e1d037e6d93cde63f78b34fbac0f0cd4a1607333f42df75f5ec42fe8b89f",
+          "observed_origin": "https://www.rbk-direkt.de",
+          "observed_path": "/verwaltungsfuehrung",
+          "observed_query": ""
+        },
+        "observed_name": "Arne von Boetticher",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "rheinisch-bergischer-roster",
+          "requested_url": "https://rbk4.rbkdv.de/",
+          "final_url": "https://rbk4.rbkdv.de/",
+          "retrieved_at": "2026-11-28T21:24:59Z",
+          "status": 200,
+          "sha256": "e77e0dda956b2fc87df85e5208e0f932ed67b42a829b26066cd029afa123c67f",
+          "observed_origin": "https://rbk4.rbkdv.de",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "html-portal",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Portal captured; exact current/historical roster not qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05382",
+      "jurisdiction_name": "Rhein-Sieg-Kreis",
+      "proposed_scope_key": "nw:05382:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-rhein-sieg-executive",
+          "requested_url": "https://www.rhein-sieg-kreis.de/micosites/landrat/index.php",
+          "final_url": "https://www.rhein-sieg-kreis.de/micosites/landrat/index.php",
+          "retrieved_at": "2026-11-29T09:07:11.778071+00:00",
+          "status": 200,
+          "sha256": "1f21096d752180a24ee8aaaabb057a6f869217f86db59d7620f1c00638cccbb4",
+          "observed_origin": "https://www.rhein-sieg-kreis.de",
+          "observed_path": "/micosites/landrat/index.php",
+          "observed_query": ""
+        },
+        "observed_name": "Sebastian Schuster",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "follow3-rhein-sieg-members",
+          "requested_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__kgrnr=116&",
+          "final_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__kgrnr=116&",
+          "retrieved_at": "2026-11-29T08:35:37.407451+00:00",
+          "status": 200,
+          "sha256": "f9d7224f0891510274131dd67a73c03721e9953c1f1e10bafdbf0b1dd321d613",
+          "observed_origin": "https://sessionnet.owl-it.de",
+          "observed_path": "/rhein-sieg-kreis/BI/kp0040.asp",
+          "observed_query": "__kgrnr=116&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "follow3-rhein-sieg-members-term2",
+              "requested_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=116",
+              "final_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=116",
+              "retrieved_at": "2026-11-29T08:35:47.094321+00:00",
+              "status": 200,
+              "sha256": "e9bdedb1913c104452986891f9863de765410d648a3a504661149692ceb67039",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/rhein-sieg-kreis/BI/kp0040.asp",
+              "observed_query": "__cwpnr=8&__cselect=0&__kgrnr=116"
+            },
+            "source_rows": 140
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "follow3-rhein-sieg-members-term1",
+              "requested_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=9&__cselect=0&__kgrnr=116",
+              "final_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=9&__cselect=0&__kgrnr=116",
+              "retrieved_at": "2026-11-29T08:35:44.926880+00:00",
+              "status": 200,
+              "sha256": "c23cfae90382923127c83a4c50391334d76d94e3430bb80194f3cacded842dac",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/rhein-sieg-kreis/BI/kp0040.asp",
+              "observed_query": "__cwpnr=9&__cselect=0&__kgrnr=116"
+            },
+            "source_rows": 90
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Both rendered term lists captured."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05554",
+      "jurisdiction_name": "Kreis Borken",
+      "proposed_scope_key": "nw:05554:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-borken-executive",
+          "requested_url": "https://www.kreis-borken.de/de/kreispolitik/der-landrat.php",
+          "final_url": "https://www.kreis-borken.de/de/kreispolitik/der-landrat.php",
+          "retrieved_at": "2026-11-29T09:07:09.646625+00:00",
+          "status": 200,
+          "sha256": "ca728c9bbb418564bb9185c589783bfc29f2fb94fa9baad2af2ab45945a9fc0d",
+          "observed_origin": "https://www.kreis-borken.de",
+          "observed_path": "/de/kreispolitik/der-landrat.php",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Kai Zwicker",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "borken-portal-follow0-follow0",
+          "requested_url": "https://secure.kreis-borken.de/BI/kp0040.asp?__kgrnr=1&",
+          "final_url": "https://secure.kreis-borken.de/BI/kp0040.asp?__kgrnr=1&",
+          "retrieved_at": "2026-11-28T21:32:06Z",
+          "status": 200,
+          "sha256": "5bfe22507ada1a6015e6e7ed973c638f9910e91fcfbdd9fddc5a09980fbdce5f",
+          "observed_origin": "https://secure.kreis-borken.de",
+          "observed_path": "/BI/kp0040.asp",
+          "observed_query": "__kgrnr=1&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "borken-portal-follow0-follow0-qualified1",
+              "requested_url": "https://secure.kreis-borken.de/BI/kp0040.asp?__cwpnr=12&__cselect=0&__kgrnr=1",
+              "final_url": "https://secure.kreis-borken.de/BI/kp0040.asp?__cwpnr=12&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-28T21:33:41Z",
+              "status": 200,
+              "sha256": "2a14a47fac0e543a7ede3c0f39dbd887e6147642a9e816cc8a72c93900aa8541",
+              "observed_origin": "https://secure.kreis-borken.de",
+              "observed_path": "/BI/kp0040.asp",
+              "observed_query": "__cwpnr=12&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 68
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "borken-portal-follow0-follow0-qualified0",
+              "requested_url": "https://secure.kreis-borken.de/BI/kp0040.asp?__cwpnr=13&__cselect=0&__kgrnr=1",
+              "final_url": "https://secure.kreis-borken.de/BI/kp0040.asp?__cwpnr=13&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-28T21:33:39Z",
+              "status": 200,
+              "sha256": "e85598c391bcb4588c027fd6bac7e7309515879900f12b5b9d06525c31746b45",
+              "observed_origin": "https://secure.kreis-borken.de",
+              "observed_path": "/BI/kp0040.asp",
+              "observed_query": "__cwpnr=13&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 66
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Both rendered term lists captured."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05558",
+      "jurisdiction_name": "Kreis Coesfeld",
+      "proposed_scope_key": "nw:05558:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "coesfeld-landrat",
+          "requested_url": "https://www.kreis-coesfeld.de/politik/landrat",
+          "final_url": "https://www.kreis-coesfeld.de/politik/landrat",
+          "retrieved_at": "2026-11-28T21:26:10Z",
+          "status": 200,
+          "sha256": "04b86aaf77c103e9cbb66c3d74c1b323f5a8a2fc38cc9381f5894e3a480893a8",
+          "observed_origin": "https://www.kreis-coesfeld.de",
+          "observed_path": "/politik/landrat",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Christian Schulze Pellengahr",
+        "service_start": "2015-10-21",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "coesfeld-members",
+          "requested_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__kgrnr=1&",
+          "final_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__kgrnr=1&",
+          "retrieved_at": "2026-11-28T21:25:30Z",
+          "status": 200,
+          "sha256": "ccb3f888656d39dc81fa1bc75b93a21daf8f1600a7245179e22d11e3b1330d11",
+          "observed_origin": "https://kreistagsinfo.kreis-coesfeld.de",
+          "observed_path": "/bi/kp0040.asp",
+          "observed_query": "__kgrnr=1&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "coesfeld-members-follow2",
+              "requested_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__cwpnr=6&__cselect=0&__kgrnr=1",
+              "final_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__cwpnr=6&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-28T21:31:24Z",
+              "status": 200,
+              "sha256": "7affa4232c81908abeba103a6b0da40fa39ea515ded275d3de995ff6860a5eb5",
+              "observed_origin": "https://kreistagsinfo.kreis-coesfeld.de",
+              "observed_path": "/bi/kp0040.asp",
+              "observed_query": "__cwpnr=6&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 69
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "coesfeld-members-follow1",
+              "requested_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=1",
+              "final_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-28T21:31:21Z",
+              "status": 200,
+              "sha256": "71200463012664088ab03c521bf339a4f2f6f1fbfd8fdac427f3ec2d46dc8a11",
+              "observed_origin": "https://kreistagsinfo.kreis-coesfeld.de",
+              "observed_path": "/bi/kp0040.asp",
+              "observed_query": "__cwpnr=8&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 83
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Both rendered term lists contain executive/deputy/member roles; role filtering is required."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05562",
+      "jurisdiction_name": "Kreis Recklinghausen",
+      "proposed_scope_key": "nw:05562:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-15",
+          "requested_url": "https://www.kreis-re.de/Inhalte/Kreishaus/Politik/Landrat/index.asp?Z_highmain=1&Z_highsub=1&Z_highsubsub=0",
+          "final_url": "https://www.kreis-re.de/Inhalte/Kreishaus/Politik/Landrat/index.asp?Z_highmain=1&Z_highsub=1&Z_highsubsub=0",
+          "retrieved_at": "2026-11-29T09:06:09.471277+00:00",
+          "status": 200,
+          "sha256": "5e468060f7da34e63ff3a2c0e230a9fd906507c320f42de64587b9ff66282137",
+          "observed_origin": "https://www.kreis-re.de",
+          "observed_path": "/Inhalte/Kreishaus/Politik/Landrat/index.asp",
+          "observed_query": "Z_highmain=1&Z_highsub=1&Z_highsubsub=0"
+        },
+        "observed_name": "Bodo Klimpel",
+        "service_start": "2020-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "recklinghausen-portal",
+          "requested_url": "https://kvrecklinghausen.gremien.info/",
+          "final_url": "https://kvrecklinghausen.gremien.info/",
+          "retrieved_at": "2026-11-28T21:25:30Z",
+          "status": 200,
+          "sha256": "f20069bd80be5d2c8479724f6dced6e2aab2626a07558db4ad71fcbb7cbffa02",
+          "observed_origin": "https://kvrecklinghausen.gremien.info",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "javascript-shell",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "518-byte official JS application shell is not member data; public app data transport remains unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05566",
+      "jurisdiction_name": "Kreis Steinfurt",
+      "proposed_scope_key": "nw:05566:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow3-steinfurt-landrat",
+          "requested_url": "https://www.kreis-steinfurt.de/kv_steinfurt/Politik/Landrat/",
+          "final_url": "https://www.kreis-steinfurt.de/kv_steinfurt/Politik/Landrat/",
+          "retrieved_at": "2026-11-29T08:35:10.915241+00:00",
+          "status": 200,
+          "sha256": "3c1de59b7e38d2fcdca8f5fd50cdf73d85a57fb2e38808827aae52757fda06c4",
+          "observed_origin": "https://www.kreis-steinfurt.de",
+          "observed_path": "/kv_steinfurt/Politik/Landrat/",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Martin Sommer",
+        "service_start": "2020-10-05",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "steinfurt-roster",
+          "requested_url": "https://www.kreis-steinfurt.de/kv_steinfurt/Politik/Kreistag/Fraktionen%20und%20Kreistagsabgeordnete/",
+          "final_url": "https://www.kreis-steinfurt.de/kv_steinfurt/Politik/Kreistag/Fraktionen%20und%20Kreistagsabgeordnete/",
+          "retrieved_at": "2026-11-28T21:24:59Z",
+          "status": 200,
+          "sha256": "b8288292accc4273da86210dee60baf1356d3330ec543c415e73cb91cd5c541c",
+          "observed_origin": "https://www.kreis-steinfurt.de",
+          "observed_path": "/kv_steinfurt/Politik/Kreistag/Fraktionen%20und%20Kreistagsabgeordnete/",
+          "observed_query": ""
+        },
+        "format": "official-html",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Current official faction/member page captured; 2020 history not qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05570",
+      "jurisdiction_name": "Kreis Warendorf",
+      "proposed_scope_key": "nw:05570:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-17",
+          "requested_url": "https://www.kreis-warendorf.de/ueber-den-landrat-1",
+          "final_url": "https://www.kreis-warendorf.de/ueber-den-landrat-1",
+          "retrieved_at": "2026-11-29T09:06:10.698314+00:00",
+          "status": 200,
+          "sha256": "882e0fd84e04282af005a7f22c5d920f9e68b862c6ea6b992eb74f574479c722",
+          "observed_origin": "https://www.kreis-warendorf.de",
+          "observed_path": "/ueber-den-landrat-1",
+          "observed_query": ""
+        },
+        "observed_name": "Dr. Olaf Gericke",
+        "service_start": "2006",
+        "service_start_precision": "year",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "warendorf-roster",
+          "requested_url": "http://www.kreis-warendorf.de/w1/sessionnet/bi/kp0040.php?__kgrnr=11&",
+          "final_url": "https://www.kreis-warendorf.de/w1/sessionnet/bi/kp0040.php?__kgrnr=11&",
+          "retrieved_at": "2026-11-28T21:25:00Z",
+          "status": 200,
+          "sha256": "d512eaa1a0d54477b1f8bea8b4e8ea27cef80baa1886eb0dda969e4b23e914af",
+          "observed_origin": "https://www.kreis-warendorf.de",
+          "observed_path": "/w1/sessionnet/bi/kp0040.php",
+          "observed_query": "__kgrnr=11&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "warendorf-roster-follow0",
+              "requested_url": "https://www.kreis-warendorf.de/w1/sessionnet/bi/kp0040.php?__cwpnr=7&__cselect=0&__kgrnr=11",
+              "final_url": "https://www.kreis-warendorf.de/w1/sessionnet/bi/kp0040.php?__cwpnr=7&__cselect=0&__kgrnr=11",
+              "retrieved_at": "2026-11-28T21:31:22Z",
+              "status": 200,
+              "sha256": "39132463f1577c09f349761a556acb477af88b6bd790fe1afc0c8134cd54b54e",
+              "observed_origin": "https://www.kreis-warendorf.de",
+              "observed_path": "/w1/sessionnet/bi/kp0040.php",
+              "observed_query": "__cwpnr=7&__cselect=0&__kgrnr=11"
+            },
+            "source_rows": 85
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "warendorf-roster-follow1",
+              "requested_url": "https://www.kreis-warendorf.de/w1/sessionnet/bi/kp0040.php?__cwpnr=8&__cselect=0&__kgrnr=11",
+              "final_url": "https://www.kreis-warendorf.de/w1/sessionnet/bi/kp0040.php?__cwpnr=8&__cselect=0&__kgrnr=11",
+              "retrieved_at": "2026-11-28T21:31:21Z",
+              "status": 200,
+              "sha256": "30a5f94ffd2c732d812ded0bdfdebb732979135538ee5ea62d8101174d74bb4d",
+              "observed_origin": "https://www.kreis-warendorf.de",
+              "observed_path": "/w1/sessionnet/bi/kp0040.php",
+              "observed_query": "__cwpnr=8&__cselect=0&__kgrnr=11"
+            },
+            "source_rows": 79
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Term lists retain historical and unlinked member episodes."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05754",
+      "jurisdiction_name": "Kreis Gütersloh",
+      "proposed_scope_key": "nw:05754:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-guetersloh-executive",
+          "requested_url": "https://www.kreis-guetersloh.de/unser-kreis/verwaltung/landraetinnen-und-landraete/",
+          "final_url": "https://www.kreis-guetersloh.de/unser-kreis/verwaltung/landraetinnen-und-landraete/",
+          "retrieved_at": "2026-11-29T09:07:22.779824+00:00",
+          "status": 200,
+          "sha256": "59de5483a5e04bfab2e35a41cfcc6532a60d97fcbb694cbaf4c82703e02f3422",
+          "observed_origin": "https://www.kreis-guetersloh.de",
+          "observed_path": "/unser-kreis/verwaltung/landraetinnen-und-landraete/",
+          "observed_query": ""
+        },
+        "observed_name": "Ina Laukötter",
+        "service_start": "2025-11",
+        "service_start_precision": "month",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "guetersloh-roster",
+          "requested_url": "https://ratsinfo.kreis-guetersloh.de/startseite",
+          "final_url": "https://ratsinfo.kreis-guetersloh.de/startseite",
+          "retrieved_at": "2026-11-28T21:24:56Z",
+          "status": 200,
+          "sha256": "209c16c254cbf06f6abc0ec1ce9a35ad0547c228ca79ede89595de8110983af9",
+          "observed_origin": "https://ratsinfo.kreis-guetersloh.de",
+          "observed_path": "/startseite",
+          "observed_query": ""
+        },
+        "format": "html-portal",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official portal captured; rim4890 exact association unproven and term list empty."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05758",
+      "jurisdiction_name": "Kreis Herford",
+      "proposed_scope_key": "nw:05758:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-herford-executive",
+          "requested_url": "https://www.kreis-herford.de/KREIS-HERFORD/Kreis-und-Verwaltung/Landrat-und-Verwaltungs-leitung/",
+          "final_url": "https://www.kreis-herford.de/KREIS-HERFORD/Kreis-und-Verwaltung/Landrat-und-Verwaltungs-leitung/",
+          "retrieved_at": "2026-11-29T09:07:09.823688+00:00",
+          "status": 200,
+          "sha256": "54d240a137ef14f24e5002126afffd1ce26a27718a5ef51b1fe4da71a2d9459e",
+          "observed_origin": "https://www.kreis-herford.de",
+          "observed_path": "/KREIS-HERFORD/Kreis-und-Verwaltung/Landrat-und-Verwaltungs-leitung/",
+          "observed_query": ""
+        },
+        "observed_name": "Mirco Schmidt",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "denied",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "herford-roster",
+          "requested_url": "https://www.kreis-herford.de/redirect.phtml?extlink=1&La=1&url_fid=2807.338.1",
+          "final_url": null,
+          "retrieved_at": "2026-11-28T21:24:56Z",
+          "status": null,
+          "sha256": null,
+          "observed_origin": "https://www.kreis-herford.de",
+          "observed_path": "/redirect.phtml",
+          "observed_query": "extlink=1&La=1&url_fid=2807.338.1",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        "format": "denied",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official redirect returned HTTP 403; not retried. Other public roster channels remain unknown."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05762",
+      "jurisdiction_name": "Kreis Höxter",
+      "proposed_scope_key": "nw:05762:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-19",
+          "requested_url": "https://www.kreis-hoexter.de/politik--verwaltung/landrat",
+          "final_url": "https://www.kreis-hoexter.de/politik--verwaltung/landrat",
+          "retrieved_at": "2026-11-29T09:06:11.181727+00:00",
+          "status": 200,
+          "sha256": "a2d75adf2db1d828a252695ab636c580449503bc9240ceff205f31c6f04ad390",
+          "observed_origin": "https://www.kreis-hoexter.de",
+          "observed_path": "/politik--verwaltung/landrat",
+          "observed_query": ""
+        },
+        "observed_name": "Michael Stickeln",
+        "service_start": "2020-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "hoexter-portal",
+          "requested_url": "https://kreis-hoexter.gremien.info/",
+          "final_url": "https://kreis-hoexter.gremien.info/",
+          "retrieved_at": "2026-11-28T21:25:30Z",
+          "status": 200,
+          "sha256": "f20069bd80be5d2c8479724f6dced6e2aab2626a07558db4ad71fcbb7cbffa02",
+          "observed_origin": "https://kreis-hoexter.gremien.info",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "javascript-shell",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "518-byte official JS application shell is not member data; public app data transport remains unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05766",
+      "jurisdiction_name": "Kreis Lippe",
+      "proposed_scope_key": "nw:05766:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-3",
+          "requested_url": "https://www.kreis-lippe.de/kreis-lippe/politik/landrat.php",
+          "final_url": "https://www.kreis-lippe.de/kreis-lippe/politik/landrat.php",
+          "retrieved_at": "2026-11-29T09:06:03.484707+00:00",
+          "status": 200,
+          "sha256": "e12c93728b80b22bae7079f1dda270c30332e737d14567b0fdea64538c209c7f",
+          "observed_origin": "https://www.kreis-lippe.de",
+          "observed_path": "/kreis-lippe/politik/landrat.php",
+          "observed_query": ""
+        },
+        "observed_name": "Meinolf Haase",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "lippe-public-target0-qualified0",
+          "requested_url": "https://sessionnet.owl-it.de/kreis_lippe/bi/kp0040.asp?__kgrnr=103&",
+          "final_url": "https://sessionnet.owl-it.de/kreis_lippe/bi/kp0040.asp?__kgrnr=103&",
+          "retrieved_at": "2026-11-28T21:33:42Z",
+          "status": 200,
+          "sha256": "a7dda532808d2d3fc18595fbce5f7d154c9aeca3fad6c3bde3d04ff56f6eee1c",
+          "observed_origin": "https://sessionnet.owl-it.de",
+          "observed_path": "/kreis_lippe/bi/kp0040.asp",
+          "observed_query": "__kgrnr=103&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "lippe-public-target0-qualified0-2020",
+              "requested_url": "https://sessionnet.owl-it.de/kreis_lippe/bi/kp0040.asp?__cwpnr=5&__cselect=0&__kgrnr=103",
+              "final_url": "https://sessionnet.owl-it.de/kreis_lippe/bi/kp0040.asp?__cwpnr=5&__cselect=0&__kgrnr=103",
+              "retrieved_at": "2026-11-28T21:34:28Z",
+              "status": 200,
+              "sha256": "f3ebf5138d1ab5335688264af22badd5a12b4da3f6ae3ef6a99b88a859005e76",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/kreis_lippe/bi/kp0040.asp",
+              "observed_query": "__cwpnr=5&__cselect=0&__kgrnr=103"
+            },
+            "source_rows": 49
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "lippe-public-target0-qualified0",
+              "requested_url": "https://sessionnet.owl-it.de/kreis_lippe/bi/kp0040.asp?__kgrnr=103&",
+              "final_url": "https://sessionnet.owl-it.de/kreis_lippe/bi/kp0040.asp?__kgrnr=103&",
+              "retrieved_at": "2026-11-28T21:33:42Z",
+              "status": 200,
+              "sha256": "a7dda532808d2d3fc18595fbce5f7d154c9aeca3fad6c3bde3d04ff56f6eee1c",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/kreis_lippe/bi/kp0040.asp",
+              "observed_query": "__kgrnr=103&"
+            },
+            "source_rows": 74
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Both rendered term lists captured; role/episode reconciliation is separate."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05770",
+      "jurisdiction_name": "Kreis Minden-Lübbecke",
+      "proposed_scope_key": "nw:05770:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-minden-luebbecke-executive",
+          "requested_url": "https://www.minden-luebbecke.de/politik/landrat-ali-dogan/",
+          "final_url": "https://www.minden-luebbecke.de/politik/landrat-ali-dogan/",
+          "retrieved_at": "2026-11-29T09:07:11.060978+00:00",
+          "status": 200,
+          "sha256": "7acab660fc9e2ba71d7852ea277c098f8c28a542ab8cae72d2bfa8c017824092",
+          "observed_origin": "https://www.minden-luebbecke.de",
+          "observed_path": "/politik/landrat-ali-dogan/",
+          "observed_query": ""
+        },
+        "observed_name": "Ali Doğan",
+        "service_start": "2023-02-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "denied",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "minden-luebbecke-portal",
+          "requested_url": "https://minden-luebbecke.ratsinfomanagement.net/",
+          "final_url": null,
+          "retrieved_at": "2026-11-28T21:25:30Z",
+          "status": null,
+          "sha256": null,
+          "observed_origin": "https://minden-luebbecke.ratsinfomanagement.net",
+          "observed_path": "/",
+          "observed_query": "",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        "format": "denied",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official ratsinfomanagement portal returned HTTP 403; not retried; public alternatives not qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05774",
+      "jurisdiction_name": "Kreis Paderborn",
+      "proposed_scope_key": "nw:05774:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-18",
+          "requested_url": "https://www.kreis-paderborn.de/kreis_paderborn/politik/landrat/",
+          "final_url": "https://www.kreis-paderborn.de/kreis_paderborn/politik/landrat/",
+          "retrieved_at": "2026-11-29T09:06:10.864403+00:00",
+          "status": 200,
+          "sha256": "a2078ca7097a1e9251cafd644132895195a25bfb1e6ced8f965ab1bf59d860b5",
+          "observed_origin": "https://www.kreis-paderborn.de",
+          "observed_path": "/kreis_paderborn/politik/landrat/",
+          "observed_query": ""
+        },
+        "observed_name": "Christoph Rüther",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "follow3-paderborn-members",
+          "requested_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__kgrnr=1&",
+          "final_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__kgrnr=1&",
+          "retrieved_at": "2026-11-29T08:35:36.307370+00:00",
+          "status": 200,
+          "sha256": "fec492b2fc4a8e6c5b643484cab6284d0b82fc1d043fa16e33f01f8f2065457d",
+          "observed_origin": "https://sessionnet.owl-it.de",
+          "observed_path": "/kreis_paderborn/bi/kp0040.asp",
+          "observed_query": "__kgrnr=1&"
+        },
+        "format": "sessionnet",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "follow3-paderborn-members-term2",
+              "requested_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=4&__cselect=0&__kgrnr=1",
+              "final_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=4&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-29T08:35:43.826548+00:00",
+              "status": 200,
+              "sha256": "f08acfcb676c0d5778f0e85e454aedac3a6fd62b3cdb15e21ab9ef1a7fbfd346",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/kreis_paderborn/bi/kp0040.asp",
+              "observed_query": "__cwpnr=4&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 99
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": null,
+            "evidence": {
+              "capture_key": "follow3-paderborn-members-term1",
+              "requested_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=5&__cselect=0&__kgrnr=1",
+              "final_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=5&__cselect=0&__kgrnr=1",
+              "retrieved_at": "2026-11-29T08:35:42.726456+00:00",
+              "status": 200,
+              "sha256": "b8998b577b9b3606feb364ea565b8348aaf37927cb066fca7bff869e9f7bba93",
+              "observed_origin": "https://sessionnet.owl-it.de",
+              "observed_path": "/kreis_paderborn/bi/kp0040.asp",
+              "observed_query": "__cwpnr=5&__cselect=0&__kgrnr=1"
+            },
+            "source_rows": 78
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Both rendered term lists captured."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05954",
+      "jurisdiction_name": "Ennepe-Ruhr-Kreis",
+      "proposed_scope_key": "nw:05954:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-6",
+          "requested_url": "https://www.enkreis.de/politik-verwaltung/verwaltung/verwaltungsleitung/landrat",
+          "final_url": "https://www.enkreis.de/politik-verwaltung/verwaltung/verwaltungsleitung/landrat",
+          "retrieved_at": "2026-11-29T09:06:05.297035+00:00",
+          "status": 200,
+          "sha256": "14ca958d4d21ef81853249a337b8f4e8dbca51d1b3de6cf46ba87141049199fa",
+          "observed_origin": "https://www.enkreis.de",
+          "observed_path": "/politik-verwaltung/verwaltung/verwaltungsleitung/landrat",
+          "observed_query": ""
+        },
+        "observed_name": "Jan-Christoph Schaberick",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "ennepe-ruhr-portal-follow0-follow0",
+          "requested_url": "https://sessionnet.owl-it.de/en-kreis/bi/kp0040.asp?__kgrnr=1&",
+          "final_url": "https://sessionnet.owl-it.de/en-kreis/bi/kp0040.asp?__kgrnr=1&",
+          "retrieved_at": "2026-11-28T21:32:11Z",
+          "status": 200,
+          "sha256": "5d040aa0d55fc63b17d102f228ae90fdc52fe2feabad745b82e896637aa6b5e5",
+          "observed_origin": "https://sessionnet.owl-it.de",
+          "observed_path": "/en-kreis/bi/kp0040.asp",
+          "observed_query": "__kgrnr=1&"
+        },
+        "format": "sessionnet",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Current 63-row member table captured; no term controls established from it."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05958",
+      "jurisdiction_name": "Hochsauerlandkreis",
+      "proposed_scope_key": "nw:05958:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-hochsauerland-executive",
+          "requested_url": "https://www.hochsauerlandkreis.de/hochsauerlandkreis/politik-und-verwaltung/der-landrat/vita-thomas-grosche",
+          "final_url": "https://www.hochsauerlandkreis.de/hochsauerlandkreis/politik-und-verwaltung/der-landrat/vita-thomas-grosche",
+          "retrieved_at": "2026-11-29T09:07:10.782153+00:00",
+          "status": 200,
+          "sha256": "053022109fadbdbc657dc6f9abee51e48c8ea1dda8a240a85df1e6fe0a3155a5",
+          "observed_origin": "https://www.hochsauerlandkreis.de",
+          "observed_path": "/hochsauerlandkreis/politik-und-verwaltung/der-landrat/vita-thomas-grosche",
+          "observed_query": ""
+        },
+        "observed_name": "Thomas Grosche",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "denied",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "hochsauerland-portal",
+          "requested_url": "https://hochsauerlandkreis.ratsinfomanagement.net/",
+          "final_url": null,
+          "retrieved_at": "2026-11-28T21:25:30Z",
+          "status": null,
+          "sha256": null,
+          "observed_origin": "https://hochsauerlandkreis.ratsinfomanagement.net",
+          "observed_path": "/",
+          "observed_query": "",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        "format": "denied",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official ratsinfomanagement portal returned HTTP 403; not retried; public alternatives not qualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05962",
+      "jurisdiction_name": "Märkischer Kreis",
+      "proposed_scope_key": "nw:05962:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-9",
+          "requested_url": "https://www.maerkischer-kreis.de/der-kreis/der-landrat",
+          "final_url": "https://www.maerkischer-kreis.de/der-kreis/der-landrat",
+          "retrieved_at": "2026-11-29T09:06:05.960273+00:00",
+          "status": 200,
+          "sha256": "09b976d083c1d41eaec01310e4b2ac4b72f2647d283bdd572ad12b9811ac96b2",
+          "observed_origin": "https://www.maerkischer-kreis.de",
+          "observed_path": "/der-kreis/der-landrat",
+          "observed_query": ""
+        },
+        "observed_name": "Ralf Schwarzkopf",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "maerkischer-members",
+          "requested_url": "https://www.maerkischer-kreis.sitzung-online.de/public/gr020?GRLFDNR=12076",
+          "final_url": "https://www.maerkischer-kreis.sitzung-online.de/public/gr020?GRLFDNR=12076",
+          "retrieved_at": "2026-11-28T21:25:30Z",
+          "status": 200,
+          "sha256": "cc16f22ae5b4eb63d708ddfc9827e6cd1838448fa3f86077c991e8f4c02947fe",
+          "observed_origin": "https://www.maerkischer-kreis.sitzung-online.de",
+          "observed_path": "/public/gr020",
+          "observed_query": "GRLFDNR=12076"
+        },
+        "format": "allris",
+        "term_views": [
+          {
+            "term_label_mapping": "2020-2025",
+            "view_date": "2020-12-01",
+            "evidence": {
+              "capture_key": "maerkischer-history-2020-12-01",
+              "requested_url": "https://www.maerkischer-kreis.sitzung-online.de/public/gr020?0-1.-mgPanel-form&GRLFDNR=12076",
+              "final_url": "https://www.maerkischer-kreis.sitzung-online.de/public/gr020?0-1.-mgPanel-form&GRLFDNR=12076",
+              "retrieved_at": "2026-11-28T21:30:55Z",
+              "status": 200,
+              "sha256": "24a8d8a9ab1130db047d33aaeec9d58305a73970c9e7a23e3522b3fbf30965b8",
+              "observed_origin": "https://www.maerkischer-kreis.sitzung-online.de",
+              "observed_path": "/public/gr020",
+              "observed_query": "0-1.-mgPanel-form&GRLFDNR=12076"
+            },
+            "source_rows": null
+          },
+          {
+            "term_label_mapping": "2025-2030",
+            "view_date": "2025-12-01",
+            "evidence": {
+              "capture_key": "maerkischer-history-2025-12-01",
+              "requested_url": "https://www.maerkischer-kreis.sitzung-online.de/public/gr020?1-2.-mgPanel-form&GRLFDNR=12076",
+              "final_url": "https://www.maerkischer-kreis.sitzung-online.de/public/gr020?1-2.-mgPanel-form&GRLFDNR=12076",
+              "retrieved_at": "2026-11-28T21:30:56Z",
+              "status": 200,
+              "sha256": "def73a04b463347825cfa8ff03fdd23f71f6c0c47194f0c0e989485dfd982748",
+              "observed_origin": "https://www.maerkischer-kreis.sitzung-online.de",
+              "observed_path": "/public/gr020",
+              "observed_query": "1-2.-mgPanel-form&GRLFDNR=12076"
+            },
+            "source_rows": null
+          }
+        ],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": false,
+        "limitations": [
+          "Selected-day rosters captured using actual public form; full-term episode coverage is separate."
+        ],
+        "parser": "limes.public_offices.council_parsing.parse_council_page",
+        "selector_contract": "SessionNet name cells td.pename/td.pelink with required explicit column metadata; ALLRIS qualified member table. Transport must preserve source term/view date and fail on malformed references/dates; faction is not party."
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05966",
+      "jurisdiction_name": "Kreis Olpe",
+      "proposed_scope_key": "nw:05966:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-4",
+          "requested_url": "https://kreis-olpe.de/Kreistag/Landrat/",
+          "final_url": "https://kreis-olpe.de/Kreistag/Landrat/",
+          "retrieved_at": "2026-11-29T09:06:04.019498+00:00",
+          "status": 200,
+          "sha256": "5ccd562a8912ddac098ab89826f1e3c4b56c0f39fb122ba330e1633c16920029",
+          "observed_origin": "https://kreis-olpe.de",
+          "observed_path": "/Kreistag/Landrat/",
+          "observed_query": ""
+        },
+        "observed_name": "Theo Melcher",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "olpe-roster",
+          "requested_url": "https://kreis-olpe.de/redirect.phtml?extlink=1&La=1&url_fid=3125.1289.1",
+          "final_url": "https://gremien.kreis-olpe.de/",
+          "retrieved_at": "2026-11-28T21:24:57Z",
+          "status": 200,
+          "sha256": "a4b92fd8043d43a9fd8a84e9d71a35eb5a41e395808f6856a1b362f3b0bcc737",
+          "observed_origin": "https://gremien.kreis-olpe.de",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "html-portal",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official portal captured; one published body navigation target DNS failure; roster and terms unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05970",
+      "jurisdiction_name": "Kreis Siegen-Wittgenstein",
+      "proposed_scope_key": "nw:05970:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow5-siegen-executive-profile",
+          "requested_url": "https://www.siegen-wittgenstein.de/Kreisverwaltung/Landrat-und-Politik/Landrat/",
+          "final_url": "https://www.siegen-wittgenstein.de/Kreisverwaltung/Landrat-und-Politik/Landrat/",
+          "retrieved_at": "2026-11-29T09:07:49.125185+00:00",
+          "status": 200,
+          "sha256": "6d88ed3d3d93222ef4b8db846c6db55fac6e08daa6f1b933565c41b7786d6987",
+          "observed_origin": "https://www.siegen-wittgenstein.de",
+          "observed_path": "/Kreisverwaltung/Landrat-und-Politik/Landrat/",
+          "observed_query": ""
+        },
+        "observed_name": "Andreas Müller",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "siegen-wittgenstein-roster",
+          "requested_url": "https://gremien.siegen-wittgenstein.de/",
+          "final_url": "https://gremien.siegen-wittgenstein.de/",
+          "retrieved_at": "2026-11-28T21:24:59Z",
+          "status": 200,
+          "sha256": "fbaa32ec7d3b4ba2f36bb0bbd34ef36371a080c3298dde407dd868c58c434a3e",
+          "observed_origin": "https://gremien.siegen-wittgenstein.de",
+          "observed_path": "/",
+          "observed_query": ""
+        },
+        "format": "html-portal",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official portal captured; stateful navigation previously returned start page; roster terms unqualified."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05974",
+      "jurisdiction_name": "Kreis Soest",
+      "proposed_scope_key": "nw:05974:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-11",
+          "requested_url": "https://www.kreis-soest.de/politik-verwaltung/politik/landrat/landrat",
+          "final_url": "https://www.kreis-soest.de/politik-verwaltung/politik/landrat/landrat",
+          "retrieved_at": "2026-11-29T09:06:07.190962+00:00",
+          "status": 200,
+          "sha256": "1029d8c2820faeb45b093026b85ca071b7b93302aa294a01b7a0b2d3f8472e89",
+          "observed_origin": "https://www.kreis-soest.de",
+          "observed_path": "/politik-verwaltung/politik/landrat/landrat",
+          "observed_query": ""
+        },
+        "observed_name": "Heinrich Frieling",
+        "service_start": "2025-11-01",
+        "service_start_precision": "day",
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "follow4-soest-roster-1",
+          "requested_url": "https://www.kreis-soest.sitzung-online.de/public/gr010?menu=Kreistag",
+          "final_url": "https://www.kreis-soest.sitzung-online.de/public/gr010?menu=Kreistag",
+          "retrieved_at": "2026-11-29T09:06:35.045515+00:00",
+          "status": 200,
+          "sha256": "2098056fdae1a8da9318645675af723e3dd9c40b4d7038414e15fecdaa49b774",
+          "observed_origin": "https://www.kreis-soest.sitzung-online.de",
+          "observed_path": "/public/gr010",
+          "observed_query": "menu=Kreistag"
+        },
+        "format": "allris-search",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Actual public Kreistag body search page returns search form; no exact member body ID established."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    },
+    {
+      "jurisdiction_code": "05978",
+      "jurisdiction_name": "Kreis Unna",
+      "proposed_scope_key": "nw:05978:kreis",
+      "registered": false,
+      "executive": {
+        "status": "partial",
+        "role": "Landrat/Landrätin",
+        "evidence": {
+          "capture_key": "follow4-executive-8",
+          "requested_url": "https://www.kreis-unna.de/Gesellschaft/Politik/Landrat/",
+          "final_url": "https://www.kreis-unna.de/Gesellschaft/Politik/Landrat/",
+          "retrieved_at": "2026-11-29T09:06:05.791231+00:00",
+          "status": 200,
+          "sha256": "57144dea77b272b02f15413cd3df003586ce673a7088247d0915e18240da1771",
+          "observed_origin": "https://www.kreis-unna.de",
+          "observed_path": "/Gesellschaft/Politik/Landrat/",
+          "observed_query": ""
+        },
+        "observed_name": "Mario Löhr",
+        "service_start": null,
+        "service_start_precision": null,
+        "format": "official-html",
+        "required_selector_contract": "Select the named incumbent heading and its own service paragraph/table cells; exclude deputy roles, contacts, biography and disclosure documents. A verified source-specific selector is still required.",
+        "identity_basis": "source_observation",
+        "reconciliation": "one required executive role observed; no independent roster count",
+        "limitations": [
+          "Office/body URL is not a permanent person identifier.",
+          "Current named-page observation does not establish all historical office episodes."
+        ]
+      },
+      "council": {
+        "status": "partial",
+        "body_name": "Kreistag",
+        "evidence": {
+          "capture_key": "unna-roster",
+          "requested_url": "https://www.kreis-unna.de/Gesellschaft/Politik/Kreistag/",
+          "final_url": "https://www.kreis-unna.de/Gesellschaft/Politik/Kreistag/",
+          "retrieved_at": "2026-11-28T21:24:59Z",
+          "status": 200,
+          "sha256": "c7452a3afed0940d02462043a1e7e4f5a1ae78d22f1bcdd8fbe77b7061ebd21a",
+          "observed_origin": "https://www.kreis-unna.de",
+          "observed_path": "/Gesellschaft/Politik/Kreistag/",
+          "observed_query": ""
+        },
+        "format": "official-discovery",
+        "term_views": [],
+        "required_terms": [
+          "2020-2025",
+          "2025-2030"
+        ],
+        "independent_expected_count": null,
+        "reconciliation_status": "unknown",
+        "missing_required_mapping": true,
+        "limitations": [
+          "Official portal redirect reaches /ri/; no public-only roster/history qualified; no private portal traversal."
+        ]
+      },
+      "usage_status": "unverified",
+      "allowlist_status": "observed exact paths only; not a runtime traversal grant"
+    }
+  ]
+}

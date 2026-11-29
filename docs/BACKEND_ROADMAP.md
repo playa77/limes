@@ -16,14 +16,20 @@ boards of large NRW companies, and the ontology changes for executive versus
 supervisory roles, offices at `InterestGroup`, delegation and `OPERATES`.
 Company threshold and source approvals precede coding.
 
-### BE-60 — Officeholders: municipal government and Landesregierung (planned, 2026-11-17)
+### BE-60 — Officeholders: municipal government and Landesregierung (implemented, 2026-11-29)
 
-[Plan](NRW_EXPANSION.md), decision D-110; not started. Landesregierung NRW
+[Plan](NRW_EXPANSION.md), decisions D-110–D-114; implementation complete, undergoing candidate qualification. Landesregierung NRW
 (Ministerpräsident, ministers, Staatssekretäre, ministries) and, for every NRW
 Großstadt, Oberbürgermeister, honorary Bürgermeister, Verwaltungsvorstand, Rat,
 Bezirksvertretungen, over the 2020 and 2025 council terms; Kreise (Landrat,
-Kreistag), Regionalverband Ruhr and LVR/LWL governing bodies (D-111). Source approvals
-precede coding; recommended first of the three.
+Kreistag), Regionalverband Ruhr and LVR/LWL governing bodies (D-111), plus all
+five Regierungsbezirke (D-112). Official OParl/public-page sources and IT.NRW
+election results are approved; exact endpoints and terms catalogued.
+[Approved design and acceptance](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md),
+branch `codex/be-60-nrw-officeholders`, live base `6db52a9c3d64`.
+Multi-format acquisition, 75 catalogued scopes, episode identities, ontology 1.5.0,
+API history/body coverage and client are implemented and verified.
+[Current implementation and status](BE60_IMPLEMENTATION.md).
 
 ### BE-59 — Nordrhein-Westfalen rescope (2026-11-17)
 

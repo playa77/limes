@@ -1,4 +1,4 @@
-version: "1.4.0"
+version: "1.5.0"
 supertypes: [Agent, Place, Artifact]
 entity_types:
   - name: NewsDocument
@@ -167,6 +167,7 @@ entity_types:
     properties:
       - {name: label, type: string, required: true}
       - {name: body_id, type: string, required: false}
+      - {name: institution_id, type: string, required: false}
       - {name: office_title, type: string, required: false}
       - {name: valid_from, type: datetime, required: false}
       - {name: office_key, type: string, required: false}
@@ -327,6 +328,8 @@ entity_types:
       - {name: observed_at, type: datetime, required: false}
       - {name: source_id, type: string, required: false}
       - {name: expected_ids, type: string, required: false}
+      - {name: roster_index, type: string, required: false}
+      - {name: term_index, type: string, required: false}
       - {name: expected_count, type: integer, required: false}
       - {name: check_basis, type: string, required: false}
       - {name: consistent, type: boolean, required: false}
@@ -339,6 +342,11 @@ entity_types:
     properties:
       - {name: label, type: string, required: true}
       - {name: membership_id, type: string, required: false, unique: true}
+      - {name: membership_key, type: string, required: false}
+      - {name: membership_kind, type: string, required: false}
+      - {name: identity_basis, type: string, required: false}
+      - {name: body_id, type: string, required: false}
+      - {name: body_name, type: string, required: false}
       - {name: is_current, type: boolean, required: false}
       - {name: scope, type: string, required: false}
       - {name: snapshot_id, type: string, required: false}

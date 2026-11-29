@@ -1,0 +1,104 @@
+{
+  "aachen_2020.html": {
+    "url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?0-1.-mgPanel-form&GRLFDNR=26",
+    "final_url": "https://gremieninfo.staedteregion-aachen.de/public/gr020?0-1.-mgPanel-form&GRLFDNR=26",
+    "retrieved_at": "2026-11-28T21:30:55Z",
+    "sha256": "450bda3edc19c27bef1402bc16ec0c67ab8d26eab1f8db30356ee88ebc95113d"
+  },
+  "coesfeld_2020.html": {
+    "url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__cwpnr=6&__cselect=0&__kgrnr=1",
+    "final_url": "https://kreistagsinfo.kreis-coesfeld.de/bi/kp0040.asp?__cwpnr=6&__cselect=0&__kgrnr=1",
+    "retrieved_at": "2026-11-28T21:31:24Z",
+    "sha256": "7affa4232c81908abeba103a6b0da40fa39ea515ded275d3de995ff6860a5eb5"
+  },
+  "bielefeld_2025.html": {
+    "url": "https://anwendungen.bielefeld.de/bi/kp0040.asp?__cwpnr=9&__cselect=0&__kgrnr=790259",
+    "final_url": "https://anwendungen.bielefeld.de/bi/kp0040.asp?__cwpnr=9&__cselect=0&__kgrnr=790259",
+    "retrieved_at": "2026-11-29T08:34:30.566692+00:00",
+    "sha256": "27ec31ca83a3c730e02a20d272239b4a6b26ee285633b94b7bf7ce55dfd5dcd5",
+    "bytes": 51944,
+    "content_type": "text/html; Charset=utf-8"
+  },
+  "bielefeld_2020.html": {
+    "url": "https://anwendungen.bielefeld.de/bi/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=790259",
+    "final_url": "https://anwendungen.bielefeld.de/bi/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=790259",
+    "retrieved_at": "2026-11-29T08:34:36.349524+00:00",
+    "sha256": "11c338475e8cf75886e1d74026ae6ba17c4e3e3a7b3afca00d141af4a7a22669",
+    "bytes": 81016,
+    "content_type": "text/html; Charset=utf-8"
+  },
+  "neuss_2025.html": {
+    "url": "https://ris-neuss.itk-rheinland.de/sessionnetneubi/kp0040.asp?__kgrnr=7&",
+    "final_url": "https://ris-neuss.itk-rheinland.de/sessionnetneubi/kp0040.asp?__kgrnr=7&",
+    "retrieved_at": "2026-11-29T08:34:30.569095+00:00",
+    "sha256": "b626f810629f075ac07e253db2262860c61cc14c999e52f7eb5cd68978b7848a",
+    "bytes": 61657,
+    "content_type": "text/html; Charset=utf-8"
+  },
+  "dortmund_2025.html": {
+    "url": "https://sessionnet.owl-it.de/dortmund/bi/kp0040.asp?__kgrnr=63&",
+    "final_url": "https://sessionnet.owl-it.de/dortmund/bi/kp0040.asp?__kgrnr=63&",
+    "retrieved_at": "2026-11-29T08:34:54.867280+00:00",
+    "sha256": "26d228de112bbf8d7ae21a72ca7d6220a946f953a213d8ba82345cbde14d65c5",
+    "bytes": 127735,
+    "content_type": "text/html; Charset=utf-8"
+  },
+  "neuss_2020.html": {
+    "url": "https://ris-neuss.itk-rheinland.de/sessionnetneubi/kp0040.asp?__cwpnr=6&__cselect=0&__kgrnr=7",
+    "final_url": "https://ris-neuss.itk-rheinland.de/sessionnetneubi/kp0040.asp?__cwpnr=6&__cselect=0&__kgrnr=7",
+    "retrieved_at": "2026-11-29T08:35:40.277637+00:00",
+    "sha256": "f9ad6e5e86203de8185360f14e9eb4aece05c3d95e684c1c9b1856a049346205",
+    "bytes": 48361,
+    "content_type": "text/html; Charset=utf-8"
+  },
+  "dortmund_2020.html": {
+    "url": "https://sessionnet.owl-it.de/dortmund/bi/kp0040.asp?__cwpnr=2&__cselect=0&__kgrnr=63",
+    "final_url": "https://sessionnet.owl-it.de/dortmund/bi/kp0040.asp?__cwpnr=2&__cselect=0&__kgrnr=63",
+    "retrieved_at": "2026-11-29T08:35:40.276954+00:00",
+    "sha256": "8940cb9d8c0f266a81b882b2329ae977df8fa1196b31586b71d07b205de31711",
+    "bytes": 100179,
+    "content_type": "text/html; Charset=utf-8"
+  },
+  "paderborn_2025.html": {
+    "url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=5&__cselect=0&__kgrnr=1",
+    "final_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=5&__cselect=0&__kgrnr=1",
+    "retrieved_at": "2026-11-29T08:35:42.726456+00:00",
+    "sha256": "b8998b577b9b3606feb364ea565b8348aaf37927cb066fca7bff869e9f7bba93"
+  },
+  "paderborn_2020.html": {
+    "url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=4&__cselect=0&__kgrnr=1",
+    "final_url": "https://sessionnet.owl-it.de/kreis_paderborn/bi/kp0040.asp?__cwpnr=4&__cselect=0&__kgrnr=1",
+    "retrieved_at": "2026-11-29T08:35:43.826548+00:00",
+    "sha256": "f08acfcb676c0d5778f0e85e454aedac3a6fd62b3cdb15e21ab9ef1a7fbfd346"
+  },
+  "rhein-sieg_2025.html": {
+    "url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=9&__cselect=0&__kgrnr=116",
+    "final_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=9&__cselect=0&__kgrnr=116",
+    "retrieved_at": "2026-11-29T08:35:44.926880+00:00",
+    "sha256": "c23cfae90382923127c83a4c50391334d76d94e3430bb80194f3cacded842dac"
+  },
+  "rhein-sieg_2020.html": {
+    "url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=116",
+    "final_url": "https://sessionnet.owl-it.de/rhein-sieg-kreis/BI/kp0040.asp?__cwpnr=8&__cselect=0&__kgrnr=116",
+    "retrieved_at": "2026-11-29T08:35:47.094321+00:00",
+    "sha256": "e9bdedb1913c104452986891f9863de765410d648a3a504661149692ceb67039"
+  },
+  "rhein_kreis_neuss_term1.html": {
+    "url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=18&__cselect=0&__kgrnr=1",
+    "retrieved_at": "2026-11-29T08:35:40.174150+00:00",
+    "attempts": 1,
+    "final_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=18&__cselect=0&__kgrnr=1",
+    "status": 200,
+    "content_type": "text/html; Charset=utf-8",
+    "sha256": "dae2dbed93262cdc36ab6499b6755fd41118a6b1dbae1fe11e7b27453d7b7f70"
+  },
+  "rhein_kreis_neuss_term2.html": {
+    "url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=17&__cselect=0&__kgrnr=1",
+    "retrieved_at": "2026-11-29T08:35:41.771621+00:00",
+    "attempts": 1,
+    "final_url": "https://session.rhein-kreis-neuss.de/bi/kp0040.asp?__cwpnr=17&__cselect=0&__kgrnr=1",
+    "status": 200,
+    "content_type": "text/html; Charset=utf-8",
+    "sha256": "14452672a7ff1bacf7efa04336e21c398910a429688ac9253244a7cee0193148"
+  }
+}

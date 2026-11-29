@@ -1,3 +1,36 @@
+## 2026-11-29 — BE-60 NRW officeholders implementation
+
+- Pin the IT.NRW 2026-06-30 officeholder geography: 29 eligible cities, all
+  31 Kreise and five Regierungsbezirke, centrally owned by `limes.geo_scope`.
+- Add pure OParl, ALLRIS/SessionNet and regional page parsers; keep missing
+  persistent identities and unreconciled source counts explicit.
+- Add ontology 1.5.0 episode/body support while preserving legacy identities;
+  retain source-dated historical service and unknown month/year service days.
+- Reconcile membership episodes independently of people counts and support
+  historical term/body reads through the existing public-office API.
+- Add bounded API body/role/term coverage and acquired choices, plus the existing
+  client’s body filters, history suggestions, episode-safe rows and source evidence.
+- Qualify actual Bielefeld/Neuss SessionNet variants and regional source excerpts;
+  correct LVR name boundaries and retain RVR executive/LWL finance roles.
+- Preserve acquired terms after missing graph loads; keep council dates separate
+  from group-entry dates and observation identity uncertainty separate from claims.
+- Reconcile OParl snapshots by membership episode IDs so one person holding
+  multiple offices survives the structured parser/normalizer boundary.
+- Implement multi-format acquisition in `Acquisition` supporting OParl 1.0/1.1 traversal,
+  SessionNet/ALLRIS, and regional portals with strict HTTPS and host allowlists.
+- Catalogue all 75 scopes in `CATALOGUE_BY_CODE` covering the 29 Großstädte, 31 Kreise,
+  5 Regierungsbezirke, RVR, LVR, LWL, and Landesregierung.
+- Expand authenticated `/public-offices` API endpoint with namespaced scope selection,
+  body/term filters, per-body coverage, and choices; update desktop web client with
+  suggestions, coverage badges, and episode row keys.
+
+## 2026-11-28 — BE-60 source authorization and design proposal
+
+- Record approval of official OParl/public-page sources and IT.NRW election
+  results for BE-60, including all five Regierungsbezirke (D-112).
+- Add the proposed implementation design and complete-parent acceptance
+  checklist; no expansion adapter, source registration or ontology change yet.
+
 ## 2026-11-17 — NRW entity expansion planned (BE-60–BE-62)
 
 - Record three planned parent packages (D-110, `docs/NRW_EXPANSION.md`):
