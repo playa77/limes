@@ -6,7 +6,7 @@ is explicitly excluded; ingestion is not assumed operationally complete.
 
 ## Package and defect audit
 
-- Current BE-01–56 and DC-01–17 have implementations. Historical acceptance,
+- Current BE-01–60 and DC-01–17 have implementations. Historical acceptance,
   external source availability, deployed data coverage and current code are separate.
 - PA-1 (historical branch `wp-57-parallel-downloads-cancel`, PR #27, `3896e91`)
   is merged: parallel source jobs, serial graph writes, cancellation, transport/run

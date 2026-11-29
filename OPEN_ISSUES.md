@@ -2,14 +2,15 @@
 
 ## Current BE-60 disposition — 2026-11-29
 
-**Implementation complete; candidate verification in progress.** [BE-60 implementation/acceptance](docs/BE60_IMPLEMENTATION.md)
-tracks branch `codex/be-60-nrw-officeholders` against base `6db52a9c3d64`. Geography (`limes.geo_scope`),
+**Implementation complete and merged in PR #34; candidate qualification open.**
+[BE-60 implementation](docs/BE60_IMPLEMENTATION.md) delivered on branch `codex/be-60-nrw-officeholders`
+and merged into `main` in PR #34 (`447cbb8`, commit `1d45c5b`). Geography (`limes.geo_scope`),
 multi-format acquisition (OParl, SessionNet/ALLRIS, regional portals), additive roster identities & ontology 1.5.0
 episodes, disposable-graph load & replay, authenticated `/public-offices` API expansion, and desktop web client
 are implemented and verified. All 75 scopes are catalogued in `CATALOGUE_BY_CODE` with verified endpoints and
 host allowlists. Known external access barriers (ALTCHA, Anubis, HTTP 403) and source discrepancies (LVR 139/140,
 LWL 115/114) are preserved and documented without guessing or bypassing.
-No production data run or publication was authorized/performed.
+Full candidate qualification (A6) and production data runs remain open; no production data run or deployment was performed.
 
 ## Current geographic-scope disposition — 2026-11-17 (BE-59)
 

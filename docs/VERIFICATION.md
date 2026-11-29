@@ -1,30 +1,31 @@
 # Verification and acceptance evidence
 
-## 2026-11-29 — BE-60 supporting implementation, parent incomplete
+## 2026-11-29 — BE-60 officeholder scope and acquisition implementation (PR #34)
 
-No complete BE-60 acceptance. [Implementation state and remaining A1–A6
-obligations](BE60_IMPLEMENTATION.md), approved design and decisions D-112–D-114
-govern branch `codex/be-60-nrw-officeholders`, live base `6db52a9c3d64`.
+Implementation complete and merged in PR #34 (`447cbb8`, commit `1d45c5b`).
+[Implementation state and remaining obligations](BE60_IMPLEMENTATION.md), approved design
+and decisions D-112–D-114 govern the package.
 
-Current continuation: full development unit lane **1003 passed**, three existing
-warnings, 152.97 seconds (`work/be60/unit-continuation.log`). Later historical
-conflict/API serialization edits have final affected evidence: **101 unit tests**
-passed and **15 roster/API/migration graph tests** passed, one existing Starlette
-warning, 33.69 seconds (`work/be60/graph-final.log`). Earlier failed/red reports
-remain preserved. Web **55 passed**; canonical schema generation, TypeScript,
-production build, scoped ESLint and OpenAPI contract **3 passed**. Existing build
-chunk/ReUI warnings remain. Ruff, mypy (159 source files), documentation,
-generated-runtime and whitespace guards pass. No visual browser check.
+Authoritative verification on main (`447cbb8`):
+- Full backend unit lane: **1,011 passed**, three existing warnings, 154.93 seconds.
+- Desktop unit and contract lane: **42 passed**, one existing Starlette warning, 1.85 seconds.
+- Database-free acceptance: `test_ac04_adapters.py` **4 passed**, 0.23 seconds.
+- Web Vitest lane: **55 passed** across 12 test files, 2.39 seconds.
+- Web build and lint: canonical OpenAPI and TypeScript generation, production build,
+  scoped ESLint, and OpenAPI contract checks pass. Build retains existing large-chunk
+  and ReUI directive warnings. No visual browser check.
+- Static guards: Ruff clean; mypy clean (**159 source files**); documentation
+  consistency (`check_docs.py`) and runtime contract generation (`generate_runtime_docs.py --check`) pass.
 
-The continuation adds actual SessionNet and regional source fixtures, body/type/
-role/term coverage and acquired API choices, existing client compatibility, and
-reviewed corrections for dates, missing terms and identity uncertainty. Independent
-component review is not a complete-parent review. No unchanged full qualification
-candidate, complete acceptance/runtime-stack run or source acquisition integration
-is claimed. New sources remain unregistered. Missing city/Kreis channels/history,
-denied/challenged required portals and LVR/LWL count discrepancies still gate A1;
-A2, complete expansion A4/A5 and A6 remain open. See the exact source matrices and
-remaining-work record. No commit, push, deployment, production ingest or paid call.
+Delivered behavior: canonical NRW geography (`limes.geo_scope`), catalogued 75 scopes
+covering the 29 Großstädte, 31 Kreise, 5 Regierungsbezirke, RVR, LVR/LWL and Landesregierung,
+multi-format acquisition (OParl, SessionNet/ALLRIS, regional portals with host allowlists),
+additive Member context and ontology 1.5.0 episodes (`0003_office_episodes.py`), authenticated
+`/public-offices` API expansion with term/body filters and coverage, and desktop web client
+updates with coverage badges and episode row keys.
+
+A1 through A5 implementation is complete. Full qualification candidate run (A6) and live
+production ingestion remain open. No production data purge, deployment or paid calls were performed.
 
 ## 2026-11-17 — Nordrhein-Westfalen rescope (BE-59)
 

@@ -1,6 +1,6 @@
 # LIMES delivery roadmap
 
-## BE-60–BE-62 — NRW entity expansion (planned, 2026-11-17)
+## BE-60–BE-62 — NRW entity expansion (planned, 2026-11-17; BE-60 implemented, 2026-11-29)
 
 [Plan](NRW_EXPANSION.md), decisions D-110/D-111. Three parent packages:
 **BE-60** officeholders (municipal government of every NRW Großstadt plus the
@@ -12,8 +12,10 @@ Landes- and Kreisverbände, sport, culture,
 per package before coding; no expansion source is registered. BE-60's official
 source categories and all five Regierungsbezirke were approved on 2026-11-28
 (D-112); its [implementation design](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md)
-is approved on `codex/be-60-nrw-officeholders`. BE-60 is partially implemented,
-not accepted; [progress and remaining work](BE60_IMPLEMENTATION.md).
+is approved. BE-60 implementation is merged into main in PR #34 (`447cbb8`, branch
+`codex/be-60-nrw-officeholders`), covering multi-format acquisition, 75 catalogued scopes,
+episode identities, ontology 1.5.0, API coverage and web client updates; candidate qualification
+(A6) and production data runs remain open ([progress and remaining work](BE60_IMPLEMENTATION.md)).
 BE-61/BE-62 remain unstarted.
 
 ## BE-59 — Nordrhein-Westfalen rescope (2026-11-17)
@@ -47,9 +49,9 @@ The [documentation index](INDEX.md) identifies each document's authority; the
 Historical bare WP numbers must be qualified as backend or desktop. Old counts,
 unticked archived plans and merged commits are never substituted for acceptance.
 
-## Active ingestion reliability — BE-57 (2026-11-10)
+## Ingestion reliability — BE-57 (merged in PR #30, 2026-11-10)
 
-Branch `codex/be-57-corpus-ingestion-reliability`, live base `5f6456b2b40c`.
+Branch `codex/be-57-corpus-ingestion-reliability`, live base `5f6456b2b40c`, merged in PR #30 (`7ccdd36`).
 [Acceptance and every-source audit](CORPUS_INGESTION_RELIABILITY.md) cover TED bulk
 packages, durable acquisition/load recovery, initial corpus scope, paging,
 partial-source failures and honest progress. This supersedes the older candidate
@@ -59,7 +61,7 @@ live OSM capacity, historical update discovery and full inventory/freshness
 reconciliation retain explicit evidence obligations. The stopped data run is not
 restarted as part of implementation verification.
 
-## Implementation candidate — BE-56 German parliamentary members and federal officeholders (2026-11-07)
+## German parliamentary members and federal officeholders — BE-56 (merged in PR #26, 2026-11-07)
 
 The implementation candidate covers every serving member of the Bundestag and all 16 state
 parliaments, including Berlin, Bremen and Hamburg, plus all serving judges in both
@@ -70,7 +72,7 @@ define all 21 coverage scopes, canonical people, institution-appropriate offices
 party/group distinctions, dated provenance, migration, bounded acquisition and
 per-institution completeness evidence. Deliver as one full BE-56 package, with required
 API/desktop compatibility in the same delivery. Implementation branch:
-`codex/be-56-german-parliament-members`, from live-verified main `d967bae244dc`.
+`codex/be-56-german-parliament-members`, from live-verified main `d967bae244dc`, merged in PR #26 (`af403c4`).
 [Source qualification](BE56_SOURCES.md) and [verification](VERIFICATION.md) record evidence.
 A1–A6/A8 have implementation evidence; A7 remains open because the runtime-stack
 fixture exceeds this executor’s 8 GB disk. Five lanes / 1,397 tests pass; full
@@ -80,16 +82,16 @@ The candidate implements all state mappings; fixture qualification does not esta
 production loaded membership. Current-as-of acquisition is the initial scope; exhaustive historic
 backfill is excluded. Existing ingest/operator gaps retain their recorded owners.
 
-## Active adaptive OSM acquisition — BE-50
+## Adaptive OSM acquisition — BE-50 (merged in PR #19)
 
-Branch `codex/be-50-adaptive-osm-acquisition`, live base `54c6a1a3efa2`.
+Branch `codex/be-50-adaptive-osm-acquisition`, live base `54c6a1a3efa2`, merged in PR #19 (`6f77a00`).
 [Acceptance and limits](OSM_ADAPTIVE_ACQUISITION.md) cover durable subdivision,
 finite request/depth limits, leaf completeness and graph recovery. Deployment and
 live national capacity remain unverified; qualification is recorded separately.
 
-## Active third-ingest repair — BE-49 (2026-10-31)
+## Third-ingest repair — BE-49 (merged in PR #18, 2026-10-31)
 
-Branch `codex/be-49-third-ingest-repair`, verified live-main `d5abd10fc055`.
+Branch `codex/be-49-third-ingest-repair`, verified live-main `d5abd10fc055`, merged in PR #18 (`54c6a1a`).
 [Completion checklist and evidence](INGEST_THIRD_RUN_REPAIR.md) cover the Wikidata
 read-action regression and bounded, archived, resumable OSM acquisition together.
 The operator reports BE-48 deployed successfully and Transparency Register loaded;
@@ -101,9 +103,9 @@ The user subsequently authorized staging, commit, push and PR creation on
 2026-10-31. Publish as a draft with qualification blocked; merge, deployment and
 production data runs remain separate.
 
-## Active second-ingest repair — BE-48 (2026-10-31)
+## Second-ingest repair — BE-48 (merged in PR #17, 2026-10-31)
 
-Branch `codex/be-48-ingest-rerun-repair`, live-main base `a0ec26f92c7e`.
+Branch `codex/be-48-ingest-rerun-repair`, live-main base `a0ec26f92c7e`, merged in PR #17 (`d5abd10`).
 [Scope, acceptance mapping and limitations](INGEST_RERUN_REPAIR.md) cover the
 complete second-run repair: extraction wire contract/diagnostics, continuing
 curated feeds, verified RSS replacement, server cooldowns and strict XML repair.
@@ -112,9 +114,9 @@ edges. Implementation checks pass; full runtime qualification is blocked by conf
 executor disk exhaustion (VERIFICATION). External limits remain explicit. The user authorized staging, commit, push and PR
 creation on 2026-10-31; merge, production runs and deployment remain separate.
 
-## Active ingest repair — BE-47 (2026-10-29)
+## Ingest repair — BE-47 (merged in PR #15, 2026-10-29)
 
-Current branch `codex/be-47-ingest-repair`, live-main base `f1e773812baf`.
+Current branch `codex/be-47-ingest-repair`, live-main base `f1e773812baf`, merged in PR #15 (`8d4f64c`).
 The user explicitly requested completing this parent before another full ingest.
 [Acceptance and source qualification](INGEST_RUN_DIAGNOSIS.md) map the complete
 error record to delivered behavior and bounded public-source evidence. Current
@@ -127,9 +129,9 @@ FSD's HTTP 500 and OSM's timed-out tiny query are external availability observat
 not a claim of deployment or successful operator acquisition. No production/paid
 run, staging, commit, push or PR is requested by this implementation instruction.
 
-## Active desktop delivery — DC-14 (2026-10-29)
+## Desktop qualification — DC-14 (merged in PR #14, 2026-10-29)
 
-Branch `codex/dc-14-desktop-qualification`, live-fetched base `a434adc0fe4b`.
+Branch `codex/dc-14-desktop-qualification`, live-fetched base `a434adc0fe4b`, merged in PR #14 (`f1e7738`).
 Complete parent: desktop correctness and explicit acceptance qualification.
 Prerequisites: merged authenticated API/DC-01–13/DC-15/DC-16, canonical frozen
 venv, disposable Docker. Reference Ubuntu X11/Wayland hardware, an administrator
@@ -156,10 +158,10 @@ without any basemap or provider, visibly label that limitation. This is a confor
 map repair, not an exception permitting external tile traffic.
 No staging, commit, push, deployment or production data run is requested.
 
-## Active runtime delivery — BE-46 (2026-10-29)
+## Runtime delivery — BE-46 (merged in PR #13, 2026-10-29)
 
 Selected complete parent on `codex/be-46-entity-enrichment`, live-fetched main
-`b89287512335` (BE-45 merged in PR #12). Baseline passed after clean fast-forward.
+`b89287512335` (BE-45 merged in PR #12), merged in PR #13 (`a434adc`). Baseline passed after clean fast-forward.
 Prerequisites: independent DE/EN revision and German/European Yahoo fixtures,
 field/access/retention review in tests/fixtures/enrichment/README.md, existing
 mixed-channel and qualified-claim paths. Reviewed explicit company/QID/listing

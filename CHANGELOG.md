@@ -1,4 +1,4 @@
-## 2026-11-29 — BE-60 NRW officeholders implementation
+## 2026-11-29 — BE-60 NRW officeholders implementation (PR #34)
 
 - Pin the IT.NRW 2026-06-30 officeholder geography: 29 eligible cities, all
   31 Kreise and five Regierungsbezirke, centrally owned by `limes.geo_scope`.

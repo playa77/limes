@@ -30,8 +30,8 @@ the product purpose in README, then this map.
 | What supports the status audit? | [Baseline audit](BASELINE_AUDIT.md), [news investigation](NEWS_REVIEW.md) | Artifact/ancestry/source evidence and limits; not competing architecture |
 | What were the original plans? | [Backend archive](archive/backend-roadmap-2026-08-01.md), [desktop archive](archive/desktop-plan-2026-09-09.md) | Historical definitions only; old commands, ceremonies and boxes are inactive |
 | What is proposed for the next version? | [GraphRAG future work](next-version/GRAPHRAG_WORK_PACKAGES.md) | Proposed packages only, after scoped ingestion stability; outside the current release sequence |
-| What NRW entity expansion is planned? | [BE-60–BE-62 plan](NRW_EXPANSION.md), [BE-60 progress](BE60_IMPLEMENTATION.md) | BE-60 implementation complete, undergoing candidate qualification; BE-61/BE-62 remain planned |
-| How are NRW public officeholders acquired? | [BE-56 implementation plan](GERMAN_PARLIAMENT_MEMBERS.md), [NRW scope](NRW_SCOPE.md) | Roster model from BE-56; BE-59 keeps Landtag NRW, NRW Bundestag members and NRW Bundesrat members; the other 18 scopes are historical |
+| What NRW entity expansion is planned? | [BE-60–BE-62 plan](NRW_EXPANSION.md), [BE-60 progress](BE60_IMPLEMENTATION.md) | BE-60 implementation complete and merged in PR #34, candidate qualification open; BE-61/BE-62 remain planned |
+| How are NRW public officeholders acquired? | [BE-56 plan](GERMAN_PARLIAMENT_MEMBERS.md), [NRW scope](NRW_SCOPE.md), [BE-60 implementation](BE60_IMPLEMENTATION.md) | Roster model from BE-56; BE-59 keeps Landtag NRW, NRW Bundestag and Bundesrat members; BE-60 expands to 29 Großstädte, 31 Kreise, 5 Regierungsbezirke, RVR, LVR/LWL and Landesregierung |
 
 Ingestion diagnoses BE-47–BE-57 describe the Germany/EU-scale corpus before
 BE-59; their source-specific findings for retired sources are historical. The

@@ -6,11 +6,14 @@ source set; it excluded municipal councils and left several categories of NRW
 power-holders unmodelled. The user split the follow-up into three parent work
 packages. Each is delivered as one complete package on its own branch and PR.
 **Status:** BE-60 source categories and inclusion of all five Regierungsbezirke
-approved on 2026-11-28 (D-112); implementation design approved and work in progress on
-`codex/be-60-nrw-officeholders`. BE-61 and BE-62 remain planned, not started.
-Supporting geography/parsers/episode/API work is present; no expansion adapter
-is registered and the complete parent is not accepted. See the
-[BE-60 design and acceptance checklist](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md).
+approved on 2026-11-28 (D-112); implementation design approved and implementation
+completed and merged into main in PR #34 (`447cbb8`, branch `codex/be-60-nrw-officeholders`).
+BE-61 and BE-62 remain planned, not started.
+Geography, multi-format acquisition, 75 catalogued scopes, episode identities, ontology 1.5.0,
+API history/body coverage and client updates are implemented and verified; candidate qualification
+(A6) and production data runs remain open. See the
+[BE-60 design and acceptance checklist](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md)
+and [BE-60 implementation](BE60_IMPLEMENTATION.md).
 
 All three inherit BE-59's rules unchanged: NRW selected at the source, the
 2020-01-01 inclusive acquisition floor with original dates preserved, bitemporal

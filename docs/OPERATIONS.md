@@ -20,10 +20,10 @@ re-ingested by an implementation update.
 
 ## Public-officeholder jobs
 
-Submit ingest for `public_offices_<scope>` with the scope codes `nw`, `bt` and `br`
-([NRW scope](NRW_SCOPE.md); [BE-56 handoff](GERMAN_PARLIAMENT_MEMBERS.md) for the
-roster model). Preserve a pre-migration backup; run the declared 1.4 ontology data
-repair explicitly. Bundestag DIP is retired (BE-59) and needs no key; an existing
+Submit ingest for `public_offices_<scope>` with legacy scope codes `nw`, `bt` and `br`
+or namespaced BE-60 catalogued scopes ([NRW scope](NRW_SCOPE.md); [BE-56 handoff](GERMAN_PARLIAMENT_MEMBERS.md);
+[BE-60 implementation](BE60_IMPLEMENTATION.md)). Preserve a pre-migration backup; migrations
+0002 and 0003 apply additively. Bundestag DIP is retired (BE-59) and needs no key; an existing
 `LIMES_BUNDESTAG_DIP_API_KEY` entry is ignored. Set nl2cypher_prompt_version=1.1.0
 for roster-aware query generation; old explicit pins remain available.
 Identity reviews require an archived evidence hash, explicit existing canonical

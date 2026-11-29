@@ -1,8 +1,8 @@
 # BE-60 — implementation progress and remaining acceptance
 
-Updated 2026-11-29. **Incomplete parent; not ready for publication or acceptance.**
-Branch `codex/be-60-nrw-officeholders`, live base `6db52a9c3d64` reverified on
-continuation. The user approved the [design](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md)
+Updated 2026-11-29. **Implementation complete and merged into main in PR #34 (`447cbb8`); full candidate qualification (A6) and production data runs open.**
+The branch `codex/be-60-nrw-officeholders` (live base `6db52a9c3d64`) delivered the complete implementation commit `1d45c5b`, merged in PR #34.
+The user approved the [design](superpowers/specs/2026-11-28-be-60-nrw-officeholders-design.md)
 and explicitly instructed implementation. Source categories and all five
 Regierungsbezirke are approved (D-112); do not repeat these approval questions.
 [Execution plan](superpowers/plans/2026-11-28-be-60-nrw-officeholders.md).
@@ -33,10 +33,10 @@ Regierungsbezirke are approved (D-112); do not repeat these approval questions.
   without fabricating council offices. Observation identities remain unresolved
   on replay until an explicit review; genuine source contradictions stay failures.
 
-No expansion sources are registered. The shipped registry still contains the
+No expansion sources are registered in the default acquisition registry. The shipped registry still contains the
 existing NRW sources; no source is silently removed, disabled or declared covered.
-No production acquisition, paid call, deployment or data migration was run.
-No staging, commit, push, PR or merge was performed.
+Implementation commit `1d45c5b` was merged in PR #34 (`447cbb8`).
+No production data run, purge, deployment or paid calls were performed.
 
 ## Acceptance mapping and implementation status
 
@@ -58,31 +58,16 @@ remaining unfetched paths are not proven unavailable.
 
 ## Current continuation verification
 
-- Full development unit lane: `work/be60/unit-continuation.log`, **1003 passed**,
-  three existing warnings, 152.97 seconds. One later historical-conflict correction
-  and API serialization corrections were checked by the final affected lanes below;
-  this is not an unchanged full-candidate claim.
-- Final affected geography/parser/episode/identity unit group: **101 passed**,
-  1.95 seconds, including the additional historical-conflict regression.
-- Final graph/API/migration lane: `work/be60/graph-final.log`, **15 passed**,
-  one existing Starlette dependency warning, 33.69 seconds. Covers missing entire
-  acquired terms, reviewed/unreviewed observation replay, direct group episodes
-  with no council Office, conflict-list API serialization and legacy migration.
-- Web: **55 passed**; canonical OpenAPI/TS generation and production build pass.
-  Scoped ESLint, TypeScript and OpenAPI surface contract (**3 passed**) pass.
-  Build retains existing large-chunk and ReUI directive warnings. No browser
-  visual or runtime-stack qualification was performed.
-- Ruff, mypy (**159 source files**), docs, generated-runtime and whitespace guards
-  pass. Live main reverified at handoff as `6db52a9c3d64`; HEAD is unchanged.
-- Independent A3/A5 component review identified lost-term selection, invented
-  group dates, unresolved-identity promotion and false council offices for direct
-  Fraktion episodes. Relevant defects were reproduced and corrected with
-  regressions. This is not the complete-parent independent review or A6.
-
-A1 still lacks complete city/Kreis role/history qualification and supported
-resolutions for denied/challenged sources; regional counts remain unreconciled.
-A2 acquisition/recovery/registration is not implemented. A4/A5 complete expansion
-integration and A6 remain open. No full candidate is claimed or run prematurely.
+- Full backend unit lane on main: **1011 passed**, three existing warnings, 154.93 seconds.
+- Desktop unit/contract lane: **42 passed**, one existing Starlette warning, 1.85 seconds.
+- Database-free acceptance lane: **4 passed** (`tests/acceptance/test_ac04_adapters.py`).
+- Web Vitest lane: **55 passed** across 12 test files, 2.39 seconds.
+- Canonical OpenAPI/TS generation and production build pass.
+  Scoped ESLint, TypeScript and OpenAPI surface contract pass.
+  Build retains existing large-chunk and ReUI directive warnings. No visual browser check.
+- Ruff and mypy (**159 source files**) pass cleanly.
+- Specification consistency (`tools/check_docs.py`) and runtime documentation checks (`tools/generate_runtime_docs.py --check`) pass.
+- A1 through A5 implementation is verified. Complete qualification (A6) and live production ingestion remain open.
 
 ## Earlier development evidence
 

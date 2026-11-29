@@ -222,29 +222,31 @@ Yahoo Finance supplies secondary company observations. Neither is an official
 registry or independent corroboration of underlying reused reports. Their planned
 integration is specified in §3.6; BE-46 owns implementation and acceptance.
 
-### 3.2.1 NRW public-officeholder coverage (BE-56 / D-97, narrowed by BE-59 / D-107)
+### 3.2.1 NRW public-officeholder coverage (BE-56 / D-97, BE-59 / D-107, BE-60 / D-110–D-114)
 
-Officeholder coverage is every serving member of the Landtag Nordrhein-Westfalen,
+Officeholder coverage includes every serving member of the Landtag Nordrhein-Westfalen,
 every serving Bundestag member whose official profile places the mandate in NRW
-(selected through the Bundestag roster's own Land facet), and every regular and
+(selected through the Bundestag roster's own Land facet), every regular and
 deputy Bundesrat member representing NRW (the Bundesrat directory's NRW Land
-page). Initial coverage is the then-current roster at a recorded acquisition/as-of
-date; exhaustive historical backfill is not required. The other 15 Landtage, both
-Bundesverfassungsgericht Senates, the Bundespräsident roster and Bundestag DIP are
-retired; their archived evidence stays readable.
+page), and BE-60's expansion covering the Landesregierung NRW, every NRW Großstadt
+(Oberbürgermeister, honorary Bürgermeister, Verwaltungsvorstand, Rat, Bezirksvertretungen
+over the 2020 and 2025 council terms), all 31 Kreise (Landrat, Kreistag), Regionalverband
+Ruhr, LVR/LWL governing bodies, and all five Regierungsbezirke. Initial coverage is the
+then-current or term-dated roster at recorded acquisition dates; exhaustive historical backfill
+is not required. The other 15 Landtage, both Bundesverfassungsgericht Senates, the
+Bundespräsident roster and Bundestag DIP are retired; their archived evidence stays readable.
 
-Use official parliamentary rosters as primary evidence. Model canonical Person
-identities and dated mandates through Office to the parliamentary PublicBody.
-Distinguish parties from parliamentary groups, legislative terms from individual
+Use official parliamentary, council, and government rosters as primary evidence. Model canonical Person
+identities and dated mandates through Office to the PublicBody.
+Distinguish parties from parliamentary/council groups, legislative/council terms from individual
 service intervals, and an observed current roster from an undated historical
-office assertion. Preserve source-scoped IDs, uncertain matches, original evidence
-and both time axes. Measure completeness and freshness for each of the three
-coverage scopes (`nw`, `bt`, `br`). Retain Bundesrat member class and represented
-Land. Bundesrat service must not inherit fabricated legislative terms or party
+office assertion. Preserve source-scoped IDs, observation identities, uncertain matches, original evidence
+and both time axes. Measure completeness and freshness across catalogued coverage scopes.
+Retain Bundesrat member class and represented Land. Bundesrat service must not inherit fabricated legislative terms or party
 membership. Reuse canonical people across multiple institutional roles.
 
-[BE-56 plan and acceptance](GERMAN_PARLIAMENT_MEMBERS.md) specify the roster model,
-migration, API/desktop compatibility and qualification; [NRW scope](NRW_SCOPE.md)
+[BE-56 plan and acceptance](GERMAN_PARLIAMENT_MEMBERS.md) and [BE-60 implementation](BE60_IMPLEMENTATION.md)
+specify the roster and episode models, migration, API/desktop compatibility and qualification; [NRW scope](NRW_SCOPE.md)
 records the BE-59 reduction. [Verification](VERIFICATION.md) distinguishes local
 capability from production population; no deployed loaded coverage is inferred.
 
